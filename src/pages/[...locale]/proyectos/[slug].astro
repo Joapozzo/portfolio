@@ -1,7 +1,9 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Contact from '@/components/Contact.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
+import Rig from '@/components/Rig.astro';
+import Svg from '@/components/Svg.astro';
 import Layout from '@/layouts/Layout.astro';
 import { getExperience, getProjects, getSkillNames, site } from '@/lib/content';
 import { localePaths, useLocale } from '@/lib/page';
@@ -18,11 +20,11 @@ export async function getStaticPaths() {
 
 const { locale, project, next } = Astro.props;
 const { ui, t, path } = useLocale(locale);
-const stack = await getSkillNames(project.stack);
+const names = await getSkillNames(project.stack);
+const stack = project.stack.map((id, index) => ({ id, name: names[index] }));
 const job = (await getExperience()).find((item) => item.projectSlugs.includes(project.slug));
-const { desktop, mobile, extra = [] } = project.images;
 const og = await getImage({
-  src: desktop,
+  src: project.screens.mac[0]!,
   width: 1200,
   height: 630,
   fit: 'cover',
@@ -38,14 +40,11 @@ const sections = [
   { title: ui.result, text: result },
 ].flatMap(({ title, text }) => (text ? [{ title, text: t(text) }] : []));
 
-const tone = {
-  background: project.tone?.background ?? 'var(--paper)',
-  color: project.tone?.foreground ?? 'var(--ink)',
-};
-const nextTone = {
-  background: next.tone?.background ?? 'var(--ink)',
-  color: next.tone?.foreground ?? 'var(--paper)',
-};
+const tone = { '--bg': project.tone.background, '--fg': project.tone.foreground };
+const nextTone = { '--bg': next.tone.background, '--fg': next.tone.foreground };
+const sectionClass =
+  'rise grid gap-3 border-t-2 border-ink py-8 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-12';
+const headingClass = 'text-2xl font-extrabold tracking-tight lg:text-4xl';
 ---
 
 <Layout
@@ -56,12 +55,13 @@ const nextTone = {
   ogImage={og.src}
 >
   <article>
-    <div style={tone}>
-      <header class="wrap pt-10 pb-12 lg:pt-16 lg:pb-16">
+    <div class="toned" style={tone}>
+      <header class="wrap pt-8 pb-10 lg:pt-14">
         <a href={path('/#proyectos')} class="link inline-block py-2 font-semibold">
           {ui.allProjects}
         </a>
-        <h1 class="display mt-6 text-[clamp(2.5rem,10vw,8.5rem)] wrap-anywhere">{project.title}</h1>
+        <Svg folder="logos" name={project.slug} class="mt-8 flex h-16 lg:h-28" />
+        <h1 class="display mt-6 text-[clamp(2.5rem,10vw,9.5rem)] wrap-anywhere">{project.title}</h1>
         <div class="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-[7fr_5fr] lg:gap-16">
           <div>
             <p class="max-w-[34ch] text-2xl leading-snug font-medium lg:text-3xl lg:leading-snug">
@@ -72,7 +72,6 @@ const nextTone = {
                 href={project.demoUrl}
                 hint={ui.opensInNewTab}
                 class="button hover:bg-(--fg) hover:text-(--bg)"
-                style={{ '--fg': tone.color, '--bg': tone.background }}
               >
                 {ui.viewSite}
               </ExternalLink>
@@ -101,51 +100,34 @@ const nextTone = {
             )}
             <div class="sm:col-span-2">
               <dt class="font-bold">{ui.stack}</dt>
-              <dd>{stack.join(', ')}</dd>
+              {stack.map(({ id, name }) => (
+                <dd class="mt-2 mr-5 inline-flex items-center gap-2">
+                  <Svg folder="icons" name={id} class="h-5" />
+                  {name}
+                </dd>
+              ))}
             </div>
           </dl>
         </div>
       </header>
-      <div
-        class:list={[
-          'wrap grid items-start gap-4 pb-14 lg:gap-8 lg:pb-24',
-          mobile && 'grid-cols-[1440fr_300fr] sm:grid-cols-[1440fr_416fr]',
-        ]}
-      >
-        <Image
-          src={desktop}
-          alt={`${project.title} ${ui.desktopShot}`}
-          widths={[480, 800, 1200, 1430]}
-          sizes={mobile ? '(min-width: 1440px) 1000px, 72vw' : '(min-width: 1440px) 1312px, 92vw'}
-          loading="eager"
-          fetchpriority="high"
-          class="w-full"
-          style={{ viewTransitionName: `shot-${project.slug}` }}
-        />
-        {mobile && (
-          <Image
-            src={mobile}
-            alt={`${project.title} ${ui.mobileShot}`}
-            widths={[180, 390]}
-            sizes="(min-width: 1440px) 280px, 20vw"
-            loading="eager"
-            class="w-full"
-          />
-        )}
+      <div data-scene="sticky" class="scene showcase">
+        <div class="stage">
+          <Rig locale={locale} project={project} eager />
+        </div>
       </div>
     </div>
 
     {(sections.length > 0 || project.highlights || project.note) && (
       <div class="wrap py-16 lg:py-28">
         {sections.map(({ title, text }) => (
-          <section class="grid gap-3 border-t-2 border-ink py-8 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-12">
-            <h2 class="text-2xl font-extrabold tracking-tight lg:text-4xl">{title}</h2>
+          <section data-scene="enter" class={sectionClass}>
+            <h2 class={headingClass}>{title}</h2>
             <p class="max-w-[60ch] lg:text-xl lg:leading-relaxed">{text}</p>
           </section>
         ))}
         {project.highlights && (
-          <section class="grid gap-3 border-t-2 border-ink py-8 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-12">
-            <h2 class="text-2xl font-extrabold tracking-tight lg:text-4xl">{ui.highlights}</h2>
+          <section data-scene="enter" class={sectionClass}>
+            <h2 class={headingClass}>{ui.highlights}</h2>
             <ul class="max-w-[60ch] list-[square] space-y-3 pl-5 marker:text-accent lg:text-xl">
               {project.highlights.map((item) => (
                 <li>{t(item)}</li>
@@ -154,30 +136,28 @@ const nextTone = {
           </section>
         )}
         {project.note && (
-          <section class="grid gap-3 border-t-2 border-ink py-8 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-12">
-            <h2 class="text-2xl font-extrabold tracking-tight lg:text-4xl">{ui.note}</h2>
+          <section data-scene="enter" class={sectionClass}>
+            <h2 class={headingClass}>{ui.note}</h2>
             <p class="max-w-[60ch] lg:text-xl lg:leading-relaxed">{t(project.note)}</p>
           </section>
         )}
-        {extra.map((image) => (
-          <Image
-            src={image}
-            alt={`${project.title} ${ui.desktopShot}`}
-            widths={[480, 800, 1200, 1440]}
-            sizes="(min-width: 1440px) 1312px, 92vw"
-            class="mt-8 w-full border border-line"
-          />
-        ))}
       </div>
     )}
   </article>
 
-  <a href={path(`/proyectos/${next.slug}/`)} class="group block overflow-hidden" style={nextTone}>
-    <span class="wrap block py-14 lg:py-20">
-      <span class="block text-xl font-semibold">{ui.nextProject}</span>
-      <span class="display mt-3 block text-[clamp(2.25rem,8vw,7rem)] underline decoration-transparent decoration-[0.06em] underline-offset-[0.12em] transition-colors wrap-anywhere group-hover:decoration-current">
-        {next.title}
+  <a
+    href={path(`/proyectos/${next.slug}/`)}
+    class="toned group block overflow-hidden"
+    style={nextTone}
+  >
+    <span class="wrap flex flex-wrap items-end justify-between gap-8 py-14 lg:py-20">
+      <span class="min-w-0">
+        <span class="block text-xl font-semibold">{ui.nextProject}</span>
+        <span class="display mt-3 block text-[clamp(2.25rem,8vw,7rem)] underline decoration-transparent decoration-[0.06em] underline-offset-[0.12em] transition-colors wrap-anywhere group-hover:decoration-current">
+          {next.title}
+        </span>
       </span>
+      <Svg folder="logos" name={next.slug} class="h-16 lg:h-24" />
     </span>
   </a>
   <Contact locale={locale} slot="footer" />

@@ -1,6 +1,6 @@
 ---
 import About from '@/components/About.astro';
-import CaseSection from '@/components/CaseSection.astro';
+import CaseScene from '@/components/CaseScene.astro';
 import Contact from '@/components/Contact.astro';
 import ExperienceList from '@/components/ExperienceList.astro';
 import Hero from '@/components/Hero.astro';
@@ -29,7 +29,7 @@ const others = projects.filter((project) => !project.featured);
   <section id="proyectos">
     <h2 class="sr-only">{ui.casesTitle}</h2>
     {cases.map((project, index) => (
-      <CaseSection locale={locale} project={project} flip={index % 2 === 1} />
+      <CaseScene locale={locale} project={project} flip={index % 2 === 1} />
     ))}
   </section>
   <ExperienceList locale={locale} />

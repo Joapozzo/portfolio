@@ -2,7 +2,7 @@
 import { THEME_STORAGE_KEY } from '@/lib/theme';
 ---
 
-{/* Corre antes del primer render para evitar el salto de tema. */}
+{/* Corre antes del primer render para evitar saltos de tema y de layout. */}
 <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
   let stored = null;
   try {
@@ -12,4 +12,8 @@ import { THEME_STORAGE_KEY } from '@/lib/theme';
   }
   const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.classList.toggle('dark', dark);
+
+  // Las escenas animadas necesitan alto suficiente. Sin esta clase, todo queda en su pose final.
+  const animated = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 600px)');
+  document.documentElement.classList.toggle('motion', animated.matches);
 </script>

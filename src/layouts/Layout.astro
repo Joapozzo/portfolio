@@ -3,7 +3,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
-import ThemeScript from '@/components/ThemeScript.astro';
+import HeadScript from '@/components/HeadScript.astro';
 import type { Locale } from '@/content/schemas';
 import { localizePath } from '@/i18n';
 import { getProfile, site } from '@/lib/content';
@@ -76,7 +76,7 @@ const person = {
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
-    <ThemeScript />
+    <HeadScript />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body class="font-sans text-[1.0625rem] leading-relaxed antialiased">
@@ -88,5 +88,10 @@ const person = {
       <slot />
     </main>
     <slot name="footer" />
+    <script>
+      import { startMotion } from '@/lib/motion';
+
+      startMotion();
+    </script>
   </body>
 </html>

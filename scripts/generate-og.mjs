@@ -17,8 +17,8 @@ const font = await dataUri(
   'font/woff2'
 );
 const strips = await Promise.all(
-  cases.map(async ({ tone, images }) => {
-    const src = await dataUri(images.mobile.replace('../', 'src/'), 'image/webp');
+  cases.map(async ({ tone, screens }) => {
+    const src = await dataUri(screens.iphone[0].replace('../', 'src/'), 'image/webp');
     return `<div style="background:${tone.background}"><img src="${src}"></div>`;
   })
 );

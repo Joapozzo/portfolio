@@ -1,0 +1,35 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  kind: 'mac' | 'ipad' | 'iphone';
+  shots: ImageMetadata[];
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { kind, shots, alt, sizes, eager = false, class: className } = Astro.props;
+const widths = { mac: [480, 800, 1200], ipad: [320, 560, 834], iphone: [200, 390] }[kind];
+---
+
+<div class:list={['device', kind, className]}>
+  <div class="lid">
+    <div class="screen">
+      <div class="page">
+        {shots.map((shot, index) => (
+          <Image
+            src={shot}
+            alt={index === 0 ? alt : ''}
+            widths={widths}
+            sizes={sizes}
+            loading={eager && index === 0 ? 'eager' : 'lazy'}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+  {kind === 'mac' && <div class="base" />}
+</div>

@@ -1,0 +1,38 @@
+---
+import type { Locale } from '@/content/schemas';
+import type { Project } from '@/lib/content';
+import { useLocale } from '@/lib/page';
+import Device from './Device.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  eager?: boolean;
+}
+
+const { locale, project, eager } = Astro.props;
+const { ui } = useLocale(locale);
+const { mac, ipad, iphone } = project.screens;
+const alt = (kind: 'mac' | 'ipad' | 'iphone') => `${project.title} ${ui.devices[kind]}`;
+---
+
+<div class:list={['rig', `rig-${project.scene}`]}>
+  <Device
+    kind="mac"
+    shots={mac}
+    alt={alt('mac')}
+    sizes="(min-width: 1024px) 62vw, 92vw"
+    eager={eager}
+  />
+  {ipad && (
+    <Device kind="ipad" shots={ipad} alt={alt('ipad')} sizes="(min-width: 1024px) 30vw, 45vw" />
+  )}
+  {iphone && (
+    <Device
+      kind="iphone"
+      shots={iphone}
+      alt={alt('iphone')}
+      sizes="(min-width: 1024px) 18vw, 34vw"
+    />
+  )}
+</div>

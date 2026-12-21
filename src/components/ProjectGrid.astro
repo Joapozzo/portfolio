@@ -1,8 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import type { Locale } from '@/content/schemas';
 import type { Project } from '@/lib/content';
 import { useLocale } from '@/lib/page';
+import Device from './Device.astro';
+import Svg from './Svg.astro';
 
 interface Props {
   locale: Locale;
@@ -10,37 +11,57 @@ interface Props {
 }
 
 const { locale, projects } = Astro.props;
-const { ui, t, path } = useLocale(locale);
+const { ui, path } = useLocale(locale);
+
+/** Alterna qué dispositivos muestra cada tarjeta, según las capturas que tenga. */
+const poses = ['card-duo', 'card-mac', 'card-phone', 'card-tablet'] as const;
+const cards = projects.map((project, index) => {
+  const { ipad, iphone } = project.screens;
+  const pose = poses[index % poses.length];
+  if (pose === 'card-phone' && iphone) return { project, pose, kinds: ['iphone'] as const };
+  if (pose === 'card-tablet' && ipad) return { project, pose, kinds: ['ipad'] as const };
+  if (pose !== 'card-mac' && iphone)
+    return { project, pose: 'card-duo', kinds: ['mac', 'iphone'] as const };
+  return { project, pose: 'card-mac', kinds: ['mac'] as const };
+});
 ---
 
 <section class="wrap pb-20 lg:pb-32">
-  <h2 class="display text-[clamp(2.25rem,6vw,5rem)]">{ui.moreProjectsTitle}</h2>
+  <h2 data-scene="enter" class="display slide text-[clamp(2.75rem,9vw,8.5rem)]">
+    {ui.moreProjectsTitle}
+  </h2>
   {/* Los dos primeros van a media página y el resto en tercios. */}
-  <ul class="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-y-14">
-    {projects.map((project, index) => (
+  <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-6">
+    {cards.map(({ project, pose, kinds }, index) => (
       <li class={index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
         <a
           href={path(`/proyectos/${project.slug}/`)}
-          class="group rise grid grid-cols-[2fr_3fr] items-center gap-x-4 sm:block"
+          data-scene="view"
+          class:list={['card', pose]}
+          style={{ '--bg': project.tone.background, '--fg': project.tone.foreground }}
         >
-          <span class="block overflow-hidden bg-line">
-            <Image
-              src={project.images.desktop}
-              alt=""
-              widths={[320, 640, 960]}
-              sizes="(min-width: 1024px) 45vw, (min-width: 640px) 46vw, 36vw"
-              class="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none sm:aspect-video"
-              style={{ viewTransitionName: `shot-${project.slug}` }}
-            />
-          </span>
-          <span class="block sm:mt-4">
-            <span class="flex flex-wrap items-baseline justify-between gap-x-4">
-              <span class="text-xl font-extrabold tracking-tight underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-accent lg:text-2xl">
+          <span class="card-head">
+            <span>
+              <span class="block text-2xl leading-tight font-extrabold tracking-tight">
                 {project.title}
               </span>
-              <span class="text-[0.9375rem] text-muted">{ui.categories[project.category]}</span>
+              <span class="block">{ui.categories[project.category]}</span>
             </span>
-            <span class="mt-1 hidden text-base text-muted sm:block">{t(project.description)}</span>
+            <Svg folder="logos" name={project.slug} class="card-logo" />
+          </span>
+          <span class="card-stage" aria-hidden="true">
+            {kinds.map((kind) => (
+              <Device
+                kind={kind}
+                shots={project.screens[kind] ?? project.screens.mac}
+                alt=""
+                sizes={
+                  kind === 'mac'
+                    ? '(min-width: 1024px) 40vw, 88vw'
+                    : '(min-width: 1024px) 18vw, 50vw'
+                }
+              />
+            ))}
           </span>
         </a>
       </li>

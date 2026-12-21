@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getDictionary, localizePath, translate } from '@/i18n';
 import { formatPartialDate } from '@/lib/dates';
+import { clampProgress, sceneRange } from '@/lib/motion';
 import { resolveSiteUrl } from '@/lib/site-url';
 
 describe('resolveSiteUrl', () => {
@@ -33,5 +34,19 @@ describe('i18n', () => {
   it('solo agrega prefijo a los idiomas secundarios', () => {
     expect(localizePath('/#contacto', 'es', 'es')).toBe('/#contacto');
     expect(localizePath('/proyectos/ucfa/', 'en', 'es')).toBe('/en/proyectos/ucfa/');
+  });
+});
+
+describe('progreso de escenas', () => {
+  it('una escena fija avanza mientras ocupa la pantalla', () => {
+    const { start, distance } = sceneRange('sticky', 1000, 3000, 800);
+    expect(clampProgress(1000, start, distance)).toBe(0);
+    expect(clampProgress(3200, start, distance)).toBe(1);
+  });
+
+  it('nunca sale de 0 a 1, aunque la escena no tenga recorrido', () => {
+    expect(clampProgress(-50, 0, 100)).toBe(0);
+    expect(clampProgress(500, 0, 100)).toBe(1);
+    expect(clampProgress(0, 0, 0)).toBe(1);
   });
 });

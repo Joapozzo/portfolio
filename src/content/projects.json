@@ -5,6 +5,9 @@
     "description": {
       "es": "Frontend de una app de puntos y beneficios para comercios."
     },
+    "tagline": {
+      "es": "Puntos y cupones para comercios."
+    },
     "category": "apps",
     "role": "frontend",
     "featured": true,
@@ -12,11 +15,16 @@
       "background": "#d9d0ff",
       "foreground": "#1d1147"
     },
+    "scene": "spin",
+    "logoHasName": true,
     "demoUrl": "https://loopin.com.ar/",
-    "images": {
-      "desktop": "../assets/projects/loopin/desktop.webp",
-      "mobile": "../assets/projects/loopin/mobile.webp",
-      "extra": ["../assets/projects/loopin/extra.webp"]
+    "screens": {
+      "mac": ["../assets/projects/loopin/mac-1.webp", "../assets/projects/loopin/mac-2.webp"],
+      "ipad": ["../assets/projects/loopin/ipad-1.webp", "../assets/projects/loopin/ipad-2.webp"],
+      "iphone": [
+        "../assets/projects/loopin/iphone-1.webp",
+        "../assets/projects/loopin/iphone-2.webp"
+      ]
     },
     "stack": ["nextjs", "typescript", "tailwind"],
     "highlights": [
@@ -39,6 +47,9 @@
     "description": {
       "es": "Sitio institucional y plataforma de gestión para la Unión Cordobesa de Fútbol Amateur."
     },
+    "tagline": {
+      "es": "La liga, minuto a minuto."
+    },
     "category": "apps",
     "role": "fullstack",
     "featured": true,
@@ -46,11 +57,13 @@
       "background": "#0f3d2c",
       "foreground": "#ecf7ef"
     },
+    "scene": "lid",
+    "logoHasName": true,
     "demoUrl": "https://ucfa.com.ar",
-    "images": {
-      "desktop": "../assets/projects/ucfa/desktop.webp",
-      "mobile": "../assets/projects/ucfa/mobile.webp",
-      "extra": ["../assets/projects/ucfa/extra.webp"]
+    "screens": {
+      "mac": ["../assets/projects/ucfa/mac-1.webp", "../assets/projects/ucfa/mac-2.webp"],
+      "ipad": ["../assets/projects/ucfa/ipad-1.webp", "../assets/projects/ucfa/ipad-2.webp"],
+      "iphone": ["../assets/projects/ucfa/iphone-1.webp", "../assets/projects/ucfa/iphone-2.webp"]
     },
     "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma"],
     "highlights": [
@@ -85,6 +98,9 @@
     "description": {
       "es": "Plataforma de gestión para un torneo de fútbol 7: fixture, resultados, estadísticas y distintos roles de usuario."
     },
+    "tagline": {
+      "es": "Un torneo entero, en orden."
+    },
     "category": "apps",
     "role": "fullstack",
     "featured": true,
@@ -92,11 +108,21 @@
       "background": "#ffd21c",
       "foreground": "#17160f"
     },
+    "scene": "fan",
     "demoUrl": "https://coparelampago.com/",
-    "images": {
-      "desktop": "../assets/projects/copa-relampago/desktop.webp",
-      "mobile": "../assets/projects/copa-relampago/mobile.webp",
-      "extra": ["../assets/projects/copa-relampago/extra.webp"]
+    "screens": {
+      "mac": [
+        "../assets/projects/copa-relampago/mac-1.webp",
+        "../assets/projects/copa-relampago/mac-2.webp"
+      ],
+      "ipad": [
+        "../assets/projects/copa-relampago/ipad-1.webp",
+        "../assets/projects/copa-relampago/ipad-2.webp"
+      ],
+      "iphone": [
+        "../assets/projects/copa-relampago/iphone-1.webp",
+        "../assets/projects/copa-relampago/iphone-2.webp"
+      ]
     },
     "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma"],
     "highlights": [
@@ -128,6 +154,9 @@
     "description": {
       "es": "Plataforma de expediciones y trekking con calendario de salidas, destinos y reservas."
     },
+    "tagline": {
+      "es": "De la salida a la reserva."
+    },
     "category": "apps",
     "role": "fullstack",
     "featured": true,
@@ -135,11 +164,19 @@
       "background": "#174a7c",
       "foreground": "#eef6ff"
     },
+    "scene": "track",
+    "logoHasName": true,
     "demoUrl": "https://altiplanoexperience.com/",
-    "images": {
-      "desktop": "../assets/projects/altiplano/desktop.webp",
-      "mobile": "../assets/projects/altiplano/mobile.webp",
-      "extra": ["../assets/projects/altiplano/extra.webp"]
+    "screens": {
+      "mac": ["../assets/projects/altiplano/mac-1.webp", "../assets/projects/altiplano/mac-2.webp"],
+      "ipad": [
+        "../assets/projects/altiplano/ipad-1.webp",
+        "../assets/projects/altiplano/ipad-2.webp"
+      ],
+      "iphone": [
+        "../assets/projects/altiplano/iphone-1.webp",
+        "../assets/projects/altiplano/iphone-2.webp"
+      ]
     },
     "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma", "express", "firebase"],
     "highlights": [
@@ -174,6 +211,9 @@
     "description": {
       "es": "Tienda online de herramientas, tecnología y hogar, con panel de administración."
     },
+    "tagline": {
+      "es": "De la vidriera al panel."
+    },
     "category": "ecommerce",
     "role": "fullstack",
     "featured": true,
@@ -181,13 +221,18 @@
       "background": "#f58a34",
       "foreground": "#1c1206"
     },
+    "scene": "iso",
+    "logoHasName": true,
     "demoUrl": "https://maxshop.com.ar",
-    "collaboration": true,
-    "images": {
-      "desktop": "../assets/projects/maxshop/desktop.webp",
-      "mobile": "../assets/projects/maxshop/mobile.webp",
-      "extra": ["../assets/projects/maxshop/extra.webp"]
+    "screens": {
+      "mac": ["../assets/projects/maxshop/mac-1.webp", "../assets/projects/maxshop/mac-2.webp"],
+      "ipad": ["../assets/projects/maxshop/ipad-1.webp", "../assets/projects/maxshop/ipad-2.webp"],
+      "iphone": [
+        "../assets/projects/maxshop/iphone-1.webp",
+        "../assets/projects/maxshop/iphone-2.webp"
+      ]
     },
+    "collaboration": true,
     "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma", "tailwind", "firebase"],
     "highlights": [
       {
@@ -221,10 +266,16 @@
     "category": "ecommerce",
     "role": "fullstack",
     "featured": false,
+    "tone": {
+      "background": "#d3cbc2",
+      "foreground": "#191512"
+    },
+    "scene": "track",
     "demoUrl": "https://gruponaturaldesign-sigma.vercel.app/",
-    "images": {
-      "desktop": "../assets/projects/gnd/desktop.webp",
-      "mobile": "../assets/projects/gnd/mobile.webp"
+    "screens": {
+      "mac": ["../assets/projects/gnd/mac-1.webp", "../assets/projects/gnd/mac-2.webp"],
+      "ipad": ["../assets/projects/gnd/ipad-1.webp", "../assets/projects/gnd/ipad-2.webp"],
+      "iphone": ["../assets/projects/gnd/iphone-1.webp", "../assets/projects/gnd/iphone-2.webp"]
     },
     "stack": ["nextjs", "typescript", "nodejs", "mysql", "prisma", "tailwind", "express"],
     "highlights": [
@@ -248,9 +299,14 @@
     "category": "sitios-corporativos",
     "role": "frontend",
     "featured": false,
+    "tone": {
+      "background": "#e8432f",
+      "foreground": "#1a0603"
+    },
+    "scene": "lid",
     "demoUrl": "https://ducco.vercel.app/",
-    "images": {
-      "desktop": "../assets/projects/ducco/desktop.webp"
+    "screens": {
+      "mac": ["../assets/projects/ducco/mac-1.webp"]
     },
     "stack": ["nextjs", "typescript", "tailwind"]
   },
@@ -263,9 +319,14 @@
     "category": "sitios-corporativos",
     "role": "frontend",
     "featured": false,
+    "tone": {
+      "background": "#1c5f37",
+      "foreground": "#effaf2"
+    },
+    "scene": "lid",
     "demoUrl": "https://rayces.vercel.app/",
-    "images": {
-      "desktop": "../assets/projects/rayces/desktop.webp"
+    "screens": {
+      "mac": ["../assets/projects/rayces/mac-1.webp"]
     },
     "stack": ["nextjs", "typescript", "tailwind"]
   },
@@ -278,11 +339,16 @@
     "category": "landing",
     "role": "frontend",
     "featured": false,
-    "demoUrl": "https://www.bznurbanmaking.com.ar/",
-    "repoUrl": "https://github.com/Joapozzo/bzn-web",
-    "images": {
-      "desktop": "../assets/projects/bzn/desktop.webp"
+    "tone": {
+      "background": "#8d1329",
+      "foreground": "#fff1f3"
     },
+    "scene": "lid",
+    "demoUrl": "https://www.bznurbanmaking.com.ar/",
+    "screens": {
+      "mac": ["../assets/projects/bzn/mac-1.webp"]
+    },
+    "repoUrl": "https://github.com/Joapozzo/bzn-web",
     "stack": ["astro", "react"]
   },
   {
@@ -294,12 +360,17 @@
     "category": "landing",
     "role": "frontend",
     "featured": false,
+    "tone": {
+      "background": "#ff7a3d",
+      "foreground": "#210b02"
+    },
+    "scene": "lid",
     "demoUrl": "https://gentiomkt.com/es",
+    "screens": {
+      "mac": ["../assets/projects/gentio/mac-1.webp"]
+    },
     "repoUrl": "https://github.com/perezmariano08/Gentio-Web",
     "collaboration": true,
-    "images": {
-      "desktop": "../assets/projects/gentio/desktop.webp"
-    },
     "stack": ["react", "javascript"]
   },
   {
@@ -311,10 +382,22 @@
     "category": "landing",
     "role": "frontend",
     "featured": false,
+    "tone": {
+      "background": "#c4122a",
+      "foreground": "#ffffff"
+    },
+    "scene": "fan",
     "demoUrl": "https://www.gruporennella.com.ar/",
-    "images": {
-      "desktop": "../assets/projects/rennella/desktop.webp",
-      "mobile": "../assets/projects/rennella/mobile.webp"
+    "screens": {
+      "mac": ["../assets/projects/rennella/mac-1.webp", "../assets/projects/rennella/mac-2.webp"],
+      "ipad": [
+        "../assets/projects/rennella/ipad-1.webp",
+        "../assets/projects/rennella/ipad-2.webp"
+      ],
+      "iphone": [
+        "../assets/projects/rennella/iphone-1.webp",
+        "../assets/projects/rennella/iphone-2.webp"
+      ]
     },
     "stack": ["nextjs", "typescript", "tailwind"]
   },
@@ -327,9 +410,18 @@
     "category": "landing",
     "role": "frontend",
     "featured": false,
+    "tone": {
+      "background": "#a5d8bb",
+      "foreground": "#0c2a1a"
+    },
+    "scene": "lid",
     "demoUrl": "https://www.ortodoncia-florenciadiz.com/",
-    "images": {
-      "desktop": "../assets/projects/florencia-diz/desktop.webp"
+    "screens": {
+      "mac": [
+        "../assets/projects/florencia-diz/mac-1.webp",
+        "../assets/projects/florencia-diz/mac-2.webp"
+      ],
+      "ipad": ["../assets/projects/florencia-diz/ipad-2.webp"]
     },
     "stack": ["nextjs", "typescript"]
   },
@@ -342,10 +434,16 @@
     "category": "landing",
     "role": "frontend",
     "featured": false,
+    "tone": {
+      "background": "#4a78ee",
+      "foreground": "#06102b"
+    },
+    "scene": "iso",
     "demoUrl": "https://mglqh.vercel.app/",
-    "images": {
-      "desktop": "../assets/projects/mglqh/desktop.webp",
-      "mobile": "../assets/projects/mglqh/mobile.webp"
+    "screens": {
+      "mac": ["../assets/projects/mglqh/mac-1.webp", "../assets/projects/mglqh/mac-2.webp"],
+      "ipad": ["../assets/projects/mglqh/ipad-1.webp", "../assets/projects/mglqh/ipad-2.webp"],
+      "iphone": ["../assets/projects/mglqh/iphone-1.webp", "../assets/projects/mglqh/iphone-2.webp"]
     },
     "stack": ["nextjs", "typescript"]
   },
@@ -358,10 +456,22 @@
     "category": "landing",
     "role": "frontend",
     "featured": false,
+    "tone": {
+      "background": "#e9592a",
+      "foreground": "#1d0802"
+    },
+    "scene": "spin",
     "demoUrl": "https://quantivagroup.com.ar/",
-    "images": {
-      "desktop": "../assets/projects/quantiva/desktop.webp",
-      "mobile": "../assets/projects/quantiva/mobile.webp"
+    "screens": {
+      "mac": ["../assets/projects/quantiva/mac-1.webp", "../assets/projects/quantiva/mac-2.webp"],
+      "ipad": [
+        "../assets/projects/quantiva/ipad-1.webp",
+        "../assets/projects/quantiva/ipad-2.webp"
+      ],
+      "iphone": [
+        "../assets/projects/quantiva/iphone-1.webp",
+        "../assets/projects/quantiva/iphone-2.webp"
+      ]
     },
     "stack": ["nextjs", "typescript"]
   },
@@ -374,12 +484,27 @@
     "category": "landing",
     "role": "frontend",
     "featured": false,
-    "demoUrl": "https://zcseguridad.com",
-    "repoUrl": "https://github.com/Joapozzo/zcseguridad",
-    "images": {
-      "desktop": "../assets/projects/zc-seguridad/desktop.webp",
-      "mobile": "../assets/projects/zc-seguridad/mobile.webp"
+    "tone": {
+      "background": "#ffb800",
+      "foreground": "#1b1400"
     },
+    "scene": "fan",
+    "demoUrl": "https://zcseguridad.com",
+    "screens": {
+      "mac": [
+        "../assets/projects/zc-seguridad/mac-1.webp",
+        "../assets/projects/zc-seguridad/mac-2.webp"
+      ],
+      "ipad": [
+        "../assets/projects/zc-seguridad/ipad-1.webp",
+        "../assets/projects/zc-seguridad/ipad-2.webp"
+      ],
+      "iphone": [
+        "../assets/projects/zc-seguridad/iphone-1.webp",
+        "../assets/projects/zc-seguridad/iphone-2.webp"
+      ]
+    },
+    "repoUrl": "https://github.com/Joapozzo/zcseguridad",
     "stack": ["nextjs", "typescript", "tailwind"]
   },
   {
@@ -391,10 +516,25 @@
     "category": "landing",
     "role": "frontend",
     "featured": false,
+    "tone": {
+      "background": "#1f45b8",
+      "foreground": "#eff3ff"
+    },
+    "scene": "iso",
     "demoUrl": "https://www.sommierworld.com/",
-    "images": {
-      "desktop": "../assets/projects/sommier-world/desktop.webp",
-      "mobile": "../assets/projects/sommier-world/mobile.webp"
+    "screens": {
+      "mac": [
+        "../assets/projects/sommier-world/mac-1.webp",
+        "../assets/projects/sommier-world/mac-2.webp"
+      ],
+      "ipad": [
+        "../assets/projects/sommier-world/ipad-1.webp",
+        "../assets/projects/sommier-world/ipad-2.webp"
+      ],
+      "iphone": [
+        "../assets/projects/sommier-world/iphone-1.webp",
+        "../assets/projects/sommier-world/iphone-2.webp"
+      ]
     },
     "stack": ["nextjs", "typescript"]
   }

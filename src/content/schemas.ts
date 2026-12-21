@@ -59,7 +59,8 @@ export const createProfileSchema = <Image extends z.ZodType>(image: Image) =>
     role: text,
     location: text,
     availability: z.strictObject({ active: z.boolean(), label: text, href: z.url() }),
-    hero: text,
+    /** Frase grande que abre «Sobre mí». */
+    statement: text,
     about: z.array(text).min(1),
     languages: z.array(z.strictObject({ name: text, level: text })),
     photos: z.strictObject({ avatar: image, about: image }),
@@ -80,18 +81,25 @@ export const createProjectSchema = <Image extends z.ZodType>(image: Image) =>
       description: text,
       category: z.enum(['apps', 'ecommerce', 'sitios-corporativos', 'landing']),
       role: z.enum(['fullstack', 'frontend']),
-      /** true = caso destacado en la home. Requiere `tone` e `images.mobile`. */
+      /** true = caso destacado en la home. Requiere `tagline`. */
       featured: z.boolean(),
-      /** Color propio del caso. */
-      tone: z.strictObject({ background: color, foreground: color }).optional(),
+      /** Frase corta para la escena de la home. */
+      tagline: text.optional(),
+      /** Color propio del proyecto. */
+      tone: z.strictObject({ background: color, foreground: color }),
+      /** Coreografía de los dispositivos al scrollear (ver src/styles/scenes.css). */
+      scene: z.enum(['spin', 'lid', 'fan', 'track', 'iso']),
       demoUrl: z.url(),
       /** Si está presente, se muestra. Solo repos públicos. */
       repoUrl: z.url().optional(),
       collaboration: z.boolean().optional(),
-      images: z.strictObject({
-        desktop: image,
-        mobile: image.optional(),
-        extra: z.array(image).optional(),
+      /** El logo ya dice el nombre: la portada de la escena muestra solo el logo. */
+      logoHasName: z.boolean().optional(),
+      /** Capturas por dispositivo. Si hay varias, se apilan y se recorren al scrollear. */
+      screens: z.strictObject({
+        mac: z.array(image).min(1),
+        ipad: z.array(image).min(1).optional(),
+        iphone: z.array(image).min(1).optional(),
       }),
       /** ids de skills.json */
       stack: z.array(z.string()).min(1),
@@ -108,8 +116,8 @@ export const createProjectSchema = <Image extends z.ZodType>(image: Image) =>
         .optional(),
       note: text.optional(),
     })
-    .refine((p) => !p.featured || (p.tone && p.images.mobile), {
-      message: 'Un caso destacado necesita `tone` e `images.mobile`',
+    .refine((project) => !project.featured || project.tagline, {
+      message: 'Un caso destacado necesita `tagline`',
     });
 
 export type Locale = (typeof LOCALES)[number];

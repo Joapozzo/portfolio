@@ -15,10 +15,13 @@
       },
       "href": "https://linkedin.com/in/joaquin-pozzo-49b31a262"
     },
-    "hero": {
-      "es": "Desarrollo productos web con React, Next.js y TypeScript, desde el diseño de la interfaz hasta que están online. También construí APIs y bases de datos, así que entiendo lo que pasa del otro lado."
+    "statement": {
+      "es": "Hago la interfaz y entiendo lo que pasa del otro lado."
     },
     "about": [
+      {
+        "es": "Desarrollo productos web con React, Next.js y TypeScript, desde el diseño de la interfaz hasta que están online."
+      },
       {
         "es": "Empecé a programar en 2022, cuando arranqué la carrera de Analista en Sistemas. Ese mismo año comencé a trabajar en Gentío MKT, donde diseño y desarrollo sitios para los clientes de la agencia."
       },

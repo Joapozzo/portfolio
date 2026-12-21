@@ -14,82 +14,68 @@ const { locale, cases } = Astro.props;
 const { ui, t } = useLocale(locale);
 const profile = await getProfile();
 
-/** El muro intercala capturas de celular y escritorio en dos columnas que se cruzan al scrollear. */
-const even = cases.filter((_, index) => index % 2 === 0);
-const odd = cases.filter((_, index) => index % 2 === 1);
-const columns = [
-  { projects: [...even, ...odd], class: 'drift-up' },
-  { projects: [...odd, ...even], class: 'drift-down lg:-mt-[24vh]' },
-].map((column, index) => ({
-  class: column.class,
-  tiles: column.projects.map((project, row) => ({ project, mobile: (row + index) % 2 === 0 })),
-}));
+/** Cuatro columnas de capturas que se cruzan: arrancan de costado y terminan cubriendo la pantalla. */
+const columns = [0, 1, 2, 3].map((column) =>
+  [0, 1, 2, 3, 4, 5].map((row) => {
+    const index = (column * 2 + row) % cases.length;
+    return { project: cases[index]!, kind: (row + column) % 2 === 0 ? 'iphone' : 'mac' } as const;
+  })
+);
 ---
 
-<section class="overflow-hidden lg:grid lg:min-h-[calc(100svh-4.25rem)] lg:grid-cols-[56fr_44fr]">
-  <div class="flex flex-col justify-center py-10 pr-5 pl-[calc(max(0px,(100vw-90rem)/2)+var(--gutter))] lg:py-16 lg:pr-12">
-    {profile.availability.active && (
-      <ExternalLink
-        href={profile.availability.href}
-        hint={ui.opensInNewTab}
-        class="link mb-6 inline-flex items-center gap-2.5 self-start py-2 font-semibold"
-      >
-        <span class="size-3 shrink-0 bg-accent" aria-hidden="true" />
-        {t(profile.availability.label)}
-      </ExternalLink>
-    )}
-    <h1>
-      <span class="display block text-[clamp(3rem,16.5vw,7rem)] lg:text-[clamp(4.5rem,8.3vw,9.5rem)]">
-        {profile.name}
-      </span>
-      <span class="mt-5 block text-[clamp(1.5rem,2.6vw,2.5rem)] leading-tight font-semibold text-accent">
-        {t(profile.role)}
-      </span>
-    </h1>
-    <p class="mt-5 max-w-[36rem] text-lg text-pretty lg:text-xl lg:leading-relaxed">
-      {t(profile.hero)}
-    </p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a
-        href="#proyectos"
-        class="button border-ink bg-ink text-paper hover:bg-paper hover:text-ink"
-      >
-        {ui.viewProjects}
-      </a>
-      <a href="#contacto" class="button hover:bg-ink hover:text-paper">
-        {ui.contactMe}
-      </a>
+<section data-scene="sticky" class="scene hero">
+  <div class="stage">
+    <div class="hero-text">
+      {profile.availability.active && (
+        <ExternalLink
+          href={profile.availability.href}
+          hint={ui.opensInNewTab}
+          class="link mb-4 inline-flex items-center gap-2.5 self-start py-2 font-semibold lg:mb-6"
+        >
+          <span class="size-3 shrink-0 bg-accent" aria-hidden="true" />
+          {t(profile.availability.label)}
+        </ExternalLink>
+      )}
+      <h1>
+        <span class="display block text-[clamp(3rem,16.5vw,7rem)] lg:text-[clamp(4.5rem,8.3vw,9.5rem)]">
+          {profile.name}
+        </span>
+        <span class="mt-4 block text-[clamp(1.5rem,2.6vw,2.5rem)] leading-tight font-semibold text-accent lg:mt-5">
+          {t(profile.role)}
+        </span>
+      </h1>
+      <div class="mt-6 flex flex-wrap gap-3 lg:mt-8">
+        <a
+          href="#proyectos"
+          class="button border-ink bg-ink text-paper hover:bg-paper hover:text-ink"
+        >
+          {ui.viewProjects}
+        </a>
+        <a href="#contacto" class="button hover:bg-ink hover:text-paper">
+          {ui.contactMe}
+        </a>
+      </div>
     </div>
-  </div>
 
-  <div class="relative h-[24rem] overflow-hidden sm:h-[32rem] lg:h-auto" aria-hidden="true">
-    <div class="absolute inset-0 grid grid-cols-2">
-      {columns.map((column) => (
-        <div class={column.class}>
-          {column.tiles.map(({ project, mobile }, index) => (
+    <div class="wall" aria-hidden="true">
+      {columns.map((tiles, column) => (
+        <div>
+          {tiles.map(({ project, kind }, row) => (
             <div
-              class:list={['relative overflow-hidden', mobile ? 'aspect-[4/5]' : 'aspect-square']}
-              style={{ background: project.tone?.background }}
+              class:list={['tile', `tile-${kind}`]}
+              style={{ background: project.tone.background }}
             >
-              {mobile && project.images.mobile ? (
-                <Image
-                  src={project.images.mobile}
-                  alt=""
-                  widths={[200, 390]}
-                  sizes="(min-width: 1024px) 15vw, 34vw"
-                  loading={index < 3 ? 'eager' : 'lazy'}
-                  class="absolute top-[12%] left-[16%] w-[68%]"
-                />
-              ) : (
-                <Image
-                  src={project.images.desktop}
-                  alt=""
-                  widths={[480, 800, 1200]}
-                  sizes="(min-width: 1024px) 38vw, 80vw"
-                  loading={index < 3 ? 'eager' : 'lazy'}
-                  class="absolute top-[14%] left-[12%] h-[72%] w-auto max-w-none"
-                />
-              )}
+              <Image
+                src={project.screens[kind]?.[0] ?? project.screens.mac[0]!}
+                alt=""
+                widths={kind === 'iphone' ? [200, 390] : [480, 800]}
+                sizes={
+                  kind === 'iphone'
+                    ? '(min-width: 1024px) 17vw, 34vw'
+                    : '(min-width: 1024px) 36vw, 70vw'
+                }
+                loading={column > 1 && row < 3 ? 'eager' : 'lazy'}
+              />
             </div>
           ))}
         </div>

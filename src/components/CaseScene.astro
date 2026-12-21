@@ -1,0 +1,79 @@
+---
+import type { Locale } from '@/content/schemas';
+import type { Project } from '@/lib/content';
+import { getSkillNames } from '@/lib/content';
+import { useLocale } from '@/lib/page';
+import ExternalLink from './ExternalLink.astro';
+import Rig from './Rig.astro';
+import Svg from './Svg.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  /** Deja el texto a la derecha. */
+  flip: boolean;
+}
+
+const { locale, project, flip } = Astro.props;
+const { ui, t, path } = useLocale(locale);
+const names = await getSkillNames(project.stack);
+const stack = project.stack.map((id, index) => ({ id, name: names[index] }));
+---
+
+<article
+  data-scene="sticky"
+  class:list={['scene', flip && 'scene-flip']}
+  style={{ '--bg': project.tone.background, '--fg': project.tone.foreground }}
+>
+  <div class="stage">
+    {/* Portada de la escena. El título real está más abajo, con los links. */}
+    <div class="scene-title" aria-hidden="true">
+      <Svg
+        folder="logos"
+        name={project.slug}
+        class={project.logoHasName ? 'scene-logo scene-logo-only' : 'scene-logo'}
+      />
+      {!project.logoHasName && <span class="display">{project.title}</span>}
+    </div>
+
+    <Rig locale={locale} project={project} />
+
+    <div class="scene-info">
+      <Svg folder="logos" name={project.slug} class="h-12 lg:h-20" />
+      <h3 class="mt-4 text-xl font-bold lg:mt-6 lg:text-2xl">{project.title}</h3>
+      {project.tagline && (
+        <p class="display mt-2 text-[clamp(1.75rem,7.5vw,2.75rem)] text-balance lg:text-[clamp(2.25rem,3.6vw,4.25rem)]">
+          {t(project.tagline)}
+        </p>
+      )}
+      <p class="mt-4 lg:text-lg">
+        {ui.roles[project.role]}
+        {project.collaboration && `. ${ui.collaboration}`}
+      </p>
+      <ul class="mt-4 flex flex-wrap gap-4">
+        {stack.map(({ id, name }) => (
+          <li title={name}>
+            <Svg folder="icons" name={id} class="h-7 lg:h-8" />
+            <span class="sr-only">{name}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <a
+          href={path(`/proyectos/${project.slug}/`)}
+          class="button hover:bg-(--fg) hover:text-(--bg)"
+        >
+          {ui.viewProject}
+          <span class="sr-only">&nbsp;{project.title}</span>
+        </a>
+        <ExternalLink
+          href={project.demoUrl}
+          hint={`${project.title} ${ui.opensInNewTab}`}
+          class="link py-3 font-semibold"
+        >
+          {ui.viewSite}
+        </ExternalLink>
+      </div>
+    </div>
+  </div>
+</article>

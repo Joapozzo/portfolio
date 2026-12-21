@@ -1,0 +1,19 @@
+---
+/** Inserta un SVG de src/assets heredando el color del texto. Es decorativo: el nombre va al lado. */
+interface Props {
+  folder: 'logos' | 'icons';
+  name: string;
+  class?: string;
+}
+
+const { folder, name, class: className } = Astro.props;
+const files = import.meta.glob<string>('/src/assets/{logos,icons}/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const svg = files[`/src/assets/${folder}/${name}.svg`];
+if (!svg) throw new Error(`Falta src/assets/${folder}/${name}.svg`);
+---
+
+<span aria-hidden="true" class:list={['svg', className]} set:html={svg} />

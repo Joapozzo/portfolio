@@ -1,0 +1,109 @@
+/*
+ * Dispositivos dibujados con CSS. Se dimensionan con `--w` (ancho) y la página de adentro se recorre
+ * con `--s`, de 0 (arriba de todo) a 1 (final de la captura).
+ */
+@layer components {
+  .svg {
+    display: inline-block;
+    flex: none;
+  }
+}
+
+.svg > svg {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.device {
+  position: relative;
+  width: var(--w);
+  transform-style: preserve-3d;
+}
+
+.lid {
+  position: relative;
+  transform-style: preserve-3d;
+  padding: calc(var(--w) * var(--bezel));
+  border-radius: calc(var(--w) * var(--radius));
+  background: #0b0b0c;
+  box-shadow:
+    inset 0 0 0 calc(var(--w) * 0.004) #6f7176,
+    inset 0 0 0 calc(var(--w) * 0.007) #1b1c1f;
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--screen);
+  border-radius: calc(var(--w) * (var(--radius) - var(--bezel) * 0.8));
+  background: #1b1c1f;
+  container-type: size;
+  backface-visibility: hidden;
+}
+
+.page {
+  transform: translateY(calc(var(--s, 0) * (100cqh - 100%)));
+}
+
+.page img {
+  display: block;
+  width: 100%;
+  min-height: 100cqh;
+  object-fit: cover;
+  object-position: top;
+}
+
+.mac {
+  --bezel: 0.016;
+  --radius: 0.024;
+  --screen: 16 / 10;
+}
+
+.mac .lid {
+  transform-origin: 50% 100%;
+  transform: rotateX(calc((1 - var(--open, 1)) * -88deg));
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.mac .base {
+  position: relative;
+  width: 118%;
+  height: calc(var(--w) * 0.026);
+  margin-left: -9%;
+  border-radius: calc(var(--w) * 0.004) calc(var(--w) * 0.004) calc(var(--w) * 0.03)
+    calc(var(--w) * 0.03);
+  background: linear-gradient(#d9dade, #9a9ca2 55%, #5e6066);
+}
+
+.mac .base::after {
+  content: '';
+  position: absolute;
+  inset: 0 42% 62%;
+  border-radius: 0 0 calc(var(--w) * 0.01) calc(var(--w) * 0.01);
+  background: #7d7f85;
+}
+
+.ipad {
+  --bezel: 0.036;
+  --radius: 0.062;
+  --screen: 3 / 4;
+}
+
+.iphone {
+  --bezel: 0.034;
+  --radius: 0.15;
+  --screen: 390 / 844;
+}
+
+.iphone .screen::after {
+  content: '';
+  position: absolute;
+  top: 1.4%;
+  left: 35%;
+  width: 30%;
+  height: 3.6%;
+  border-radius: 99px;
+  background: #0b0b0c;
+}

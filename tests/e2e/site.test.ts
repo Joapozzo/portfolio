@@ -18,8 +18,9 @@ test('la home presenta a Joaquín y muestra cada proyecto una vez', async ({ pag
 
   const featured = projects.filter((project) => project.featured);
   await expect(page.locator('#proyectos article')).toHaveCount(featured.length);
+  await expect(page.locator('a[data-scene="view"]')).toHaveCount(projects.length - featured.length);
   for (const { slug } of projects) {
-    await expect(page.locator(`[style*="view-transition-name:shot-${slug}"]`)).toHaveCount(1);
+    await expect(page.locator(`main a[href="/proyectos/${slug}/"]`).first()).toBeAttached();
   }
 });
 
@@ -87,4 +88,36 @@ test('se puede saltar al contenido con el teclado', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Saltar al contenido' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#contenido')).toBeFocused();
+});
+
+test('las escenas avanzan con el scroll', async ({ page }) => {
+  await page.goto('/');
+  const scene = page.locator('#proyectos .scene').first();
+  const progress = () => scene.evaluate((el) => Number(el.style.getPropertyValue('--p')));
+
+  await expect.poll(progress).toBe(0);
+  await scene.evaluate((el) =>
+    window.scrollTo({
+      top: el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight,
+      behavior: 'instant',
+    })
+  );
+  await expect.poll(progress).toBe(1);
+  await expect(scene.getByRole('link', { name: 'Ver proyecto' })).toBeInViewport();
+});
+
+test('un link de una escena se ve al recibir foco con el teclado', async ({ page }) => {
+  await page.goto('/');
+  const scene = page.locator('#proyectos .scene').first();
+  await page.getByRole('link', { name: 'Contactame' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(scene.getByRole('link', { name: 'Ver proyecto' })).toBeFocused();
+  await expect(scene.locator('.scene-info')).toHaveCSS('opacity', '1');
+});
+
+test('con movimiento reducido no hay escenas fijas', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveClass(/motion/);
+  await expect(page.locator('.scene-info').first()).toHaveCSS('opacity', '1');
 });

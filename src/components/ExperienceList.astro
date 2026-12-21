@@ -21,12 +21,17 @@ const jobs = (await getExperience()).map((job) => ({
 ---
 
 <section id="experiencia" class="wrap py-20 lg:py-32">
-  <h2 class="display text-[clamp(2.25rem,6vw,5rem)]">{ui.experienceTitle}</h2>
+  <h2 data-scene="enter" class="display slide text-[clamp(2.75rem,9vw,8.5rem)]">
+    {ui.experienceTitle}
+  </h2>
   <ol class="mt-10 lg:mt-16">
     {jobs.map((job) => (
-      <li class="grid gap-6 border-t-2 border-ink py-8 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-12">
+      <li
+        data-scene="enter"
+        class="rise grid gap-6 border-t-2 border-ink py-8 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-12"
+      >
         <div>
-          <h3 class="text-3xl font-extrabold tracking-tight lg:text-5xl">
+          <h3 class="display text-4xl lg:text-6xl">
             {job.companyUrl ? (
               <ExternalLink href={job.companyUrl} hint={ui.opensInNewTab} class="link decoration-2">
                 {job.company}

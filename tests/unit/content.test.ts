@@ -30,6 +30,13 @@ describe('contenido publicado', () => {
     expect(() => z.array(educationSchema).parse(read('education'))).not.toThrow();
   });
 
+  it('tiene un logo por proyecto y un ícono por skill', () => {
+    const assets = resolve(import.meta.dirname, '../../src/assets');
+    for (const { slug } of projects)
+      expect(existsSync(`${assets}/logos/${slug}.svg`), slug).toBe(true);
+    for (const { id } of skills) expect(existsSync(`${assets}/icons/${id}.svg`), id).toBe(true);
+  });
+
   it('no tiene referencias rotas', () => {
     expect(findRelationErrors({ projects, skills, experience })).toEqual([]);
   });
@@ -39,8 +46,8 @@ describe('validación', () => {
   const [project] = projects;
   if (!project) throw new Error('No hay proyectos');
 
-  it('rechaza un destacado sin color propio', () => {
-    const result = projectSchema.safeParse({ ...project, featured: true, tone: undefined });
+  it('rechaza un destacado sin frase', () => {
+    const result = projectSchema.safeParse({ ...project, featured: true, tagline: undefined });
     expect(result.success).toBe(false);
   });
 
