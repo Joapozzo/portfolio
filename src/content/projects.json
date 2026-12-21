@@ -19,12 +19,9 @@
     "logoHasName": true,
     "demoUrl": "https://loopin.com.ar/",
     "screens": {
-      "mac": ["../assets/projects/loopin/mac-1.webp", "../assets/projects/loopin/mac-2.webp"],
-      "ipad": ["../assets/projects/loopin/ipad-1.webp", "../assets/projects/loopin/ipad-2.webp"],
-      "iphone": [
-        "../assets/projects/loopin/iphone-1.webp",
-        "../assets/projects/loopin/iphone-2.webp"
-      ]
+      "mac": ["../assets/projects/loopin/mac.webp"],
+      "ipad": ["../assets/projects/loopin/ipad.webp"],
+      "iphone": ["../assets/projects/loopin/iphone.webp"]
     },
     "stack": ["nextjs", "typescript", "tailwind"],
     "highlights": [
@@ -61,9 +58,9 @@
     "logoHasName": true,
     "demoUrl": "https://ucfa.com.ar",
     "screens": {
-      "mac": ["../assets/projects/ucfa/mac-1.webp", "../assets/projects/ucfa/mac-2.webp"],
-      "ipad": ["../assets/projects/ucfa/ipad-1.webp", "../assets/projects/ucfa/ipad-2.webp"],
-      "iphone": ["../assets/projects/ucfa/iphone-1.webp", "../assets/projects/ucfa/iphone-2.webp"]
+      "mac": ["../assets/projects/ucfa/mac.webp"],
+      "ipad": ["../assets/projects/ucfa/ipad.webp"],
+      "iphone": ["../assets/projects/ucfa/iphone.webp"]
     },
     "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma"],
     "highlights": [
@@ -111,18 +108,9 @@
     "scene": "fan",
     "demoUrl": "https://coparelampago.com/",
     "screens": {
-      "mac": [
-        "../assets/projects/copa-relampago/mac-1.webp",
-        "../assets/projects/copa-relampago/mac-2.webp"
-      ],
-      "ipad": [
-        "../assets/projects/copa-relampago/ipad-1.webp",
-        "../assets/projects/copa-relampago/ipad-2.webp"
-      ],
-      "iphone": [
-        "../assets/projects/copa-relampago/iphone-1.webp",
-        "../assets/projects/copa-relampago/iphone-2.webp"
-      ]
+      "mac": ["../assets/projects/copa-relampago/mac.webp"],
+      "ipad": ["../assets/projects/copa-relampago/ipad.webp"],
+      "iphone": ["../assets/projects/copa-relampago/iphone.webp"]
     },
     "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma"],
     "highlights": [
@@ -168,15 +156,9 @@
     "logoHasName": true,
     "demoUrl": "https://altiplanoexperience.com/",
     "screens": {
-      "mac": ["../assets/projects/altiplano/mac-1.webp", "../assets/projects/altiplano/mac-2.webp"],
-      "ipad": [
-        "../assets/projects/altiplano/ipad-1.webp",
-        "../assets/projects/altiplano/ipad-2.webp"
-      ],
-      "iphone": [
-        "../assets/projects/altiplano/iphone-1.webp",
-        "../assets/projects/altiplano/iphone-2.webp"
-      ]
+      "mac": ["../assets/projects/altiplano/mac.webp"],
+      "ipad": ["../assets/projects/altiplano/ipad.webp"],
+      "iphone": ["../assets/projects/altiplano/iphone.webp"]
     },
     "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma", "express", "firebase"],
     "highlights": [
@@ -225,12 +207,9 @@
     "logoHasName": true,
     "demoUrl": "https://maxshop.com.ar",
     "screens": {
-      "mac": ["../assets/projects/maxshop/mac-1.webp", "../assets/projects/maxshop/mac-2.webp"],
-      "ipad": ["../assets/projects/maxshop/ipad-1.webp", "../assets/projects/maxshop/ipad-2.webp"],
-      "iphone": [
-        "../assets/projects/maxshop/iphone-1.webp",
-        "../assets/projects/maxshop/iphone-2.webp"
-      ]
+      "mac": ["../assets/projects/maxshop/mac.webp"],
+      "ipad": ["../assets/projects/maxshop/ipad.webp"],
+      "iphone": ["../assets/projects/maxshop/iphone.webp"]
     },
     "collaboration": true,
     "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma", "tailwind", "firebase"],

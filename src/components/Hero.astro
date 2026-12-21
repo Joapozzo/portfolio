@@ -21,6 +21,12 @@ const columns = [0, 1, 2, 3].map((column) =>
     return { project: cases[index]!, kind: (row + column) % 2 === 0 ? 'iphone' : 'mac' } as const;
   })
 );
+
+/** El muro usa solo la primera pantalla de cada captura, no la página completa. */
+const folds = {
+  iphone: { width: 390, height: 844, widths: [200, 390] },
+  mac: { width: 800, height: 500, widths: [480, 800] },
+};
 ---
 
 <section data-scene="sticky" class="scene hero">
@@ -68,7 +74,9 @@ const columns = [0, 1, 2, 3].map((column) =>
               <Image
                 src={project.screens[kind]?.[0] ?? project.screens.mac[0]!}
                 alt=""
-                widths={kind === 'iphone' ? [200, 390] : [480, 800]}
+                {...folds[kind]}
+                fit="cover"
+                position="top"
                 sizes={
                   kind === 'iphone'
                     ? '(min-width: 1024px) 17vw, 34vw'
