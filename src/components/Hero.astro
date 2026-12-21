@@ -17,7 +17,7 @@ const profile = await getProfile();
 /** Cuatro columnas de capturas que se cruzan: arrancan de costado y terminan cubriendo la pantalla. */
 const columns = [0, 1, 2, 3].map((column) =>
   [0, 1, 2, 3, 4, 5].map((row) => {
-    const index = (column * 2 + row) % cases.length;
+    const index = (column + row) % cases.length;
     return { project: cases[index]!, kind: (row + column) % 2 === 0 ? 'iphone' : 'mac' } as const;
   })
 );
@@ -74,7 +74,11 @@ const columns = [0, 1, 2, 3].map((column) =>
                     ? '(min-width: 1024px) 17vw, 34vw'
                     : '(min-width: 1024px) 36vw, 70vw'
                 }
-                loading={column > 1 && row < 3 ? 'eager' : 'lazy'}
+                loading={
+                  (column === 2 && row < 2) || (column === 3 && row > 1 && row < 5)
+                    ? 'eager'
+                    : 'lazy'
+                }
               />
             </div>
           ))}

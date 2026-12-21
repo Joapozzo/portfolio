@@ -442,7 +442,7 @@
   .hero-text {
     justify-content: center;
     max-width: 55vw;
-    padding-top: 4rem;
+    padding-block: 0 5rem;
   }
 
   .wall {
