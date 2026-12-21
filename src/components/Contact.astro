@@ -1,0 +1,46 @@
+---
+import type { Locale } from '@/content/schemas';
+import { getProfile } from '@/lib/content';
+import { useLocale } from '@/lib/page';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { ui, t } = useLocale(locale);
+const profile = await getProfile();
+const email = profile.socials.find((social) => social.id === 'email');
+const others = profile.socials.filter((social) => social.id !== 'email');
+---
+
+<footer id="contacto" class="bg-signal text-white">
+  <div class="wrap flex flex-col gap-12 py-20 lg:py-28">
+    <h2 class="display text-[clamp(2.25rem,11vw,10rem)]">{ui.contactTitle}</h2>
+    {email && (
+      <a
+        href={email.href}
+        class="link self-start text-[clamp(1.35rem,4vw,3.25rem)] font-semibold tracking-tight"
+      >
+        {email.href.replace('mailto:', '')}
+      </a>
+    )}
+    <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 text-lg">
+      <ul class="flex flex-wrap gap-x-8">
+        {others.map((social) => (
+          <li>
+            <ExternalLink
+              href={social.href}
+              hint={ui.opensInNewTab}
+              class="link inline-block py-2 font-semibold"
+            >
+              {t(social.label)}
+            </ExternalLink>
+          </li>
+        ))}
+      </ul>
+      <p>{t(profile.location)}</p>
+    </div>
+  </div>
+</footer>

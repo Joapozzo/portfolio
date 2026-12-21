@@ -1,0 +1,54 @@
+---
+import type { Locale } from '@/content/schemas';
+import { localizePath } from '@/i18n';
+import { site } from '@/lib/content';
+import { useLocale } from '@/lib/page';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  name: string;
+  /** Path sin prefijo de idioma, para el selector. */
+  pagePath: string;
+}
+
+const { locale, name, pagePath } = Astro.props;
+const { ui, t, path } = useLocale(locale);
+const otherLocales = site.locales.filter((item) => item !== locale);
+---
+
+<header class="sticky top-0 z-40 bg-paper">
+  <div class="wrap flex flex-wrap items-center gap-x-8 py-2 md:py-3">
+    <a href={path('/')} class="mr-auto py-2 text-lg font-extrabold tracking-tight">
+      {name}
+    </a>
+    <nav aria-label={ui.mainNav} class="order-last w-full md:order-none md:w-auto">
+      <ul class="flex justify-between gap-x-2 text-[0.9375rem] font-medium md:gap-x-7">
+        {site.nav.map((item) => (
+          <li>
+            <a
+              href={path(item.href)}
+              class="inline-block py-2 decoration-2 underline-offset-[0.35em] hover:underline"
+            >
+              {t(item.label)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {otherLocales.length > 0 && (
+      <nav aria-label={ui.languageNav}>
+        {otherLocales.map((item) => (
+          <a
+            href={localizePath(pagePath, item, site.defaultLocale)}
+            hreflang={item}
+            class="link p-2"
+          >
+            {item.toUpperCase()}
+          </a>
+        ))}
+      </nav>
+    )}
+    <ThemeToggle label={ui.themeToggle} />
+  </div>
+</header>

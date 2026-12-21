@@ -1,0 +1,85 @@
+[
+  {
+    "id": "main",
+    "name": "Joaquín Pozzo",
+    "role": {
+      "es": "Frontend Developer"
+    },
+    "location": {
+      "es": "Córdoba, Argentina"
+    },
+    "availability": {
+      "active": true,
+      "label": {
+        "es": "Disponible para trabajar"
+      },
+      "href": "https://linkedin.com/in/joaquin-pozzo-49b31a262"
+    },
+    "hero": {
+      "es": "Desarrollo productos web con React, Next.js y TypeScript, desde el diseño de la interfaz hasta que están online. También construí APIs y bases de datos, así que entiendo lo que pasa del otro lado."
+    },
+    "about": [
+      {
+        "es": "Empecé a programar en 2022, cuando arranqué la carrera de Analista en Sistemas. Ese mismo año comencé a trabajar en Gentío MKT, donde diseño y desarrollo sitios para los clientes de la agencia."
+      },
+      {
+        "es": "Desde 2025 también soy Frontend Developer en Loopin, una app de fidelización para comercios, donde participo en las decisiones de front."
+      },
+      {
+        "es": "Me enfoco en el frontend, con base en diseño de interfaces. Además desarrollé proyectos full stack con Node.js, PostgreSQL y Prisma, y eso me ayuda a pensar cada pantalla junto con los datos y la API que necesita."
+      }
+    ],
+    "languages": [
+      {
+        "name": {
+          "es": "Español"
+        },
+        "level": {
+          "es": "Nativo"
+        }
+      },
+      {
+        "name": {
+          "es": "Inglés"
+        },
+        "level": {
+          "es": "Básico-intermedio"
+        }
+      }
+    ],
+    "photos": {
+      "avatar": "../assets/profile/avatar.jpg",
+      "about": "../assets/profile/about.webp"
+    },
+    "socials": [
+      {
+        "id": "email",
+        "label": {
+          "es": "Email"
+        },
+        "href": "mailto:pozzojoa@gmail.com"
+      },
+      {
+        "id": "linkedin",
+        "label": {
+          "es": "LinkedIn"
+        },
+        "href": "https://linkedin.com/in/joaquin-pozzo-49b31a262"
+      },
+      {
+        "id": "github",
+        "label": {
+          "es": "GitHub"
+        },
+        "href": "https://github.com/Joapozzo"
+      },
+      {
+        "id": "whatsapp",
+        "label": {
+          "es": "WhatsApp"
+        },
+        "href": "https://wa.me/543517021495"
+      }
+    ]
+  }
+]

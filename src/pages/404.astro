@@ -1,0 +1,24 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { site } from '@/lib/content';
+import { useLocale } from '@/lib/page';
+
+const locale = site.defaultLocale;
+const { ui, path } = useLocale(locale);
+---
+
+<Layout
+  locale={locale}
+  title={site.titleTemplate.replace('%s', ui.notFoundTitle)}
+  description={ui.notFoundText}
+  pagePath="/404/"
+  noindex
+>
+  <div class="wrap py-24 lg:py-40">
+    <h1 class="display text-[clamp(2.5rem,9vw,8rem)]">{ui.notFoundTitle}</h1>
+    <p class="mt-8 max-w-[50ch] text-xl">{ui.notFoundText}</p>
+    <a href={path('/')} class="button mt-8 hover:bg-ink hover:text-paper">
+      {ui.backHome}
+    </a>
+  </div>
+</Layout>

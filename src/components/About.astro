@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '@/content/schemas';
+import { getEducation, getProfile } from '@/lib/content';
+import { formatPartialDate } from '@/lib/dates';
+import { useLocale } from '@/lib/page';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { ui, t } = useLocale(locale);
+const profile = await getProfile();
+const education = (await getEducation()).map((item) => ({
+  ...item,
+  period: [item.startDate, item.endDate]
+    .filter((date) => date !== undefined)
+    .map((date) => formatPartialDate(date, locale))
+    .join(' – '),
+}));
+---
+
+<section id="sobre-mi" class="wrap grid gap-10 py-20 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-32">
+  <Image
+    src={profile.photos.about}
+    alt={`${ui.photoOf} ${profile.name}`}
+    widths={[400, 640, 960]}
+    sizes="(min-width: 1024px) 38vw, 92vw"
+    class="aspect-[4/5] w-full object-cover lg:h-full"
+  />
+  <div class="lg:py-4">
+    <h2 class="display text-[clamp(2.25rem,6vw,5rem)]">{ui.aboutTitle}</h2>
+    <div class="mt-8 max-w-[62ch] space-y-5 lg:mt-10 lg:text-xl lg:leading-relaxed">
+      {profile.about.map((paragraph) => (
+        <p>{t(paragraph)}</p>
+      ))}
+    </div>
+    <div class="mt-10 grid gap-10 border-t-2 border-ink pt-8 sm:grid-cols-[2fr_1fr]">
+      <div>
+        <h3 class="text-xl font-bold">{ui.educationTitle}</h3>
+        <ul class="mt-4 space-y-5">
+          {education.map((item) => (
+            <li>
+              <p class="font-semibold">{t(item.title)}</p>
+              <p class="text-muted">{item.institution}</p>
+              {item.period && <p class="text-muted">{item.period}</p>}
+              {item.highlights?.map((highlight) => (
+                <p class="text-muted">{t(highlight)}</p>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold">{ui.languagesTitle}</h3>
+        <ul class="mt-4 space-y-5">
+          {profile.languages.map((language) => (
+            <li>
+              <p class="font-semibold">{t(language.name)}</p>
+              <p class="text-muted">{t(language.level)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

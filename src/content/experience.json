@@ -1,0 +1,58 @@
+[
+  {
+    "id": "loopin",
+    "title": {
+      "es": "Frontend Developer"
+    },
+    "company": "Loopin",
+    "companyUrl": "https://loopin.com.ar/",
+    "employmentLabel": {
+      "es": "Freelance"
+    },
+    "startDate": "2025-05",
+    "endDate": null,
+    "highlights": [
+      {
+        "es": "Desarrollo frontend con Next.js, TypeScript y Tailwind."
+      },
+      {
+        "es": "Participación en la toma de decisiones de front."
+      }
+    ],
+    "projectSlugs": ["loopin"]
+  },
+  {
+    "id": "gentio",
+    "title": {
+      "es": "Diseñador y Desarrollador Web / Web Manager"
+    },
+    "company": "Gentío MKT",
+    "companyUrl": "https://gentiomkt.com/es",
+    "employmentLabel": {
+      "es": "Freelance part-time"
+    },
+    "startDate": "2022",
+    "endDate": null,
+    "highlights": [
+      {
+        "es": "Diseño y desarrollo de sitios corporativos y landings para clientes de la agencia."
+      },
+      {
+        "es": "Desarrollo full stack de Maxshop, una tienda online, en dupla."
+      }
+    ],
+    "projectSlugs": [
+      "maxshop",
+      "zc-seguridad",
+      "gentio",
+      "ducco",
+      "rayces",
+      "rennella",
+      "sommier-world",
+      "bzn",
+      "quantiva",
+      "mglqh",
+      "florencia-diz"
+    ]
+  }
+]

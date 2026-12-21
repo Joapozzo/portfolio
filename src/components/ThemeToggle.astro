@@ -1,0 +1,33 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label={label}
+  class="grid size-11 shrink-0 cursor-pointer place-items-center"
+>
+  <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+    <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  import { THEME_STORAGE_KEY, type Theme } from '@/lib/theme';
+
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const theme: Theme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Sin localStorage el cambio dura lo que dura la página.
+    }
+  });
+</script>

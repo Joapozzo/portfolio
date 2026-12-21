@@ -1,0 +1,401 @@
+[
+  {
+    "slug": "loopin",
+    "title": "Loopin",
+    "description": {
+      "es": "Frontend de una app de puntos y beneficios para comercios."
+    },
+    "category": "apps",
+    "role": "frontend",
+    "featured": true,
+    "tone": {
+      "background": "#d9d0ff",
+      "foreground": "#1d1147"
+    },
+    "demoUrl": "https://loopin.com.ar/",
+    "images": {
+      "desktop": "../assets/projects/loopin/desktop.webp",
+      "mobile": "../assets/projects/loopin/mobile.webp",
+      "extra": ["../assets/projects/loopin/extra.webp"]
+    },
+    "stack": ["nextjs", "typescript", "tailwind"],
+    "highlights": [
+      {
+        "es": "Programa de puntos y cupones para comercios locales."
+      }
+    ],
+    "caseStudy": {
+      "problem": {
+        "es": "Un comercio de barrio no siempre tiene una forma simple de lograr que quien compró una vez vuelva. Loopin le da un programa de puntos y cupones propio."
+      },
+      "contribution": {
+        "es": "Soy Frontend Developer del producto: desarrollo la interfaz con Next.js, TypeScript y Tailwind, y participo en las decisiones de front."
+      }
+    }
+  },
+  {
+    "slug": "ucfa",
+    "title": "UCFA",
+    "description": {
+      "es": "Sitio institucional y plataforma de gestión para la Unión Cordobesa de Fútbol Amateur."
+    },
+    "category": "apps",
+    "role": "fullstack",
+    "featured": true,
+    "tone": {
+      "background": "#0f3d2c",
+      "foreground": "#ecf7ef"
+    },
+    "demoUrl": "https://ucfa.com.ar",
+    "images": {
+      "desktop": "../assets/projects/ucfa/desktop.webp",
+      "mobile": "../assets/projects/ucfa/mobile.webp",
+      "extra": ["../assets/projects/ucfa/extra.webp"]
+    },
+    "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma"],
+    "highlights": [
+      {
+        "es": "Fixture, resultados y tablas de posiciones."
+      },
+      {
+        "es": "Seguimiento de partidos minuto a minuto."
+      },
+      {
+        "es": "Estadísticas individuales y por equipo."
+      },
+      {
+        "es": "Noticias, registro e inicio de sesión."
+      }
+    ],
+    "caseStudy": {
+      "problem": {
+        "es": "Una liga amateur de fútbol 11 tiene que mantener informados a muchos equipos y jugadores: cuándo juegan, cómo salieron y en qué puesto están."
+      },
+      "contribution": {
+        "es": "Hice el frontend y el backend."
+      },
+      "approach": {
+        "es": "El sitio institucional y la gestión de la liga conviven en un mismo lugar. Fixture, resultados, tablas y estadísticas se consultan desde el celular, y los partidos se siguen minuto a minuto."
+      }
+    }
+  },
+  {
+    "slug": "copa-relampago",
+    "title": "Copa Relámpago",
+    "description": {
+      "es": "Plataforma de gestión para un torneo de fútbol 7: fixture, resultados, estadísticas y distintos roles de usuario."
+    },
+    "category": "apps",
+    "role": "fullstack",
+    "featured": true,
+    "tone": {
+      "background": "#ffd21c",
+      "foreground": "#17160f"
+    },
+    "demoUrl": "https://coparelampago.com/",
+    "images": {
+      "desktop": "../assets/projects/copa-relampago/desktop.webp",
+      "mobile": "../assets/projects/copa-relampago/mobile.webp",
+      "extra": ["../assets/projects/copa-relampago/extra.webp"]
+    },
+    "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma"],
+    "highlights": [
+      {
+        "es": "Generación de fixture y tablas de posiciones."
+      },
+      {
+        "es": "Gestión de planteles, sanciones y estadísticas."
+      },
+      {
+        "es": "Permisos por rol, con accesos para planilleros y capitanes."
+      }
+    ],
+    "caseStudy": {
+      "problem": {
+        "es": "Organizar un torneo de fútbol 7 implica cruzar equipos, zonas, canchas y horarios, y después mantener al día resultados, sanciones y tablas."
+      },
+      "contribution": {
+        "es": "Hice el frontend y el backend."
+      },
+      "approach": {
+        "es": "El fixture se genera a partir de las zonas, las canchas y la franja horaria, y verifica que cada cancha esté disponible. Cada rol, como planillero o capitán, accede solo a lo que le corresponde."
+      }
+    }
+  },
+  {
+    "slug": "altiplano",
+    "title": "Altiplano Experience",
+    "description": {
+      "es": "Plataforma de expediciones y trekking con calendario de salidas, destinos y reservas."
+    },
+    "category": "apps",
+    "role": "fullstack",
+    "featured": true,
+    "tone": {
+      "background": "#174a7c",
+      "foreground": "#eef6ff"
+    },
+    "demoUrl": "https://altiplanoexperience.com/",
+    "images": {
+      "desktop": "../assets/projects/altiplano/desktop.webp",
+      "mobile": "../assets/projects/altiplano/mobile.webp",
+      "extra": ["../assets/projects/altiplano/extra.webp"]
+    },
+    "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma", "express", "firebase"],
+    "highlights": [
+      {
+        "es": "Calendario de salidas con control de cupos."
+      },
+      {
+        "es": "Inscripciones con seguimiento de reserva y saldo."
+      },
+      {
+        "es": "Cuestionario de nivel que orienta la elección de la salida."
+      },
+      {
+        "es": "Datos personales y médicos cifrados en la base."
+      }
+    ],
+    "caseStudy": {
+      "problem": {
+        "es": "Vender expediciones de montaña no es vender un producto cualquiera: los cupos son pocos, el nivel de cada persona importa y hay que pedir datos médicos."
+      },
+      "contribution": {
+        "es": "Hice el frontend y el backend."
+      },
+      "approach": {
+        "es": "Un cuestionario orienta a cada persona según su nivel. La inscripción valida que queden cupos, y los datos personales y médicos sensibles se guardan cifrados."
+      }
+    }
+  },
+  {
+    "slug": "maxshop",
+    "title": "Maxshop",
+    "description": {
+      "es": "Tienda online de herramientas, tecnología y hogar, con panel de administración."
+    },
+    "category": "ecommerce",
+    "role": "fullstack",
+    "featured": true,
+    "tone": {
+      "background": "#f58a34",
+      "foreground": "#1c1206"
+    },
+    "demoUrl": "https://maxshop.com.ar",
+    "collaboration": true,
+    "images": {
+      "desktop": "../assets/projects/maxshop/desktop.webp",
+      "mobile": "../assets/projects/maxshop/mobile.webp",
+      "extra": ["../assets/projects/maxshop/extra.webp"]
+    },
+    "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma", "tailwind", "firebase"],
+    "highlights": [
+      {
+        "es": "Checkout por pasos con cotización de envío de Andreani y pago con Mercado Pago."
+      },
+      {
+        "es": "Registro, inicio de sesión y recuperación de contraseña con Firebase."
+      },
+      {
+        "es": "Panel para administrar productos, ventas y clientes."
+      }
+    ],
+    "caseStudy": {
+      "problem": {
+        "es": "Una tienda online necesita que comprar sea simple para el cliente y que el negocio pueda manejar productos, ventas y clientes sin depender de un desarrollador."
+      },
+      "contribution": {
+        "es": "Lo desarrollamos en dupla desde Gentío MKT. Trabajé en el frontend y en el backend."
+      },
+      "approach": {
+        "es": "El checkout va por pasos, permite comprar como invitado, cotiza el envío con Andreani y cobra con Mercado Pago. Cada estado del pago tiene su propia pantalla, y un panel concentra la administración."
+      }
+    }
+  },
+  {
+    "slug": "gnd",
+    "title": "Grupo Natural Design",
+    "description": {
+      "es": "Ecommerce de indumentaria corporativa."
+    },
+    "category": "ecommerce",
+    "role": "fullstack",
+    "featured": false,
+    "demoUrl": "https://gruponaturaldesign-sigma.vercel.app/",
+    "images": {
+      "desktop": "../assets/projects/gnd/desktop.webp",
+      "mobile": "../assets/projects/gnd/mobile.webp"
+    },
+    "stack": ["nextjs", "typescript", "nodejs", "mysql", "prisma", "tailwind", "express"],
+    "highlights": [
+      {
+        "es": "API propia con Express, Prisma y MySQL."
+      },
+      {
+        "es": "Catálogo sincronizado desde el ERP S-Factory."
+      }
+    ],
+    "note": {
+      "es": "Desarrollé la versión original de este ecommerce. Después el proyecto se delegó, así que el sitio actual puede incluir cambios que no hice yo."
+    }
+  },
+  {
+    "slug": "ducco",
+    "title": "Duccó",
+    "description": {
+      "es": "Sitio corporativo de una mueblería, con sus productos y servicios personalizados."
+    },
+    "category": "sitios-corporativos",
+    "role": "frontend",
+    "featured": false,
+    "demoUrl": "https://ducco.vercel.app/",
+    "images": {
+      "desktop": "../assets/projects/ducco/desktop.webp"
+    },
+    "stack": ["nextjs", "typescript", "tailwind"]
+  },
+  {
+    "slug": "rayces",
+    "title": "Rayces",
+    "description": {
+      "es": "Sitio corporativo de una tienda de muebles a medida."
+    },
+    "category": "sitios-corporativos",
+    "role": "frontend",
+    "featured": false,
+    "demoUrl": "https://rayces.vercel.app/",
+    "images": {
+      "desktop": "../assets/projects/rayces/desktop.webp"
+    },
+    "stack": ["nextjs", "typescript", "tailwind"]
+  },
+  {
+    "slug": "bzn",
+    "title": "Grupo BZN",
+    "description": {
+      "es": "Landing para una desarrolladora inmobiliaria de Córdoba, con foco en la marca y el impacto visual."
+    },
+    "category": "landing",
+    "role": "frontend",
+    "featured": false,
+    "demoUrl": "https://www.bznurbanmaking.com.ar/",
+    "repoUrl": "https://github.com/Joapozzo/bzn-web",
+    "images": {
+      "desktop": "../assets/projects/bzn/desktop.webp"
+    },
+    "stack": ["astro", "react"]
+  },
+  {
+    "slug": "gentio",
+    "title": "Gentío",
+    "description": {
+      "es": "Sitio de una agencia de comunicación, hecho a medida de su identidad visual."
+    },
+    "category": "landing",
+    "role": "frontend",
+    "featured": false,
+    "demoUrl": "https://gentiomkt.com/es",
+    "repoUrl": "https://github.com/perezmariano08/Gentio-Web",
+    "collaboration": true,
+    "images": {
+      "desktop": "../assets/projects/gentio/desktop.webp"
+    },
+    "stack": ["react", "javascript"]
+  },
+  {
+    "slug": "rennella",
+    "title": "Grupo Rennella",
+    "description": {
+      "es": "Landing para una empresa de publicidad exterior con más de 60 años de trayectoria."
+    },
+    "category": "landing",
+    "role": "frontend",
+    "featured": false,
+    "demoUrl": "https://www.gruporennella.com.ar/",
+    "images": {
+      "desktop": "../assets/projects/rennella/desktop.webp",
+      "mobile": "../assets/projects/rennella/mobile.webp"
+    },
+    "stack": ["nextjs", "typescript", "tailwind"]
+  },
+  {
+    "slug": "florencia-diz",
+    "title": "Florencia Diz",
+    "description": {
+      "es": "Landing para un consultorio odontológico de Córdoba, con servicios y agenda."
+    },
+    "category": "landing",
+    "role": "frontend",
+    "featured": false,
+    "demoUrl": "https://www.ortodoncia-florenciadiz.com/",
+    "images": {
+      "desktop": "../assets/projects/florencia-diz/desktop.webp"
+    },
+    "stack": ["nextjs", "typescript"]
+  },
+  {
+    "slug": "mglqh",
+    "title": "Me gusta lo que hago",
+    "description": {
+      "es": "Landing de un proyecto audiovisual, con temporadas y episodios."
+    },
+    "category": "landing",
+    "role": "frontend",
+    "featured": false,
+    "demoUrl": "https://mglqh.vercel.app/",
+    "images": {
+      "desktop": "../assets/projects/mglqh/desktop.webp",
+      "mobile": "../assets/projects/mglqh/mobile.webp"
+    },
+    "stack": ["nextjs", "typescript"]
+  },
+  {
+    "slug": "quantiva",
+    "title": "Quantiva Group",
+    "description": {
+      "es": "Landing para un importador mayorista de termos y productos térmicos."
+    },
+    "category": "landing",
+    "role": "frontend",
+    "featured": false,
+    "demoUrl": "https://quantivagroup.com.ar/",
+    "images": {
+      "desktop": "../assets/projects/quantiva/desktop.webp",
+      "mobile": "../assets/projects/quantiva/mobile.webp"
+    },
+    "stack": ["nextjs", "typescript"]
+  },
+  {
+    "slug": "zc-seguridad",
+    "title": "ZC Seguridad",
+    "description": {
+      "es": "Landing para una empresa de alarmas AJAX en Córdoba."
+    },
+    "category": "landing",
+    "role": "frontend",
+    "featured": false,
+    "demoUrl": "https://zcseguridad.com",
+    "repoUrl": "https://github.com/Joapozzo/zcseguridad",
+    "images": {
+      "desktop": "../assets/projects/zc-seguridad/desktop.webp",
+      "mobile": "../assets/projects/zc-seguridad/mobile.webp"
+    },
+    "stack": ["nextjs", "typescript", "tailwind"]
+  },
+  {
+    "slug": "sommier-world",
+    "title": "Sommier World",
+    "description": {
+      "es": "Landing para una tienda de colchones y sommiers premium en Córdoba, con marcas y sucursales."
+    },
+    "category": "landing",
+    "role": "frontend",
+    "featured": false,
+    "demoUrl": "https://www.sommierworld.com/",
+    "images": {
+      "desktop": "../assets/projects/sommier-world/desktop.webp",
+      "mobile": "../assets/projects/sommier-world/mobile.webp"
+    },
+    "stack": ["nextjs", "typescript"]
+  }
+]

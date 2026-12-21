@@ -1,61 +1,41 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
-import { z } from 'zod';
+import { file } from 'astro/loaders';
+import {
+  createProfileSchema,
+  createProjectSchema,
+  educationSchema,
+  experienceSchema,
+  skillSchema,
+} from './content/schemas';
 
-const embedPolicySchema = z.enum(['live', 'video', 'api']);
-const statusSchema = z.enum(['active', 'development', 'maintenance']);
-
-const bilingualTextSchema = z.object({
-  es: z.string(),
-  en: z.string(),
+const profile = defineCollection({
+  loader: file('src/content/profile.json'),
+  schema: ({ image }) => createProfileSchema(image()),
 });
 
-const linkSchema = z.object({
-  type: z.enum(['live', 'code', 'case']),
-  url: z.url(),
-  label: bilingualTextSchema.optional(),
+const experience = defineCollection({
+  loader: file('src/content/experience.json'),
+  schema: experienceSchema,
 });
 
-const metricSchema = z.object({
-  label: bilingualTextSchema,
-  value: z.string(),
-  verified: z.boolean().default(false),
+const education = defineCollection({
+  loader: file('src/content/education.json'),
+  schema: educationSchema,
 });
 
-const projectSchema = z.object({
-  order: z.number().int().positive(),
-  slug: z.string(),
-  title: bilingualTextSchema,
-  summary: bilingualTextSchema,
-  role: bilingualTextSchema,
-  stack: z.array(z.string()),
-  metrics: z.array(metricSchema).optional(),
-  links: z.array(linkSchema).optional(),
-  embedPolicy: embedPolicySchema.default('video'),
-  embedUrl: z.url().optional(),
-  videoUrl: z.string().optional(),
-  thumbnail: z.string().optional(),
-  status: statusSchema.default('active'),
-  featured: z.boolean().default(true),
-  clientPermission: z.boolean().default(false),
-  tint: z.string().default('#0A84FF'),
-  screenshotIds: z
-    .object({
-      mac: z.array(z.string()).default([]),
-      ipad: z.array(z.string()).default([]),
-      iphone: z.array(z.string()).default([]),
-    })
-    .default({ mac: [], ipad: [], iphone: [] }),
-  serverFlow: z.array(bilingualTextSchema).optional(),
+const skills = defineCollection({
+  loader: file('src/content/skills.json'),
+  schema: skillSchema,
 });
-
-export type Project = z.infer<typeof projectSchema>;
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/projects' }),
-  schema: projectSchema,
+  loader: file('src/content/projects.json', {
+    parser: (raw) => {
+      const list = JSON.parse(raw) as { slug: string }[];
+      return Object.fromEntries(list.map((project) => [project.slug, project]));
+    },
+  }),
+  schema: ({ image }) => createProjectSchema(image()),
 });
 
-export const collections = {
-  projects,
-};
+export const collections = { profile, experience, education, skills, projects };

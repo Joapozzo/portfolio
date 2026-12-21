@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+env:
+  SITE_URL: https://example.com
+
 jobs:
   lighthouse:
     name: Lighthouse
@@ -24,8 +27,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # @astrojs/vercel writes static HTML to .vercel/output/static (not ./dist).
-      # lighthouserc.json serves that directory over HTTP for collect.
       - run: pnpm build
 
       - name: Run Lighthouse CI

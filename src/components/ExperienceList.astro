@@ -1,0 +1,66 @@
+---
+import type { Locale } from '@/content/schemas';
+import { getExperience, getProjects } from '@/lib/content';
+import { formatPartialDate } from '@/lib/dates';
+import { useLocale } from '@/lib/page';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { ui, t, path } = useLocale(locale);
+const titles = new Map((await getProjects()).map((project) => [project.slug, project.title]));
+const jobs = (await getExperience()).map((job) => ({
+  ...job,
+  period: `${formatPartialDate(job.startDate, locale)} – ${
+    job.endDate ? formatPartialDate(job.endDate, locale) : ui.present
+  }`,
+}));
+---
+
+<section id="experiencia" class="wrap py-20 lg:py-32">
+  <h2 class="display text-[clamp(2.25rem,6vw,5rem)]">{ui.experienceTitle}</h2>
+  <ol class="mt-10 lg:mt-16">
+    {jobs.map((job) => (
+      <li class="grid gap-6 border-t-2 border-ink py-8 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-12">
+        <div>
+          <h3 class="text-3xl font-extrabold tracking-tight lg:text-5xl">
+            {job.companyUrl ? (
+              <ExternalLink href={job.companyUrl} hint={ui.opensInNewTab} class="link decoration-2">
+                {job.company}
+              </ExternalLink>
+            ) : (
+              job.company
+            )}
+          </h3>
+          <p class="mt-4 text-muted first-letter:uppercase">{job.period}</p>
+          <p class="text-muted">{t(job.employmentLabel)}</p>
+        </div>
+        <div>
+          <p class="text-xl font-bold lg:text-2xl">{t(job.title)}</p>
+          <ul class="mt-4 max-w-[60ch] space-y-2">
+            {job.highlights.map((item) => (
+              <li>{t(item)}</li>
+            ))}
+          </ul>
+          {job.projectSlugs.length > 0 && (
+            <div class="mt-6">
+              <h4 class="font-bold">{ui.projectsAtJob}</h4>
+              <ul class="mt-1 flex flex-wrap gap-x-5">
+                {job.projectSlugs.map((slug) => (
+                  <li>
+                    <a href={path(`/proyectos/${slug}/`)} class="link inline-block py-1.5">
+                      {titles.get(slug)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

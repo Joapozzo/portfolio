@@ -1,0 +1,43 @@
+---
+import type { Locale } from '@/content/schemas';
+import { getSkills } from '@/lib/content';
+import { useLocale } from '@/lib/page';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { ui } = useLocale(locale);
+const skills = await getSkills();
+const featured = skills.filter((skill) => skill.featured);
+const groups = Object.entries(ui.skillGroups)
+  .map(([group, label]) => ({
+    label,
+    names: skills
+      .filter((skill) => skill.group === group && !skill.featured)
+      .map((skill) => skill.name),
+  }))
+  .filter(({ names }) => names.length > 0);
+---
+
+<section class="bg-ink text-paper">
+  <div class="wrap py-20 lg:py-28">
+    <h2 class="text-xl font-bold lg:text-2xl">{ui.skillsTitle}</h2>
+    <ul class="display mt-6 flex flex-wrap gap-x-[0.5em] gap-y-2 text-[clamp(2rem,6.4vw,6rem)]">
+      {featured.map((skill) => (
+        <li>{skill.name}</li>
+      ))}
+    </ul>
+    <dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 lg:mt-20 lg:grid-cols-6">
+      {groups.map(({ label, names }) => (
+        <div>
+          <dt class="font-bold">{label}</dt>
+          {names.map((name) => (
+            <dd class="mt-1">{name}</dd>
+          ))}
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '@/content/schemas';
+import { getSkillNames, type Project } from '@/lib/content';
+import { useLocale } from '@/lib/page';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  /** Invierte el lado de las capturas. */
+  flip: boolean;
+}
+
+const { locale, project, flip } = Astro.props;
+const { ui, t, path } = useLocale(locale);
+const stack = await getSkillNames(project.stack);
+const { desktop, mobile } = project.images;
+---
+
+<article
+  class="overflow-hidden"
+  style={{ background: project.tone?.background, color: project.tone?.foreground }}
+>
+  <div class="wrap py-14 lg:py-24">
+    <h3 class="display text-[clamp(2.5rem,10vw,8.5rem)] wrap-anywhere">{project.title}</h3>
+    <div
+      class:list={[
+        'mt-8 grid gap-10 lg:mt-12 lg:items-center lg:gap-16',
+        flip ? 'lg:grid-cols-[3fr_8fr]' : 'lg:grid-cols-[8fr_3fr]',
+      ]}
+    >
+      <div class:list={['relative pr-[9%]', flip && 'lg:order-last']}>
+        <Image
+          src={desktop}
+          alt={`${project.title} ${ui.desktopShot}`}
+          widths={[480, 800, 1200, 1430]}
+          sizes="(min-width: 1440px) 850px, (min-width: 1024px) 60vw, 84vw"
+          class="w-full"
+          style={{ viewTransitionName: `shot-${project.slug}` }}
+        />
+        {mobile && (
+          <div class="absolute right-0 -bottom-[7%] w-[21%]">
+            <Image
+              src={mobile}
+              alt={`${project.title} ${ui.mobileShot}`}
+              widths={[180, 390]}
+              sizes="(min-width: 1024px) 190px, 20vw"
+              class="float w-full shadow-[0_0_0_4px_var(--tone)]"
+              style={{ '--tone': project.tone?.background }}
+            />
+          </div>
+        )}
+      </div>
+      <div class="mt-4 lg:mt-0">
+        <p class="text-xl leading-snug font-medium lg:text-2xl lg:leading-snug">
+          {t(project.description)}
+        </p>
+        <dl class="mt-6 space-y-3 text-base">
+          <div>
+            <dt class="font-bold">{ui.role}</dt>
+            <dd>{ui.roles[project.role]}</dd>
+            {project.collaboration && <dd>{ui.collaboration}</dd>}
+          </div>
+          <div>
+            <dt class="font-bold">{ui.stack}</dt>
+            <dd>{stack.join(', ')}</dd>
+          </div>
+        </dl>
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={path(`/proyectos/${project.slug}/`)}
+            class="button hover:bg-(--fg) hover:text-(--bg)"
+            style={{ '--fg': project.tone?.foreground, '--bg': project.tone?.background }}
+          >
+            {ui.viewProject}
+            <span class="sr-only">&nbsp;{project.title}</span>
+          </a>
+          <ExternalLink
+            href={project.demoUrl}
+            hint={`${project.title} ${ui.opensInNewTab}`}
+            class="link py-3 font-semibold"
+          >
+            {ui.viewSite}
+          </ExternalLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

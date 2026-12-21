@@ -1,0 +1,40 @@
+---
+import About from '@/components/About.astro';
+import CaseSection from '@/components/CaseSection.astro';
+import Contact from '@/components/Contact.astro';
+import ExperienceList from '@/components/ExperienceList.astro';
+import Hero from '@/components/Hero.astro';
+import ProjectGrid from '@/components/ProjectGrid.astro';
+import SkillList from '@/components/SkillList.astro';
+import Layout from '@/layouts/Layout.astro';
+import { getProjects, site } from '@/lib/content';
+import { localePaths, useLocale } from '@/lib/page';
+
+export const getStaticPaths = () => localePaths;
+
+const { locale } = Astro.props;
+const { ui, t } = useLocale(locale);
+const projects = await getProjects();
+const cases = projects.filter((project) => project.featured);
+const others = projects.filter((project) => !project.featured);
+---
+
+<Layout
+  locale={locale}
+  title={t(site.seo.title)}
+  description={t(site.seo.description)}
+  pagePath="/"
+>
+  <Hero locale={locale} cases={cases} />
+  <section id="proyectos">
+    <h2 class="sr-only">{ui.casesTitle}</h2>
+    {cases.map((project, index) => (
+      <CaseSection locale={locale} project={project} flip={index % 2 === 1} />
+    ))}
+  </section>
+  <ExperienceList locale={locale} />
+  <ProjectGrid locale={locale} projects={others} />
+  <SkillList locale={locale} />
+  <About locale={locale} />
+  <Contact locale={locale} slot="footer" />
+</Layout>

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "react",
+    "name": "React",
+    "group": "frontend",
+    "featured": true
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "group": "frontend",
+    "featured": true
+  },
+  {
+    "id": "astro",
+    "name": "Astro",
+    "group": "frontend",
+    "featured": true
+  },
+  {
+    "id": "tailwind",
+    "name": "Tailwind CSS",
+    "group": "frontend",
+    "featured": true
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "group": "languages",
+    "featured": true
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "group": "languages",
+    "featured": true
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "group": "backend"
+  },
+  {
+    "id": "express",
+    "name": "Express",
+    "group": "backend"
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "group": "data"
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL",
+    "group": "data"
+  },
+  {
+    "id": "prisma",
+    "name": "Prisma",
+    "group": "data"
+  },
+  {
+    "id": "firebase",
+    "name": "Firebase",
+    "group": "cloud"
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "group": "design"
+  },
+  {
+    "id": "illustrator",
+    "name": "Adobe Illustrator",
+    "group": "design"
+  },
+  {
+    "id": "photoshop",
+    "name": "Adobe Photoshop",
+    "group": "design"
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "group": "workflow"
+  },
+  {
+    "id": "scrum",
+    "name": "Scrum",
+    "group": "workflow"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "group": "ai"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "group": "ai"
+  },
+  {
+    "id": "gpt",
+    "name": "GPT",
+    "group": "ai"
+  }
+]

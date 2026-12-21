@@ -1,130 +1,92 @@
 ---
-import '../styles/global.css';
-import { getLangFromUrl, useTranslations, getLocalizedPath, getHrefLang } from '@/i18n';
-import { getPersonJsonLd, getWebsiteJsonLd } from '@/lib/seo';
-import TopChrome from '@/components/TopChrome.astro';
-import Dock from '@/components/Dock';
-import BottomTabBar from '@/components/BottomTabBar';
+import '@fontsource-variable/archivo/wdth.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
 import ThemeScript from '@/components/ThemeScript.astro';
-import Footer from '@/components/Footer.astro';
-import GridOverlay from '@/components/GridOverlay';
-import ChatWidget from '@/components/ChatWidget';
-import { site } from '@/content/site';
+import type { Locale } from '@/content/schemas';
+import { localizePath } from '@/i18n';
+import { getProfile, site } from '@/lib/content';
+import { useLocale } from '@/lib/page';
 
 interface Props {
-  title?: string;
-  description?: string;
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path sin prefijo de idioma. */
+  pagePath: string;
   ogImage?: string;
-  canonicalPath?: string;
-  hideChrome?: boolean;
+  noindex?: boolean;
 }
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-
 const {
-  title = t('meta.title'),
-  description = t('meta.description'),
-  ogImage,
-  canonicalPath,
-  hideChrome = false,
+  locale,
+  title,
+  description,
+  pagePath,
+  ogImage = site.seo.ogImage,
+  noindex = false,
 } = Astro.props;
+const { ui, t, path } = useLocale(locale);
+const profile = await getProfile();
 
-const siteOrigin = Astro.site?.origin ?? site.siteUrl;
-const currentPath = canonicalPath ?? Astro.url.pathname;
-const canonicalUrl = `${siteOrigin}${currentPath}`;
-const pathWithoutLang = currentPath.replace(/^\/(es|en)/, '') || '/';
-const esUrl = `${siteOrigin}${getLocalizedPath(pathWithoutLang, 'es')}`;
-const enUrl = `${siteOrigin}${getLocalizedPath(pathWithoutLang, 'en')}`;
+const absolute = (value: string) => new URL(value, Astro.site).href;
+const canonical = absolute(path(pagePath));
+const sameAs = profile.socials
+  .filter(({ id }) => id === 'linkedin' || id === 'github')
+  .map(({ href }) => href);
 
-const dockLabels = {
-  home: t('nav.home'),
-  projects: t('nav.projects'),
-  about: t('nav.about'),
-  cv: t('nav.cv'),
-  contact: t('nav.contact'),
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: t(profile.role),
+  url: absolute('/'),
+  sameAs,
 };
-
-const tabLabels = {
-  home: t('nav.home'),
-  projects: t('nav.projects'),
-  about: t('nav.about'),
-  contact: t('nav.contact'),
-};
-
-const chatLabels = {
-  open: t('chat.open'),
-  title: t('chat.title'),
-  close: t('chat.close'),
-  placeholder: t('chat.placeholder'),
-  send: t('chat.send'),
-  disclaimer: t('chat.disclaimer'),
-  soonTitle: t('chat.soonTitle'),
-  soonBody: t('chat.soonBody'),
-  emailCta: t('chat.emailCta'),
-  errorGeneric: t('chat.errorGeneric'),
-  limitHint: t('chat.limitHint'),
-};
-
-const ogBase =
-  pathWithoutLang === '/'
-    ? 'home'
-    : pathWithoutLang.replace(/\/cine$/, '').replace(/^\//, '').replace(/\//g, '-');
-const resolvedOg = ogImage ?? `/og/${lang}/${ogBase || 'home'}.png`;
 ---
 
 <!doctype html>
-<html lang={getHrefLang(lang)} class="scroll-smooth">
+<html lang={locale === 'es' ? 'es-AR' : locale}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="generator" content={Astro.generator} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="author" content="Joaquín Pozzo" />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="es-AR" href={esUrl} />
-    <link rel="alternate" hreflang="en-US" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {site.locales.length > 1 &&
+      site.locales.map((item) => (
+        <link
+          rel="alternate"
+          hreflang={item}
+          href={absolute(localizePath(pagePath, item, site.defaultLocale))}
+        />
+      ))}
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_AR' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${siteOrigin}${resolvedOg}`} />
-    <meta property="og:locale" content={getHrefLang(lang)} />
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={`${siteOrigin}${resolvedOg}`} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="application/ld+json" set:html={JSON.stringify(getPersonJsonLd(lang))} />
-    <script type="application/ld+json" set:html={JSON.stringify(getWebsiteJsonLd())} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute(ogImage)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     <ThemeScript />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
-  <body class="min-h-dvh bg-[var(--bg)] text-[var(--fg)]">
-    <a href="#main-content" class="skip-link">{t('a11y.skipToContent')}</a>
-    <GridOverlay client:load />
-
-    {!hideChrome && <TopChrome />}
-
-    <main id="main-content" class={`flex-1 ${hideChrome ? '' : 'pb-safe pt-header'}`} tabindex="-1">
+  <body class="font-sans text-[1.0625rem] leading-relaxed antialiased">
+    <a href="#contenido" class="skip-link">
+      {ui.skipToContent}
+    </a>
+    <Header locale={locale} name={profile.name} pagePath={pagePath} />
+    <main id="contenido" tabindex="-1" class="outline-none">
       <slot />
     </main>
-
-    {!hideChrome && (
-      <>
-        <Footer />
-        <Dock client:load lang={lang} labels={dockLabels} />
-        <BottomTabBar client:load lang={lang} currentPath={currentPath} labels={tabLabels} />
-        <ChatWidget
-          client:load
-          lang={lang}
-          labels={chatLabels}
-          contactHref={`/${lang}/contacto`}
-          email={site.email}
-        />
-      </>
-    )}
+    <slot name="footer" />
   </body>
 </html>

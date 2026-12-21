@@ -1,34 +1,17 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
+import site from './src/content/site.json' with { type: 'json' };
+import { resolveSiteUrl } from './src/lib/site-url.ts';
+
+const isBuild = process.argv.includes('build');
 
 export default defineConfig({
-  // Canonical host placeholder — see siteUrlNote in src/content/site.json (no owned domain yet)
-  site: 'https://joaquinpozzo.dev',
+  site: isBuild ? resolveSiteUrl(site.url, process.env) : 'http://localhost:4321',
   output: 'static',
-  adapter: vercel(),
-  i18n: {
-    defaultLocale: 'es',
-    locales: ['es', 'en'],
-    routing: {
-      prefixDefaultLocale: true,
-    },
-  },
-  integrations: [
-    react(),
-    sitemap({
-      i18n: {
-        defaultLocale: 'es',
-        locales: {
-          es: 'es-AR',
-          en: 'en-US',
-        },
-      },
-    }),
-  ],
+  trailingSlash: 'always',
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },
