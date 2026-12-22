@@ -186,6 +186,7 @@
   {
     "slug": "copa-relampago",
     "title": "Copa Relámpago",
+    "symbolLogo": true,
     "description": {
       "es": "Plataforma que automatiza un torneo de fútbol 7: planilla digital, mercado de pases, sanciones, tablas y llaves.",
       "en": "A platform that automates a seven-a-side football tournament: digital match sheets, transfers, suspensions, standings and brackets."
@@ -388,6 +389,7 @@
   {
     "slug": "gnd",
     "title": "Grupo Natural Design",
+    "symbolLogo": true,
     "description": {
       "es": "Ecommerce de indumentaria corporativa.",
       "en": "Online store for corporate uniforms."
@@ -508,6 +510,7 @@
   {
     "slug": "rennella",
     "title": "Grupo Rennella",
+    "symbolLogo": true,
     "description": {
       "es": "Landing para una empresa de publicidad exterior con más de 60 años de trayectoria.",
       "en": "Landing page for an outdoor advertising company with over 60 years in business."
@@ -537,6 +540,7 @@
   {
     "slug": "florencia-diz",
     "title": "Florencia Diz",
+    "symbolLogo": true,
     "description": {
       "es": "Landing para un consultorio odontológico de Córdoba, con servicios y agenda.",
       "en": "Landing page for a dental practice in Córdoba, with services and booking."

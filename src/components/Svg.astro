@@ -14,6 +14,16 @@ const files = import.meta.glob<string>('/src/assets/{logos,icons}/*.svg', {
 });
 const svg = files[`/src/assets/${folder}/${name}.svg`];
 if (!svg) throw new Error(`Falta src/assets/${folder}/${name}.svg`);
+const [, , width = 1, height = 1] =
+  svg
+    .match(/viewBox="([^"]+)"/)?.[1]
+    ?.split(' ')
+    .map(Number) ?? [];
 ---
 
-<span aria-hidden="true" class:list={['svg', className]} set:html={svg} />
+<span
+  aria-hidden="true"
+  class:list={['svg', className]}
+  style={{ '--ratio': (width / height).toFixed(3) }}
+  set:html={svg}
+/>

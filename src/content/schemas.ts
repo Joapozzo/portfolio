@@ -77,6 +77,8 @@ export const createProjectSchema = <Image extends z.ZodType>(image: Image) =>
     .strictObject({
       slug: z.string().regex(/^[a-z0-9-]+$/),
       title: z.string(),
+      /** El logo es un símbolo o unas iniciales: el nombre se escribe al lado. Si no, alcanza con el logo. */
+      symbolLogo: z.boolean().optional(),
       description: text,
       category: z.enum(['apps', 'ecommerce', 'sitios-corporativos', 'landing']),
       role: z.enum(['fullstack', 'frontend']),

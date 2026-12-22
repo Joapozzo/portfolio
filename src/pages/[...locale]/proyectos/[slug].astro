@@ -56,8 +56,19 @@ const headingClass = 'text-2xl font-semibold tracking-tight lg:text-4xl';
         <a href={path('/#proyectos')} class="link inline-block py-2 font-semibold">
           {ui.allProjects}
         </a>
-        <Svg folder="logos" name={project.slug} class="mt-8 flex h-16 lg:h-28" />
-        <h1 class="display mt-6 text-[clamp(2.5rem,10vw,9.5rem)] wrap-anywhere">{project.title}</h1>
+        {project.symbolLogo ? (
+          <>
+            <Svg folder="logos" name={project.slug} class="mt-8 flex h-20 lg:h-32" />
+            <h1 class="display mt-10 text-[clamp(2.5rem,10vw,9.5rem)] wrap-anywhere lg:mt-14">
+              {project.title}
+            </h1>
+          </>
+        ) : (
+          <h1 class="mt-10 lg:mt-14">
+            <Svg folder="logos" name={project.slug} class="title-logo" />
+            <span class="sr-only">{project.title}</span>
+          </h1>
+        )}
         <div class="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-[7fr_5fr] lg:gap-16">
           <div>
             <p class="max-w-[34ch] text-2xl leading-snug font-medium lg:text-3xl lg:leading-snug">
@@ -132,12 +143,18 @@ const headingClass = 'text-2xl font-semibold tracking-tight lg:text-4xl';
   >
     <span class="wrap flex flex-wrap items-end justify-between gap-8 py-14 lg:py-20">
       <span class="min-w-0">
-        <span class="block text-xl font-semibold">{ui.nextProject}</span>
-        <span class="display mt-3 block text-[clamp(2.25rem,8vw,7rem)] underline decoration-transparent decoration-[0.06em] underline-offset-[0.12em] transition-colors wrap-anywhere group-hover:decoration-current">
-          {next.title}
+        <span class="block text-xl font-semibold underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-current">
+          {ui.nextProject}
         </span>
+        {next.symbolLogo ? (
+          <span class="display mt-3 block text-[clamp(2.25rem,8vw,7rem)] wrap-anywhere">
+            {next.title}
+          </span>
+        ) : (
+          <span class="sr-only">&nbsp;{next.title}</span>
+        )}
       </span>
-      <Svg folder="logos" name={next.slug} class="h-16 lg:h-24" />
+      <Svg folder="logos" name={next.slug} class="next-logo" />
     </span>
   </a>
   <Contact locale={locale} slot="footer" />

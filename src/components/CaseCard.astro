@@ -29,7 +29,7 @@ const stack = project.stack.map((id, index) => ({ id, name: names[index] }));
     <div class="sheet-text">
       <Svg folder="logos" name={project.slug} class="sheet-logo" />
       <h3 class="flex flex-wrap gap-x-3 font-semibold lg:text-xl">
-        {project.title}
+        <span class:list={{ 'sr-only': !project.symbolLogo }}>{project.title}</span>
         <span class="font-normal">
           {ui.roles[project.role]}
           {project.collaboration && `. ${ui.collaboration}`}

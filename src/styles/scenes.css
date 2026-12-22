@@ -325,12 +325,24 @@
 }
 
 .card-logo {
-  height: 3.5rem;
-  max-width: 45%;
+  flex: none;
+  width: min(55%, 11rem, calc(var(--ratio) * 4rem));
 }
 
-.card-logo > svg {
-  max-width: 100%;
+/* Logos que hacen de título: entran en una caja, sin importar su proporción. */
+.title-logo {
+  display: block;
+  width: min(100%, 46rem, calc(var(--ratio) * clamp(8rem, 18vw, 15rem)));
+}
+
+.next-logo {
+  width: min(80%, 26rem, calc(var(--ratio) * clamp(5rem, 10vw, 8rem)));
+}
+
+:is(.card-logo, .title-logo, .next-logo) > svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .card-stage {

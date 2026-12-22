@@ -41,13 +41,19 @@ const cards = projects.map((project, index) => {
           style={{ '--bg': project.tone.background, '--fg': project.tone.foreground }}
         >
           <span class="card-head">
-            <span>
-              <span class="block text-2xl leading-tight font-semibold tracking-tight">
+            <Svg folder="logos" name={project.slug} class="card-logo" />
+            <span class="text-right">
+              <span
+                class:list={[
+                  project.symbolLogo
+                    ? 'block text-2xl leading-tight font-semibold tracking-tight'
+                    : 'sr-only',
+                ]}
+              >
                 {project.title}
               </span>
               <span class="block">{ui.categories[project.category]}</span>
             </span>
-            <Svg folder="logos" name={project.slug} class="card-logo" />
           </span>
           <span class="card-stage" aria-hidden="true">
             {kinds.map((kind) => (
