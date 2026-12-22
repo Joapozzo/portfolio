@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import {
+  createCaseSchema,
   createProfileSchema,
   createProjectSchema,
   educationSchema,
@@ -38,4 +39,9 @@ const projects = defineCollection({
   schema: ({ image }) => createProjectSchema(image()),
 });
 
-export const collections = { profile, experience, education, skills, projects };
+const cases = defineCollection({
+  loader: glob({ base: 'src/content/cases', pattern: '*.json' }),
+  schema: ({ image }) => createCaseSchema(image()),
+});
+
+export const collections = { profile, experience, education, skills, projects, cases };

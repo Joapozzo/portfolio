@@ -2,21 +2,25 @@
   {
     "id": "loopin",
     "title": {
-      "es": "Frontend Developer"
+      "es": "Frontend Developer",
+      "en": "Frontend Developer"
     },
     "company": "Loopin",
     "companyUrl": "https://loopin.com.ar/",
     "employmentLabel": {
-      "es": "Freelance"
+      "es": "Freelance",
+      "en": "Freelance"
     },
     "startDate": "2025-05",
     "endDate": null,
     "highlights": [
       {
-        "es": "Desarrollo frontend con Next.js, TypeScript y Tailwind."
+        "es": "Desarrollo frontend con Next.js, TypeScript y Tailwind.",
+        "en": "Frontend development with Next.js, TypeScript and Tailwind."
       },
       {
-        "es": "Participación en la toma de decisiones de front."
+        "es": "Participación en la toma de decisiones de front.",
+        "en": "Taking part in frontend decisions."
       }
     ],
     "projectSlugs": ["loopin"]
@@ -24,21 +28,25 @@
   {
     "id": "gentio",
     "title": {
-      "es": "Diseñador y Desarrollador Web / Web Manager"
+      "es": "Diseñador y Desarrollador Web / Web Manager",
+      "en": "Web Designer and Developer / Web Manager"
     },
     "company": "Gentío MKT",
     "companyUrl": "https://gentiomkt.com/es",
     "employmentLabel": {
-      "es": "Freelance part-time"
+      "es": "Freelance part-time",
+      "en": "Part-time freelance"
     },
     "startDate": "2022",
     "endDate": null,
     "highlights": [
       {
-        "es": "Diseño y desarrollo de sitios corporativos y landings para clientes de la agencia."
+        "es": "Diseño y desarrollo de sitios corporativos y landings para clientes de la agencia.",
+        "en": "Design and development of corporate websites and landing pages for the agency’s clients."
       },
       {
-        "es": "Desarrollo full stack de Maxshop, una tienda online, en dupla."
+        "es": "Desarrollo full stack de Maxshop, una tienda online, en dupla.",
+        "en": "Full stack development of Maxshop, an online store, as a two-person team."
       }
     ],
     "projectSlugs": [

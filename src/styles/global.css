@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './devices.css';
 @import './scenes.css';
+@import './visuals.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 

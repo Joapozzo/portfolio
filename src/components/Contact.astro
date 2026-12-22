@@ -17,9 +17,7 @@ const others = profile.socials.filter((social) => social.id !== 'email');
 
 <footer id="contacto" class="bg-signal text-white">
   <div class="wrap flex flex-col gap-12 py-20 lg:py-28">
-    <h2 data-scene="enter" class="display slide text-[clamp(2.25rem,12.4vw,13rem)]">
-      {ui.contactTitle}
-    </h2>
+    <h2 class="display -ml-[0.05em] text-[clamp(2.25rem,12.4vw,13rem)]">{ui.contactTitle}</h2>
     {email && (
       <a
         href={email.href}

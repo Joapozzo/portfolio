@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El punto de partida",
+        "en": "The starting point"
+      },
+      "body": [
+        {
+          "es": "Un ciclo de entrevistas con siete temporadas tiene mucho material suelto en YouTube. Hacía falta un lugar que lo ordenara y contara de qué se trata.",
+          "en": "An interview series with seven seasons has a lot of loose material on YouTube. It needed one place to organize it and explain what it’s about."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Cómo está pensado",
+        "en": "The thinking behind it"
+      },
+      "body": [
+        {
+          "es": "Los episodios más nuevos aparecen primero y se pueden recorrer por temporada. Cada uno lleva a su video.",
+          "en": "The newest episodes come first and can be browsed by season. Each one links to its video."
+        }
+      ]
+    }
+  ]
+}

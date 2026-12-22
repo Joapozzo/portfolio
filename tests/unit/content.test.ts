@@ -1,8 +1,9 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import {
+  createCaseSchema,
   createProfileSchema,
   createProjectSchema,
   educationSchema,
@@ -35,6 +36,22 @@ describe('contenido publicado', () => {
     for (const { slug } of projects)
       expect(existsSync(`${assets}/logos/${slug}.svg`), slug).toBe(true);
     for (const { id } of skills) expect(existsSync(`${assets}/icons/${id}.svg`), id).toBe(true);
+  });
+
+  it('tiene una historia válida por proyecto', () => {
+    const slugs = readdirSync(resolve(dir, 'cases')).map((file) => file.replace('.json', ''));
+    expect(slugs.sort()).toEqual(projects.map(({ slug }) => slug).sort());
+    const schema = createCaseSchema(
+      z.string().refine((path) => existsSync(resolve(dir, 'cases', path)), 'La imagen no existe')
+    );
+    for (const slug of slugs) {
+      const { chapters } = schema.parse(read(`cases/${slug}`));
+      for (const { title, visual } of chapters) {
+        if (visual?.type !== 'matrix' && visual?.type !== 'schedule') continue;
+        for (const row of visual.rows)
+          expect(row.cells, title.es).toHaveLength(visual.columns.length);
+      }
+    }
   });
 
   it('no tiene referencias rotas', () => {

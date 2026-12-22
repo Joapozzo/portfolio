@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El punto de partida",
+        "en": "The starting point"
+      },
+      "body": [
+        {
+          "es": "Elegir un colchón es difícil: hay muchas marcas, tecnologías y medidas que parecen iguales.",
+          "en": "Choosing a mattress is hard: many brands, technologies and sizes look the same."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Cómo está pensado",
+        "en": "The thinking behind it"
+      },
+      "body": [
+        {
+          "es": "El catálogo muestra tecnología y medidas de cada modelo para poder comparar. Cada sucursal tiene su dirección, su mapa y su propio WhatsApp.",
+          "en": "The catalog shows the technology and sizes of each model so you can compare. Each branch has its own address, map and WhatsApp."
+        }
+      ]
+    }
+  ]
+}

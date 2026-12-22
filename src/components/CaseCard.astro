@@ -4,6 +4,7 @@ import type { Project } from '@/lib/content';
 import { getSkillNames } from '@/lib/content';
 import { useLocale } from '@/lib/page';
 import ExternalLink from './ExternalLink.astro';
+import Facts from './Facts.astro';
 import Rig from './Rig.astro';
 import Svg from './Svg.astro';
 
@@ -27,41 +28,41 @@ const stack = project.stack.map((id, index) => ({ id, name: names[index] }));
   >
     <div class="sheet-text">
       <Svg folder="logos" name={project.slug} class="sheet-logo" />
-      <div>
-        <h3 class="text-xl font-semibold lg:text-2xl">{project.title}</h3>
-        {project.tagline && (
-          <p class="display mt-2 text-[clamp(1.875rem,min(9.5vw,5.2svh),3.25rem)] text-balance lg:mt-3 lg:text-[clamp(2.25rem,min(3.9vw,7svh),4.5rem)]">
-            {t(project.tagline)}
-          </p>
-        )}
-        <p class="mt-3 lg:mt-5 lg:text-lg">
+      <h3 class="flex flex-wrap gap-x-3 font-semibold lg:text-xl">
+        {project.title}
+        <span class="font-normal">
           {ui.roles[project.role]}
           {project.collaboration && `. ${ui.collaboration}`}
-        </p>
-        <ul class="mt-3 flex flex-wrap gap-3.5 lg:mt-5 lg:gap-4">
-          {stack.map(({ id, name }) => (
-            <li title={name}>
-              <Svg folder="icons" name={id} class="h-6 lg:h-7" />
-              <span class="sr-only">{name}</span>
-            </li>
-          ))}
-        </ul>
-        <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 lg:mt-7">
-          <a
-            href={path(`/proyectos/${project.slug}/`)}
-            class="button hover:bg-(--fg) hover:text-(--bg)"
-          >
-            {ui.viewProject}
-            <span class="sr-only">&nbsp;{project.title}</span>
-          </a>
-          <ExternalLink
-            href={project.demoUrl}
-            hint={`${project.title} ${ui.opensInNewTab}`}
-            class="link py-3 font-semibold"
-          >
-            {ui.viewSite}
-          </ExternalLink>
-        </div>
+        </span>
+      </h3>
+      {project.tagline && <p class="display sheet-tagline text-balance">{t(project.tagline)}</p>}
+      {project.summary && (
+        <p class="sheet-summary max-w-[46ch] leading-snug lg:text-lg">{t(project.summary)}</p>
+      )}
+      {project.facts && <Facts locale={locale} facts={project.facts} />}
+      <ul class="flex flex-wrap gap-x-3 gap-y-2 lg:gap-x-4">
+        {stack.map(({ id, name }) => (
+          <li title={name}>
+            <Svg folder="icons" name={id} class="h-5 lg:h-6" />
+            <span class="sr-only">{name}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <a
+          href={path(`/proyectos/${project.slug}/`)}
+          class="button hover:bg-(--fg) hover:text-(--bg)"
+        >
+          {ui.viewProject}
+          <span class="sr-only">&nbsp;{project.title}</span>
+        </a>
+        <ExternalLink
+          href={project.demoUrl}
+          hint={`${project.title} ${ui.opensInNewTab}`}
+          class="link py-3 font-semibold"
+        >
+          {ui.viewSite}
+        </ExternalLink>
       </div>
     </div>
     <Rig locale={locale} project={project} />

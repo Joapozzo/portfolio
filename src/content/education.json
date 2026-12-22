@@ -2,7 +2,8 @@
   {
     "id": "analista-sistemas",
     "title": {
-      "es": "Analista en Sistemas"
+      "es": "Analista en Sistemas",
+      "en": "Systems Analyst degree"
     },
     "institution": "Colegio Universitario IES",
     "startDate": "2022",
@@ -11,12 +12,14 @@
   {
     "id": "curso-fullstack",
     "title": {
-      "es": "Desarrollo Web Full Stack"
+      "es": "Desarrollo Web Full Stack",
+      "en": "Full Stack Web Development"
     },
     "institution": "NUCBA",
     "highlights": [
       {
-        "es": "JavaScript, React, Node.js, Git, Astro y Next.js."
+        "es": "JavaScript, React, Node.js, Git, Astro y Next.js.",
+        "en": "JavaScript, React, Node.js, Git, Astro and Next.js."
       }
     ]
   }

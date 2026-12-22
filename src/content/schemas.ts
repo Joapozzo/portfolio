@@ -2,7 +2,6 @@ import { z } from 'zod';
 
 export const LOCALES = ['es', 'en'] as const;
 
-/** `en` queda vacío hasta tener una traducción aprobada. */
 const text = z.strictObject({ es: z.string().min(1), en: z.string().min(1).optional() });
 const partialDate = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'Usá YYYY o YYYY-MM');
 const color = z.string().regex(/^#[0-9a-f]{6}$/i, 'Usá un color hexadecimal de 6 dígitos');
@@ -85,6 +84,13 @@ export const createProjectSchema = <Image extends z.ZodType>(image: Image) =>
       featured: z.boolean(),
       /** Frase corta para la tarjeta de la home. */
       tagline: text.optional(),
+      /** Resumen de una o dos oraciones para la tarjeta. */
+      summary: text.optional(),
+      /** Datos cortos que se muestran grandes. */
+      facts: z
+        .array(z.strictObject({ value: z.string(), label: text }))
+        .max(3)
+        .optional(),
       /** Color propio del proyecto. */
       tone: z.strictObject({ background: color, foreground: color }),
       /** Composición de dispositivos (ver Rig.astro y src/styles/scenes.css). */
@@ -103,20 +109,69 @@ export const createProjectSchema = <Image extends z.ZodType>(image: Image) =>
       stack: z.array(z.string()).min(1),
       /** Qué incluye el producto. */
       highlights: z.array(text).optional(),
-      /** Cada campo se renderiza solo si existe. */
-      caseStudy: z
-        .strictObject({
-          problem: text.optional(),
-          contribution: text.optional(),
-          approach: text.optional(),
-          result: text.optional(),
-        })
-        .optional(),
       note: text.optional(),
     })
     .refine((project) => !project.featured || project.tagline, {
       message: 'Un caso destacado necesita `tagline`',
     });
+
+/** Gráficos de un capítulo (ver Visual.astro). */
+const createVisualSchema = <Image extends z.ZodType>(image: Image) => {
+  const caption = text.optional();
+  return z.discriminatedUnion('type', [
+    /** Pasos en orden. */
+    z.strictObject({
+      type: z.literal('flow'),
+      steps: z.array(z.strictObject({ title: text, text: text.optional() })).min(2),
+      caption,
+    }),
+    /** Grupos de elementos: capas, módulos o estados. */
+    z.strictObject({
+      type: z.literal('layers'),
+      rows: z.array(z.strictObject({ label: text, items: z.array(text).min(1) })).min(2),
+      caption,
+    }),
+    /** Tabla de sí o no. */
+    z.strictObject({
+      type: z.literal('matrix'),
+      columns: z.array(text).min(2),
+      rows: z.array(z.strictObject({ label: text, cells: z.array(z.boolean()) })).min(1),
+      caption,
+    }),
+    z.strictObject({
+      type: z.literal('schedule'),
+      columns: z.array(text).min(1),
+      rows: z.array(z.strictObject({ label: text, cells: z.array(z.string()) })).min(1),
+      caption,
+    }),
+    z.strictObject({
+      type: z.literal('bars'),
+      items: z.array(z.strictObject({ label: text, value: z.number().positive() })).min(2),
+      caption,
+    }),
+    /** Un texto separado en partes con nombre. */
+    z.strictObject({
+      type: z.literal('parts'),
+      parts: z.array(z.strictObject({ value: z.string(), label: text })).min(2),
+      caption,
+    }),
+    z.strictObject({ type: z.literal('image'), src: image, alt: text, caption }),
+  ]);
+};
+
+/** Historia de un proyecto: un archivo por slug en src/content/cases. */
+export const createCaseSchema = <Image extends z.ZodType>(image: Image) =>
+  z.strictObject({
+    chapters: z
+      .array(
+        z.strictObject({
+          title: text,
+          body: z.array(text).min(1),
+          visual: createVisualSchema(image).optional(),
+        })
+      )
+      .min(1),
+  });
 
 export type Locale = (typeof LOCALES)[number];
 export type I18nString = z.infer<typeof text>;

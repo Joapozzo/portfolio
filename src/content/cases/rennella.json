@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El punto de partida",
+        "en": "The starting point"
+      },
+      "body": [
+        {
+          "es": "La publicidad exterior se vende por alcance. Había que explicar en pocos segundos qué soportes ofrece la empresa y qué impacto tienen.",
+          "en": "Outdoor advertising is sold on reach. The site had to explain in seconds what formats the company offers and what impact they have."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Cómo está pensado",
+        "en": "The thinking behind it"
+      },
+      "body": [
+        {
+          "es": "Los datos de exposición van arriba, en tarjetas. Después siguen los servicios, los soportes y una galería con trabajos.",
+          "en": "Exposure figures come first, in cards. Services, formats and a gallery of work follow."
+        }
+      ]
+    }
+  ]
+}

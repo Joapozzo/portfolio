@@ -8,6 +8,8 @@ import { siteSchema } from '@/content/schemas';
 import { findRelationErrors } from './relations';
 
 export type Project = CollectionEntry<'projects'>['data'];
+export type Chapter = CollectionEntry<'cases'>['data']['chapters'][number];
+export type Visual = NonNullable<Chapter['visual']>;
 export type Skill = CollectionEntry<'skills'>['data'];
 
 export const site = siteSchema.parse(siteJson);
@@ -36,6 +38,10 @@ export async function getProjects() {
   const entries = await getCollection('projects');
   const ids = projectsJson.map((project) => project.slug);
   return inFileOrder(entries, ids).map((entry) => entry.data);
+}
+
+export async function getChapters(slug: string) {
+  return (await getEntry('cases', slug))?.data.chapters ?? [];
 }
 
 export async function getExperience() {

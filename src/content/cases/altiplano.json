@@ -1,0 +1,237 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El problema",
+        "en": "The problem"
+      },
+      "body": [
+        {
+          "es": "Vender expediciones de montaña no es vender un producto cualquiera. Los cupos son pocos, el nivel de cada persona importa y hay que pedir datos médicos antes de salir.",
+          "en": "Selling mountain expeditions is not like selling any other product. Spots are few, each person’s level matters, and you need medical information before setting off."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "¿Esta salida es para mí?",
+        "en": "Is this trip right for me?"
+      },
+      "body": [
+        {
+          "es": "La primera duda del viajero no es el precio, es si le va a dar el físico. Un cuestionario corto suma puntos por respuesta, ubica el total en un nivel de dificultad y muestra las salidas que le corresponden.",
+          "en": "A traveler’s first question is not the price, it’s whether they are fit enough. A short quiz scores each answer, places the total in a difficulty level and shows the matching trips."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Responde",
+              "en": "Answer"
+            },
+            "text": {
+              "es": "Preguntas sobre experiencia y estado físico.",
+              "en": "Questions about experience and fitness."
+            }
+          },
+          {
+            "title": {
+              "es": "Suma",
+              "en": "Score"
+            },
+            "text": {
+              "es": "Cada opción vale un puntaje.",
+              "en": "Each option is worth points."
+            }
+          },
+          {
+            "title": {
+              "es": "Ubica",
+              "en": "Place"
+            },
+            "text": {
+              "es": "El total cae en un rango de dificultad.",
+              "en": "The total falls in a difficulty range."
+            }
+          },
+          {
+            "title": {
+              "es": "Orienta",
+              "en": "Guide"
+            },
+            "text": {
+              "es": "Se sugieren salidas de ese nivel.",
+              "en": "Trips at that level are suggested."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Nunca dos personas en el mismo lugar",
+        "en": "Never two people in one spot"
+      },
+      "body": [
+        {
+          "es": "Con pocos cupos, dos inscripciones al mismo tiempo pueden vender el último lugar dos veces. El control se hace dentro de la misma transacción que guarda la inscripción, así que una de las dos recibe el aviso de que no queda lugar.",
+          "en": "With few spots, two sign-ups at once could sell the last one twice. The check happens in the same transaction that saves the booking, so one of them is told there is no room left."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Link personal",
+              "en": "Personal link"
+            },
+            "text": {
+              "es": "Con vencimiento, para cada salida.",
+              "en": "With an expiry date, for each trip."
+            }
+          },
+          {
+            "title": {
+              "es": "Formulario",
+              "en": "Form"
+            },
+            "text": {
+              "es": "Datos personales, médicos y de contacto.",
+              "en": "Personal, medical and contact details."
+            }
+          },
+          {
+            "title": {
+              "es": "Control de cupo",
+              "en": "Availability check"
+            },
+            "text": {
+              "es": "Dentro de la transacción.",
+              "en": "Inside the transaction."
+            }
+          },
+          {
+            "title": {
+              "es": "Reserva y saldo",
+              "en": "Deposit and balance"
+            },
+            "text": {
+              "es": "Dos pagos con seguimiento propio.",
+              "en": "Two payments, tracked separately."
+            }
+          },
+          {
+            "title": {
+              "es": "Confirmado",
+              "en": "Confirmed"
+            },
+            "text": {
+              "es": "Cuando los dos están pagos.",
+              "en": "Once both are paid."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Los datos médicos se cuidan",
+        "en": "Medical data is protected"
+      },
+      "body": [
+        {
+          "es": "Grupo sanguíneo, alergias, medicación o un contacto de emergencia no pueden quedar legibles en la base. Se cifran 19 campos. El nombre y el apellido quedan sin cifrar a propósito, porque el equipo los necesita para buscar.",
+          "en": "Blood type, allergies, medication or an emergency contact should not be readable in the database. 19 fields are encrypted. First and last names are left unencrypted on purpose, because the team needs to search by them."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "Cifrado",
+              "en": "Encrypted"
+            },
+            "items": [
+              {
+                "es": "DNI y teléfono",
+                "en": "ID and phone"
+              },
+              {
+                "es": "Contacto de emergencia",
+                "en": "Emergency contact"
+              },
+              {
+                "es": "Alergias",
+                "en": "Allergies"
+              },
+              {
+                "es": "Medicación",
+                "en": "Medication"
+              },
+              {
+                "es": "Lesiones y operaciones",
+                "en": "Injuries and surgeries"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Sin cifrar",
+              "en": "Not encrypted"
+            },
+            "items": [
+              {
+                "es": "Nombre",
+                "en": "First name"
+              },
+              {
+                "es": "Apellido",
+                "en": "Last name"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Protección de la API",
+              "en": "API protection"
+            },
+            "items": [
+              {
+                "es": "Token CSRF",
+                "en": "CSRF token"
+              },
+              {
+                "es": "Límite de pedidos",
+                "en": "Rate limiting"
+              },
+              {
+                "es": "Permisos por rol",
+                "en": "Role-based access"
+              },
+              {
+                "es": "Registro de auditoría",
+                "en": "Audit log"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Mi parte",
+        "en": "My role"
+      },
+      "body": [
+        {
+          "es": "Hice el frontend y el backend. La lógica más delicada, como el puntaje de nivel y la seguridad, está cubierta con tests automáticos.",
+          "en": "I built the frontend and the backend. The most delicate logic, such as level scoring and security, is covered by automated tests."
+        }
+      ]
+    }
+  ]
+}

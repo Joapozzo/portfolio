@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El punto de partida",
+        "en": "The starting point"
+      },
+      "body": [
+        {
+          "es": "Una mueblería se elige por los ojos. El sitio tenía que transmitir la calidad de los muebles antes de hablar de medidas o precios.",
+          "en": "People choose furniture with their eyes. The site had to convey quality before talking about sizes or prices."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Cómo está pensado",
+        "en": "The thinking behind it"
+      },
+      "body": [
+        {
+          "es": "La foto ocupa toda la primera pantalla y el texto es mínimo. Desde ahí se llega al catálogo, las ofertas y la galería.",
+          "en": "A full-screen photo opens the site with very little text. From there you reach the catalog, offers and gallery."
+        }
+      ]
+    }
+  ]
+}

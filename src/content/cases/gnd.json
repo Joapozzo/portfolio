@@ -1,0 +1,134 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El problema",
+        "en": "The problem"
+      },
+      "body": [
+        {
+          "es": "Natural Design vende uniformes y gestiona su stock en un ERP, S-Factory. La tienda online necesitaba esos mismos productos, sin cargarlos dos veces.",
+          "en": "Natural Design sells uniforms and manages its stock in an ERP called S-Factory. The online store needed those same products without entering them twice."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "El ERP manda, la web muestra",
+        "en": "The ERP leads, the website shows"
+      },
+      "body": [
+        {
+          "es": "La tienda no le pregunta al ERP en cada visita. Una sincronización trae los datos a una base propia, y la web lee de ahí. Si el ERP está lento o caído, el catálogo sigue disponible.",
+          "en": "The store does not query the ERP on every visit. A sync brings the data into its own database, and the website reads from there. If the ERP is slow or down, the catalog stays available."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "S-Factory",
+              "en": "S-Factory"
+            },
+            "text": {
+              "es": "El ERP con productos y precios.",
+              "en": "The ERP with products and prices."
+            }
+          },
+          {
+            "title": {
+              "es": "Sincronización",
+              "en": "Sync"
+            },
+            "text": {
+              "es": "Rubros, subrubros y productos, en ese orden.",
+              "en": "Categories, subcategories and products, in that order."
+            }
+          },
+          {
+            "title": {
+              "es": "Base propia",
+              "en": "Own database"
+            },
+            "text": {
+              "es": "MySQL con Prisma.",
+              "en": "MySQL with Prisma."
+            }
+          },
+          {
+            "title": {
+              "es": "Tienda y panel",
+              "en": "Store and admin"
+            },
+            "text": {
+              "es": "Leen siempre de la base propia.",
+              "en": "Always read from the own database."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "De una línea de texto a un producto",
+        "en": "From a line of text to a product"
+      },
+      "body": [
+        {
+          "es": "El ERP guarda cada talle y color como un artículo suelto. En la web eso serían decenas de tarjetas iguales. El sistema interpreta la descripción, agrupa las variantes y arma un solo producto con su selector.",
+          "en": "The ERP stores each size and color as a separate item. On the website that would mean dozens of identical cards. The system reads the description, groups the variants and builds one product with a selector."
+        }
+      ],
+      "visual": {
+        "type": "parts",
+        "parts": [
+          {
+            "value": "Camisa Wrench",
+            "label": {
+              "es": "Nombre",
+              "en": "Name"
+            }
+          },
+          {
+            "value": "Hombre",
+            "label": {
+              "es": "Género",
+              "en": "Gender"
+            }
+          },
+          {
+            "value": "Cemento",
+            "label": {
+              "es": "Color",
+              "en": "Color"
+            }
+          },
+          {
+            "value": "32",
+            "label": {
+              "es": "Talle",
+              "en": "Size"
+            }
+          }
+        ],
+        "caption": {
+          "es": "Así se interpreta «Camisa Wrench Hombre Cemento 32».",
+          "en": "How “Camisa Wrench Hombre Cemento 32” is read."
+        }
+      }
+    },
+    {
+      "title": {
+        "es": "Mi parte",
+        "en": "My role"
+      },
+      "body": [
+        {
+          "es": "Desarrollé la versión original, con su frontend y su API en Express.",
+          "en": "I built the original version: the frontend and its Express API."
+        }
+      ]
+    }
+  ]
+}

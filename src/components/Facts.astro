@@ -1,0 +1,23 @@
+---
+import type { Locale } from '@/content/schemas';
+import type { Project } from '@/lib/content';
+import { useLocale } from '@/lib/page';
+
+interface Props {
+  locale: Locale;
+  facts: NonNullable<Project['facts']>;
+  class?: string;
+}
+
+const { locale, facts, class: className } = Astro.props;
+const { t } = useLocale(locale);
+---
+
+<dl class:list={['facts', className]}>
+  {facts.map(({ value, label }) => (
+    <div class="flex flex-col-reverse justify-end">
+      <dt class="leading-snug">{t(label)}</dt>
+      <dd class="display">{value}</dd>
+    </div>
+  ))}
+</dl>

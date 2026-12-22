@@ -1,11 +1,13 @@
 ---
 import { getImage } from 'astro:assets';
 import Contact from '@/components/Contact.astro';
+import Chapter from '@/components/Chapter.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
+import Facts from '@/components/Facts.astro';
 import Rig from '@/components/Rig.astro';
 import Svg from '@/components/Svg.astro';
 import Layout from '@/layouts/Layout.astro';
-import { getExperience, getProjects, getSkillNames, site } from '@/lib/content';
+import { getChapters, getExperience, getProjects, getSkillNames, site } from '@/lib/content';
 import { localePaths, useLocale } from '@/lib/page';
 
 export async function getStaticPaths() {
@@ -32,13 +34,7 @@ const og = await getImage({
   format: 'jpg',
 });
 
-const { problem, contribution, approach, result } = project.caseStudy ?? {};
-const sections = [
-  { title: ui.problem, text: problem },
-  { title: ui.contribution, text: contribution },
-  { title: ui.approach, text: approach },
-  { title: ui.result, text: result },
-].flatMap(({ title, text }) => (text ? [{ title, text: t(text) }] : []));
+const chapters = await getChapters(project.slug);
 
 const tone = { '--bg': project.tone.background, '--fg': project.tone.foreground };
 const nextTone = { '--bg': next.tone.background, '--fg': next.tone.foreground };
@@ -115,32 +111,28 @@ const headingClass = 'text-2xl font-semibold tracking-tight lg:text-4xl';
       </div>
     </div>
 
-    {(sections.length > 0 || project.highlights || project.note) && (
-      <div class="wrap py-16 lg:py-28">
-        {sections.map(({ title, text }) => (
-          <section data-scene="enter" class={sectionClass}>
-            <h2 class={headingClass}>{title}</h2>
-            <p class="max-w-[60ch] lg:text-xl lg:leading-relaxed">{text}</p>
-          </section>
-        ))}
-        {project.highlights && (
-          <section data-scene="enter" class={sectionClass}>
-            <h2 class={headingClass}>{ui.highlights}</h2>
-            <ul class="max-w-[60ch] list-[square] space-y-3 pl-5 marker:text-accent lg:text-xl">
-              {project.highlights.map((item) => (
-                <li>{t(item)}</li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {project.note && (
-          <section data-scene="enter" class={sectionClass}>
-            <h2 class={headingClass}>{ui.note}</h2>
-            <p class="max-w-[60ch] lg:text-xl lg:leading-relaxed">{t(project.note)}</p>
-          </section>
-        )}
-      </div>
-    )}
+    <div class="wrap pt-16 pb-16 lg:pt-28 lg:pb-28" style={tone}>
+      {project.facts && <Facts locale={locale} facts={project.facts} class="facts-page" />}
+      {chapters.map((chapter) => (
+        <Chapter locale={locale} chapter={chapter} />
+      ))}
+      {project.highlights && (
+        <section data-scene="enter" class={sectionClass}>
+          <h2 class={headingClass}>{ui.highlights}</h2>
+          <ul class="max-w-[60ch] list-[square] space-y-3 pl-5 marker:text-accent lg:text-xl">
+            {project.highlights.map((item) => (
+              <li>{t(item)}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {project.note && (
+        <section data-scene="enter" class={sectionClass}>
+          <h2 class={headingClass}>{ui.note}</h2>
+          <p class="max-w-[60ch] lg:text-xl lg:leading-relaxed">{t(project.note)}</p>
+        </section>
+      )}
+    </div>
   </article>
 
   <a

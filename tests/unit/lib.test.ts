@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getDictionary, localizePath, translate } from '@/i18n';
+import { localizePath, translate } from '@/i18n';
 import { formatPartialDate } from '@/lib/dates';
 import { clampProgress, sceneRange } from '@/lib/motion';
 import { resolveSiteUrl } from '@/lib/site-url';
@@ -25,10 +25,9 @@ describe('formatPartialDate', () => {
 });
 
 describe('i18n', () => {
-  it('falla ante una traducción o un diccionario faltante', () => {
+  it('falla ante una traducción faltante', () => {
     expect(translate({ es: 'Hola' }, 'es')).toBe('Hola');
     expect(() => translate({ es: 'Hola' }, 'en')).toThrow('Falta la traducción');
-    expect(() => getDictionary('en')).toThrow('Falta el diccionario');
   });
 
   it('solo agrega prefijo a los idiomas secundarios', () => {

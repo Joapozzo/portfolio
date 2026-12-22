@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El punto de partida",
+        "en": "The starting point"
+      },
+      "body": [
+        {
+          "es": "Una desarrolladora inmobiliaria vende confianza: quien invierte quiere ver qué construyó antes.",
+          "en": "A real estate developer sells trust: investors want to see what it has built before."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Cómo está pensado",
+        "en": "The thinking behind it"
+      },
+      "body": [
+        {
+          "es": "Los números de trayectoria aparecen en la primera pantalla y, enseguida, los emprendimientos terminados.",
+          "en": "Track-record figures appear on the first screen, followed right away by completed developments."
+        }
+      ]
+    }
+  ]
+}

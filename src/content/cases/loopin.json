@@ -1,0 +1,246 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El problema",
+        "en": "The problem"
+      },
+      "body": [
+        {
+          "es": "Un comercio de barrio no siempre tiene una forma simple de lograr que quien compró una vez vuelva. La tarjeta de cartón se pierde, se rompe y no deja ningún dato: el comercio no sabe quién vuelve ni qué compra.",
+          "en": "A neighborhood shop rarely has an easy way to bring a first-time customer back. Punch cards get lost or torn, and they leave no data behind: the owner never learns who returns or what they buy."
+        }
+      ],
+      "visual": {
+        "type": "matrix",
+        "columns": [
+          {
+            "es": "Tarjeta de cartón",
+            "en": "Punch card"
+          },
+          {
+            "es": "Loopin",
+            "en": "Loopin"
+          }
+        ],
+        "rows": [
+          {
+            "label": {
+              "es": "Premia cada compra",
+              "en": "Rewards every purchase"
+            },
+            "cells": [true, true]
+          },
+          {
+            "label": {
+              "es": "No se pierde ni se rompe",
+              "en": "Can’t be lost or torn"
+            },
+            "cells": [false, true]
+          },
+          {
+            "label": {
+              "es": "Muestra quién vuelve",
+              "en": "Shows who comes back"
+            },
+            "cells": [false, true]
+          },
+          {
+            "label": {
+              "es": "Registra qué compra cada cliente",
+              "en": "Records what each customer buys"
+            },
+            "cells": [false, true]
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "El recorrido del cliente",
+        "en": "The customer journey"
+      },
+      "body": [
+        {
+          "es": "La propuesta tiene que entenderse en el mostrador, con gente esperando. Por eso el recorrido completo son cuatro pasos y el comercio define sus propios premios.",
+          "en": "The idea has to make sense at the counter, with people waiting in line. That is why the whole journey takes four steps and each shop sets its own rewards."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Configurar",
+              "en": "Set up"
+            },
+            "text": {
+              "es": "El comercio crea su programa de puntos y recompensas.",
+              "en": "The shop creates its points and rewards program."
+            }
+          },
+          {
+            "title": {
+              "es": "Registrar",
+              "en": "Sign up"
+            },
+            "text": {
+              "es": "El cliente se suma en segundos, desde el mostrador.",
+              "en": "Customers join in seconds, right at the counter."
+            }
+          },
+          {
+            "title": {
+              "es": "Sumar",
+              "en": "Earn"
+            },
+            "text": {
+              "es": "Cada venta acredita puntos en su cuenta.",
+              "en": "Every sale adds points to their account."
+            }
+          },
+          {
+            "title": {
+              "es": "Canjear",
+              "en": "Redeem"
+            },
+            "text": {
+              "es": "Cambia puntos por premios y descuentos.",
+              "en": "They trade points for rewards and discounts."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Dos usuarios, un producto",
+        "en": "Two users, one product"
+      },
+      "body": [
+        {
+          "es": "Loopin lo usan dos personas con necesidades distintas. El comercio quiere vender más y entender a sus clientes. El cliente quiere saber cuántos puntos tiene y qué puede canjear.",
+          "en": "Two people with different needs use Loopin. The shop wants to sell more and understand its customers. The customer wants to know how many points they have and what they can get."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "Comercio",
+              "en": "Shop"
+            },
+            "items": [
+              {
+                "es": "Productos",
+                "en": "Products"
+              },
+              {
+                "es": "Ventas",
+                "en": "Sales"
+              },
+              {
+                "es": "Cupones",
+                "en": "Coupons"
+              },
+              {
+                "es": "Equipo",
+                "en": "Team"
+              },
+              {
+                "es": "Estadísticas",
+                "en": "Analytics"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Cliente",
+              "en": "Customer"
+            },
+            "items": [
+              {
+                "es": "Puntos",
+                "en": "Points"
+              },
+              {
+                "es": "Canjes",
+                "en": "Redemptions"
+              },
+              {
+                "es": "Regalo de cumpleaños",
+                "en": "Birthday gift"
+              },
+              {
+                "es": "Descuentos",
+                "en": "Discounts"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Un modelo que crece con el comercio",
+        "en": "Pricing that grows with the shop"
+      },
+      "body": [
+        {
+          "es": "El producto se vende por suscripción, con cinco planes. El gratuito permite probar sin tarjeta y los demás acompañan el volumen de ventas. Esa lógica atraviesa la interfaz: cada función tiene que saber qué plan tiene el comercio.",
+          "en": "The product is sold as a subscription with five plans. The free one lets shops try it without a card, and the rest scale with sales volume. That logic runs through the interface: each feature needs to know which plan the shop is on."
+        }
+      ],
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": {
+              "es": "Gratis",
+              "en": "Free"
+            },
+            "value": 50
+          },
+          {
+            "label": {
+              "es": "Inicial",
+              "en": "Starter"
+            },
+            "value": 75
+          },
+          {
+            "label": {
+              "es": "Crecimiento",
+              "en": "Growth"
+            },
+            "value": 120
+          },
+          {
+            "label": {
+              "es": "Experto",
+              "en": "Expert"
+            },
+            "value": 350
+          }
+        ],
+        "caption": {
+          "es": "Ventas por mes que incluye cada plan. El quinto, Empresa, no tiene límite.",
+          "en": "Sales per month included in each plan. The fifth one, Enterprise, has no limit."
+        }
+      }
+    },
+    {
+      "title": {
+        "es": "Mi parte",
+        "en": "My role"
+      },
+      "body": [
+        {
+          "es": "Soy Frontend Developer del producto, dentro de un equipo de 10 personas. Desarrollo la interfaz con Next.js, TypeScript y Tailwind, y participo en las decisiones de front.",
+          "en": "I’m a Frontend Developer on the product, in a team of 10. I build the interface with Next.js, TypeScript and Tailwind, and take part in frontend decisions."
+        }
+      ]
+    }
+  ]
+}

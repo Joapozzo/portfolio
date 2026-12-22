@@ -1,0 +1,465 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El problema",
+        "en": "The problem"
+      },
+      "body": [
+        {
+          "es": "Organizar un torneo de fútbol 7 implica cruzar equipos, zonas, canchas y horarios, y después mantener al día resultados, sanciones y tablas. Con varias sedes y categorías, un solo cambio de horario obliga a revisar todo lo demás.",
+          "en": "Running a seven-a-side tournament means matching teams, groups, pitches and time slots, then keeping results, suspensions and standings up to date. With several venues and categories, one schedule change forces you to recheck everything else."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Una tesis que salió a la cancha",
+        "en": "A thesis that made it to the pitch"
+      },
+      "body": [
+        {
+          "es": "Copa Relámpago fue mi proyecto de tesis de Analista en Sistemas. Lo encaré como un trabajo de análisis completo, no solo como una app: relevamiento, requerimientos, diseño, desarrollo, pruebas de campo y capacitaciones. Hoy lo usa un torneo real.",
+          "en": "Copa Relámpago was my thesis project for my Systems Analyst degree. I treated it as a full analysis job, not just an app: discovery, requirements, design, development, field testing and training. Today a real tournament runs on it."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Relevamiento",
+              "en": "Discovery"
+            },
+            "text": {
+              "es": "Cómo se organizaba el torneo.",
+              "en": "How the tournament was being run."
+            }
+          },
+          {
+            "title": {
+              "es": "Requerimientos",
+              "en": "Requirements"
+            },
+            "text": {
+              "es": "Qué tiene que hacer el sistema y para quién.",
+              "en": "What the system must do, and for whom."
+            }
+          },
+          {
+            "title": {
+              "es": "Diseño",
+              "en": "Design"
+            },
+            "text": {
+              "es": "Modelo de datos y pantallas por rol.",
+              "en": "Data model and screens for each role."
+            }
+          },
+          {
+            "title": {
+              "es": "Desarrollo",
+              "en": "Development"
+            },
+            "text": {
+              "es": "Frontend y backend.",
+              "en": "Frontend and backend."
+            }
+          },
+          {
+            "title": {
+              "es": "Pruebas de campo",
+              "en": "Field testing"
+            },
+            "text": {
+              "es": "El sistema, usado donde se juega.",
+              "en": "The system, used where the games happen."
+            }
+          },
+          {
+            "title": {
+              "es": "Capacitaciones",
+              "en": "Training"
+            },
+            "text": {
+              "es": "Enseñar a usarlo a quienes lo operan.",
+              "en": "Teaching the people who run it."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Cada rol ve lo suyo",
+        "en": "Each role sees what it needs"
+      },
+      "body": [
+        {
+          "es": "El análisis separó a cuatro usuarios que casi no comparten tareas. El planillero necesita cargar un gol rápido, al costado de la cancha. El administrador necesita ver todo. Mostrarles la misma pantalla les complicaba el trabajo a los dos.",
+          "en": "The analysis identified four users who share almost no tasks. The scorekeeper needs to log a goal quickly, on the sideline. The admin needs to see everything. Giving them the same screen would make both jobs harder."
+        }
+      ],
+      "visual": {
+        "type": "matrix",
+        "columns": [
+          {
+            "es": "Admin",
+            "en": "Admin"
+          },
+          {
+            "es": "Planillero",
+            "en": "Scorekeeper"
+          },
+          {
+            "es": "Capitán",
+            "en": "Captain"
+          },
+          {
+            "es": "Jugador",
+            "en": "Player"
+          }
+        ],
+        "rows": [
+          {
+            "label": {
+              "es": "Generar el fixture",
+              "en": "Generate fixtures"
+            },
+            "cells": [true, false, false, false]
+          },
+          {
+            "label": {
+              "es": "Cargar goles y tarjetas",
+              "en": "Log goals and cards"
+            },
+            "cells": [true, true, false, false]
+          },
+          {
+            "label": {
+              "es": "Invitar jugadores al equipo",
+              "en": "Invite players to the team"
+            },
+            "cells": [true, false, true, false]
+          },
+          {
+            "label": {
+              "es": "Pedir sumarse a un equipo",
+              "en": "Ask to join a team"
+            },
+            "cells": [false, false, false, true]
+          },
+          {
+            "label": {
+              "es": "Ver tablas y estadísticas",
+              "en": "View standings and stats"
+            },
+            "cells": [true, true, true, true]
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "El problema del fixture",
+        "en": "The fixture problem"
+      },
+      "body": [
+        {
+          "es": "En una zona donde juegan todos contra todos, los partidos crecen mucho más rápido que los equipos. Armarlos a mano, sin repetir cruces ni pisar canchas, es donde aparecen los errores.",
+          "en": "In a round-robin group, matches grow much faster than teams. Building the schedule by hand, with no repeated pairings or double-booked pitches, is where mistakes creep in."
+        }
+      ],
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": {
+              "es": "6 equipos",
+              "en": "6 teams"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "es": "8 equipos",
+              "en": "8 teams"
+            },
+            "value": 28
+          },
+          {
+            "label": {
+              "es": "10 equipos",
+              "en": "10 teams"
+            },
+            "value": 45
+          },
+          {
+            "label": {
+              "es": "12 equipos",
+              "en": "12 teams"
+            },
+            "value": 66
+          }
+        ],
+        "caption": {
+          "es": "Partidos de una zona a una sola ronda, según la cantidad de equipos.",
+          "en": "Matches in a single round-robin group, by number of teams."
+        }
+      }
+    },
+    {
+      "title": {
+        "es": "Cómo lo resuelve",
+        "en": "How it solves it"
+      },
+      "body": [
+        {
+          "es": "El sistema rota los equipos con el método de tablas de Berger, alterna la localía y reparte los partidos entre las canchas elegidas. Antes de asignar un horario calcula cuánto dura el partido y revisa que la cancha esté libre. Si no entra en la franja, avisa.",
+          "en": "The system rotates teams using Berger tables, alternates home and away, and spreads matches across the chosen pitches. Before assigning a slot it works out how long a match lasts and checks that the pitch is free. If it does not fit the time window, it says so."
+        }
+      ],
+      "visual": {
+        "type": "schedule",
+        "columns": [
+          {
+            "es": "Cancha 1",
+            "en": "Pitch 1"
+          },
+          {
+            "es": "Cancha 2",
+            "en": "Pitch 2"
+          }
+        ],
+        "rows": [
+          {
+            "label": {
+              "es": "Fecha 1, 20:00",
+              "en": "Round 1, 8 PM"
+            },
+            "cells": ["A – H", "B – G"]
+          },
+          {
+            "label": {
+              "es": "Fecha 1, 21:00",
+              "en": "Round 1, 9 PM"
+            },
+            "cells": ["C – F", "D – E"]
+          },
+          {
+            "label": {
+              "es": "Fecha 2, 20:00",
+              "en": "Round 2, 8 PM"
+            },
+            "cells": ["G – A", "F – H"]
+          },
+          {
+            "label": {
+              "es": "Fecha 2, 21:00",
+              "en": "Round 2, 9 PM"
+            },
+            "cells": ["E – B", "D – C"]
+          },
+          {
+            "label": {
+              "es": "Fecha 3, 20:00",
+              "en": "Round 3, 8 PM"
+            },
+            "cells": ["A – F", "G – E"]
+          },
+          {
+            "label": {
+              "es": "Fecha 3, 21:00",
+              "en": "Round 3, 9 PM"
+            },
+            "cells": ["H – D", "B – C"]
+          }
+        ],
+        "caption": {
+          "es": "Ejemplo con ocho equipos y dos canchas: las tres primeras fechas.",
+          "en": "Example with eight teams and two pitches: the first three rounds."
+        }
+      }
+    },
+    {
+      "title": {
+        "es": "El mercado de pases",
+        "en": "The transfer market"
+      },
+      "body": [
+        {
+          "es": "Los planteles los arman los propios equipos. El capitán invita o el jugador pide sumarse, y el sistema controla las reglas del torneo antes de aceptar.",
+          "en": "Teams build their own squads. The captain invites or the player asks to join, and the system checks the tournament rules before accepting."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Solicitud o invitación",
+              "en": "Request or invitation"
+            },
+            "text": {
+              "es": "La inicia el jugador o el capitán.",
+              "en": "Started by the player or the captain."
+            }
+          },
+          {
+            "title": {
+              "es": "Mercado abierto",
+              "en": "Market open"
+            },
+            "text": {
+              "es": "Solo dentro de las fechas permitidas.",
+              "en": "Only within the allowed dates."
+            }
+          },
+          {
+            "title": {
+              "es": "Equipo habilitado",
+              "en": "Team in good standing"
+            },
+            "text": {
+              "es": "Inscripto, sin expulsión y con lugar.",
+              "en": "Registered, not expelled and with room."
+            }
+          },
+          {
+            "title": {
+              "es": "Jugador libre",
+              "en": "Player available"
+            },
+            "text": {
+              "es": "Sin otro equipo en la misma categoría.",
+              "en": "Not on another team in the category."
+            }
+          },
+          {
+            "title": {
+              "es": "Alta en el plantel",
+              "en": "Added to the squad"
+            },
+            "text": {
+              "es": "La otra parte acepta y queda registrado.",
+              "en": "The other side accepts and it is recorded."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "La arquitectura",
+        "en": "The architecture"
+      },
+      "body": [
+        {
+          "es": "PostgreSQL es la única fuente de verdad. Redis acelera las tablas más consultadas, Socket.IO lleva los cambios en vivo y cada servicio externo resuelve una sola cosa.",
+          "en": "PostgreSQL is the single source of truth. Redis speeds up the most visited standings, Socket.IO delivers live changes, and each external service does one job."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "Interfaz",
+              "en": "Interface"
+            },
+            "items": [
+              {
+                "es": "Next.js",
+                "en": "Next.js"
+              },
+              {
+                "es": "TypeScript",
+                "en": "TypeScript"
+              },
+              {
+                "es": "React Query",
+                "en": "React Query"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "API",
+              "en": "API"
+            },
+            "items": [
+              {
+                "es": "Node.js",
+                "en": "Node.js"
+              },
+              {
+                "es": "Express",
+                "en": "Express"
+              },
+              {
+                "es": "Zod en cada entrada",
+                "en": "Zod on every input"
+              },
+              {
+                "es": "Socket.IO",
+                "en": "Socket.IO"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Datos",
+              "en": "Data"
+            },
+            "items": [
+              {
+                "es": "PostgreSQL",
+                "en": "PostgreSQL"
+              },
+              {
+                "es": "Prisma",
+                "en": "Prisma"
+              },
+              {
+                "es": "Redis",
+                "en": "Redis"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Servicios",
+              "en": "Services"
+            },
+            "items": [
+              {
+                "es": "Firebase Auth, identidad",
+                "en": "Firebase Auth, identity"
+              },
+              {
+                "es": "Mercado Pago, cobros",
+                "en": "Mercado Pago, payments"
+              },
+              {
+                "es": "Sentry, errores",
+                "en": "Sentry, errors"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Mi parte",
+        "en": "My role"
+      },
+      "body": [
+        {
+          "es": "Hice el análisis, el frontend y el backend, y acompañé la puesta en marcha con pruebas en la cancha y capacitaciones.",
+          "en": "I did the analysis, the frontend and the backend, and supported the launch with pitch-side testing and training."
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,15 @@ interface ProjectJson {
 }
 
 const projects: ProjectJson[] = JSON.parse(readFileSync('src/content/projects.json', 'utf8'));
-const pages = ['/', '/proyectos/altiplano/', '/proyectos/ducco/', '/404/'];
+const pages = [
+  '/',
+  '/proyectos/altiplano/',
+  '/proyectos/ducco/',
+  '/en/',
+  '/en/proyectos/copa-relampago/',
+  '/proyectos/maxshop/',
+  '/404/',
+];
 
 test('la home presenta a Joaquín y muestra cada proyecto una vez', async ({ page }) => {
   await page.goto('/');
@@ -53,7 +61,8 @@ test('los links internos funcionan', async ({ page }) => {
 test('no hay desborde horizontal', async ({ page }) => {
   for (const width of [320, 390, 834, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', ...projects.map(({ slug }) => `/proyectos/${slug}/`)]) {
+    const details = projects.map(({ slug }) => `/proyectos/${slug}/`);
+    for (const path of ['/', '/en/', ...details]) {
       await page.goto(path);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth
@@ -112,6 +121,63 @@ test('las tarjetas se apilan y avanzan con el scroll', async ({ page }) => {
   await scrollTo(1.6);
   await expect.poll(progress).toBe(1);
   await expect(page.locator('.sheet').nth(1)).toBeInViewport({ ratio: 0.9 });
+});
+
+test('en las tarjetas los dispositivos nunca tocan el texto', async ({ page }) => {
+  const sizes = [
+    [360, 740],
+    [390, 844],
+    [700, 620],
+    [700, 900],
+    [834, 1112],
+    [1024, 768],
+    [1440, 900],
+    [1920, 1080],
+  ];
+  for (const [width = 0, height = 0] of sizes) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/en/');
+    const failures = await page.evaluate(async () => {
+      const failed: string[] = [];
+      for (const layer of document.querySelectorAll<HTMLElement>('.layer')) {
+        const sheet = layer.querySelector('.sheet')!;
+        const parts = [...layer.querySelectorAll('.sheet-text > *')];
+        const top = layer.getBoundingClientRect().top + window.scrollY;
+        for (const screens of [0, 0.3, 0.6]) {
+          window.scrollTo({ top: top + (1 + screens) * window.innerHeight, behavior: 'instant' });
+          layer.style.setProperty('--p', String((1 + screens) / 2.6));
+          for (const device of layer.querySelectorAll('.screen')) {
+            const d = device.getBoundingClientRect();
+            for (const part of parts) {
+              const r = part.getBoundingClientRect();
+              const apart =
+                r.height === 0 ||
+                d.right <= r.left ||
+                d.left >= r.right ||
+                d.bottom <= r.top ||
+                d.top >= r.bottom;
+              if (!apart)
+                failed.push(`${layer.querySelector('h3')?.textContent} ${part.className}`);
+              if (r.bottom > sheet.getBoundingClientRect().bottom)
+                failed.push(`corte ${part.className}`);
+            }
+          }
+        }
+      }
+      return [...new Set(failed)];
+    });
+    expect(failures, `${width}x${height}`).toEqual([]);
+  }
+});
+
+test('se puede cambiar de idioma sin perder la página', async ({ page }) => {
+  await page.goto('/proyectos/copa-relampago/');
+  await page.getByRole('link', { name: 'View in English' }).click();
+  await expect(page).toHaveURL('/en/proyectos/copa-relampago/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('link', { name: 'Visit site' })).toBeVisible();
+  await page.getByRole('link', { name: 'Ver en español' }).click();
+  await expect(page).toHaveURL('/proyectos/copa-relampago/');
 });
 
 test('un link de una tarjeta queda al frente al recibir foco con el teclado', async ({ page }) => {

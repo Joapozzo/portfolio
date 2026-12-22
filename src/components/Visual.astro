@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '@/content/schemas';
+import type { Visual } from '@/lib/content';
+import { useLocale } from '@/lib/page';
+
+interface Props {
+  locale: Locale;
+  visual: Visual;
+  /** Título del capítulo, para nombrar las tablas. */
+  title: string;
+}
+
+const { locale, visual, title } = Astro.props;
+const { ui, t } = useLocale(locale);
+const max = visual.type === 'bars' ? Math.max(...visual.items.map(({ value }) => value)) : 1;
+---
+
+<figure data-scene="enter" class:list={['visual', `visual-${visual.type}`]}>
+  {visual.type === 'flow' && (
+    <ol class="flow" style={{ '--n': visual.steps.length }}>
+      {visual.steps.map((step, index) => (
+        <li style={{ '--i': index }}>
+          <h3 class="text-lg leading-tight font-semibold lg:text-xl">{t(step.title)}</h3>
+          {step.text && <p class="mt-1.5 leading-snug">{t(step.text)}</p>}
+        </li>
+      ))}
+    </ol>
+  )}
+
+  {visual.type === 'layers' && (
+    <dl class="layers">
+      {visual.rows.map((row) => (
+        <div>
+          <dt class="text-lg font-semibold lg:text-xl">{t(row.label)}</dt>
+          {row.items.map((item) => (
+            <dd>{t(item)}</dd>
+          ))}
+        </div>
+      ))}
+    </dl>
+  )}
+
+  {(visual.type === 'matrix' || visual.type === 'schedule') && (
+    <div class="table-scroll" tabindex="0" role="region" aria-label={title}>
+      <table>
+        <thead>
+          <tr>
+            <td />
+            {visual.columns.map((column) => (
+              <th scope="col">{t(column)}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {visual.rows.map((row) => (
+            <tr>
+              <th scope="row">{t(row.label)}</th>
+              {row.cells.map((cell) =>
+                typeof cell === 'string' ? (
+                  <td>
+                    <span class="match">{cell}</span>
+                  </td>
+                ) : (
+                  <td>
+                    <span class:list={['dot', cell && 'dot-on']} aria-hidden="true" />
+                    <span class="sr-only">{cell ? ui.yes : ui.no}</span>
+                  </td>
+                )
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  {visual.type === 'bars' && (
+    <dl class="bars">
+      {visual.items.map(({ label, value }) => (
+        <div>
+          <dt>{t(label)}</dt>
+          <dd>
+            <span class="bar" style={{ '--v': value / max }} aria-hidden="true" />
+            <span class="display text-2xl lg:text-4xl">{value}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )}
+
+  {visual.type === 'parts' && (
+    <dl class="parts">
+      {visual.parts.map(({ value, label }) => (
+        <div>
+          <dt>{t(label)}</dt>
+          <dd class="display">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+
+  {visual.type === 'image' && (
+    <div class="table-scroll" tabindex="0" role="region" aria-label={title}>
+      <Image
+        src={visual.src}
+        alt={t(visual.alt)}
+        widths={[900, 1800]}
+        sizes="(min-width: 1440px) 1300px, (min-width: 768px) 92vw, 760px"
+      />
+    </div>
+  )}
+
+  {visual.caption && <figcaption>{t(visual.caption)}</figcaption>}
+</figure>

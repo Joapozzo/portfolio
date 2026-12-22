@@ -3,50 +3,62 @@
     "id": "main",
     "name": "Joaquín Pozzo",
     "role": {
-      "es": "Frontend Developer"
+      "es": "Frontend Developer",
+      "en": "Frontend Developer"
     },
     "location": {
-      "es": "Córdoba, Argentina"
+      "es": "Córdoba, Argentina",
+      "en": "Córdoba, Argentina"
     },
     "availability": {
       "active": true,
       "label": {
-        "es": "Disponible para trabajar"
+        "es": "Disponible para trabajar",
+        "en": "Available for work"
       },
       "href": "https://linkedin.com/in/joaquin-pozzo-49b31a262"
     },
     "statement": {
-      "es": "Hago la interfaz y entiendo lo que pasa del otro lado."
+      "es": "Hago la interfaz y entiendo lo que pasa del otro lado.",
+      "en": "I build the interface and understand what happens behind it."
     },
     "about": [
       {
-        "es": "Desarrollo productos web con React, Next.js y TypeScript, desde el diseño de la interfaz hasta que están online."
+        "es": "Desarrollo productos web con React, Next.js y TypeScript, desde el diseño de la interfaz hasta que están online.",
+        "en": "I build web products with React, Next.js and TypeScript, from interface design to launch."
       },
       {
-        "es": "Empecé a programar en 2022, cuando arranqué la carrera de Analista en Sistemas. Ese mismo año comencé a trabajar en Gentío MKT, donde diseño y desarrollo sitios para los clientes de la agencia."
+        "es": "Empecé a programar en 2022, cuando arranqué la carrera de Analista en Sistemas. Ese mismo año comencé a trabajar en Gentío MKT, donde diseño y desarrollo sitios para los clientes de la agencia.",
+        "en": "I started programming in 2022, when I began my Systems Analyst degree. That same year I joined Gentío MKT, where I design and build websites for the agency’s clients."
       },
       {
-        "es": "Desde 2025 también soy Frontend Developer en Loopin, una app de fidelización para comercios, donde participo en las decisiones de front."
+        "es": "Desde 2025 también soy Frontend Developer en Loopin, una app de fidelización para comercios, donde participo en las decisiones de front.",
+        "en": "Since 2025 I’ve also been a Frontend Developer at Loopin, a loyalty app for local shops, where I take part in frontend decisions."
       },
       {
-        "es": "Me enfoco en el frontend, con base en diseño de interfaces. Además desarrollé proyectos full stack con Node.js, PostgreSQL y Prisma, y eso me ayuda a pensar cada pantalla junto con los datos y la API que necesita."
+        "es": "Me enfoco en el frontend, con base en diseño de interfaces. Además desarrollé proyectos full stack con Node.js, PostgreSQL y Prisma, y eso me ayuda a pensar cada pantalla junto con los datos y la API que necesita.",
+        "en": "I focus on frontend, with a background in interface design. I’ve also built full stack projects with Node.js, PostgreSQL and Prisma, which helps me think about each screen together with the data and API it needs."
       }
     ],
     "languages": [
       {
         "name": {
-          "es": "Español"
+          "es": "Español",
+          "en": "Spanish"
         },
         "level": {
-          "es": "Nativo"
+          "es": "Nativo",
+          "en": "Native"
         }
       },
       {
         "name": {
-          "es": "Inglés"
+          "es": "Inglés",
+          "en": "English"
         },
         "level": {
-          "es": "Básico-intermedio"
+          "es": "Básico-intermedio",
+          "en": "Basic to intermediate"
         }
       }
     ],
@@ -58,28 +70,32 @@
       {
         "id": "email",
         "label": {
-          "es": "Email"
+          "es": "Email",
+          "en": "Email"
         },
         "href": "mailto:pozzojoa@gmail.com"
       },
       {
         "id": "linkedin",
         "label": {
-          "es": "LinkedIn"
+          "es": "LinkedIn",
+          "en": "LinkedIn"
         },
         "href": "https://linkedin.com/in/joaquin-pozzo-49b31a262"
       },
       {
         "id": "github",
         "label": {
-          "es": "GitHub"
+          "es": "GitHub",
+          "en": "GitHub"
         },
         "href": "https://github.com/Joapozzo"
       },
       {
         "id": "whatsapp",
         "label": {
-          "es": "WhatsApp"
+          "es": "WhatsApp",
+          "en": "WhatsApp"
         },
         "href": "https://wa.me/543517021495"
       }

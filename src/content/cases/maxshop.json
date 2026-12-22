@@ -1,0 +1,226 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El problema",
+        "en": "The problem"
+      },
+      "body": [
+        {
+          "es": "Una tienda online necesita que comprar sea simple para el cliente y que el negocio pueda manejar productos, ventas y clientes sin depender de un desarrollador.",
+          "en": "An online store has to make buying simple for customers and let the business manage products, sales and customers without needing a developer."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Primero, en papel",
+        "en": "First, on paper"
+      },
+      "body": [
+        {
+          "es": "Antes de programar dibujamos el recorrido completo: de la home al resumen de compra, con el caso del invitado y el del pago rechazado. Discutir una pantalla en un boceto lleva minutos.",
+          "en": "Before coding we sketched the whole journey, from the home page to the order summary, including guest checkout and rejected payments. Discussing a screen on a sketch takes minutes."
+        }
+      ],
+      "visual": {
+        "type": "image",
+        "src": "../../assets/projects/maxshop/wireframe-store.webp",
+        "alt": {
+          "es": "Bocetos de la tienda: home, evento, productos, carrito, checkout, envío y resumen.",
+          "en": "Store wireframes: home, event, products, cart, checkout, shipping and summary."
+        },
+        "caption": {
+          "es": "Bocetos originales de la tienda.",
+          "en": "Original store wireframes."
+        }
+      }
+    },
+    {
+      "title": {
+        "es": "El panel, desde el primer día",
+        "en": "The admin panel, from day one"
+      },
+      "body": [
+        {
+          "es": "El panel se pensó junto con la tienda y no como un agregado. Los mismos datos que ve el cliente son los que edita el negocio.",
+          "en": "The admin panel was planned together with the store, not bolted on later. The business edits the same data the customer sees."
+        }
+      ],
+      "visual": {
+        "type": "image",
+        "src": "../../assets/projects/maxshop/wireframe-admin.webp",
+        "alt": {
+          "es": "Bocetos del panel: productos, eventos y clientes.",
+          "en": "Admin wireframes: products, events and customers."
+        },
+        "caption": {
+          "es": "Bocetos originales del panel.",
+          "en": "Original admin wireframes."
+        }
+      }
+    },
+    {
+      "title": {
+        "es": "Comprar en tres pasos",
+        "en": "Three steps to buy"
+      },
+      "body": [
+        {
+          "es": "Se puede comprar sin crear una cuenta. El costo de envío aparece antes de pagar, para que no haya sorpresas al final.",
+          "en": "You can buy without an account. The shipping cost shows up before paying, so there are no surprises at the end."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Carrito",
+              "en": "Cart"
+            },
+            "text": {
+              "es": "Revisar productos y cantidades.",
+              "en": "Review products and quantities."
+            }
+          },
+          {
+            "title": {
+              "es": "Datos y envío",
+              "en": "Details and shipping"
+            },
+            "text": {
+              "es": "Andreani cotiza según la dirección.",
+              "en": "Andreani quotes by address."
+            }
+          },
+          {
+            "title": {
+              "es": "Pago",
+              "en": "Payment"
+            },
+            "text": {
+              "es": "Mercado Pago o transferencia.",
+              "en": "Mercado Pago or bank transfer."
+            }
+          },
+          {
+            "title": {
+              "es": "Resultado",
+              "en": "Result"
+            },
+            "text": {
+              "es": "Una pantalla para cada estado.",
+              "en": "A screen for each status."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "¿Y si el pago no sale?",
+        "en": "What if the payment fails?"
+      },
+      "body": [
+        {
+          "es": "Un pago no es solo aprobado o rechazado. Cada estado tiene su pantalla, con lo que pasó y lo que se puede hacer.",
+          "en": "A payment is not just approved or rejected. Each status has its own screen, explaining what happened and what to do next."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "Salió bien",
+              "en": "It worked"
+            },
+            "items": [
+              {
+                "es": "Aprobado",
+                "en": "Approved"
+              },
+              {
+                "es": "Autorizado",
+                "en": "Authorized"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Hay que esperar",
+              "en": "Waiting"
+            },
+            "items": [
+              {
+                "es": "Pendiente",
+                "en": "Pending"
+              },
+              {
+                "es": "En proceso",
+                "en": "In process"
+              },
+              {
+                "es": "Procesando",
+                "en": "Processing"
+              },
+              {
+                "es": "Transferencia",
+                "en": "Bank transfer"
+              },
+              {
+                "es": "En mediación",
+                "en": "In mediation"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "No se concretó",
+              "en": "It didn’t go through"
+            },
+            "items": [
+              {
+                "es": "Rechazado",
+                "en": "Rejected"
+              },
+              {
+                "es": "Cancelado",
+                "en": "Cancelled"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Se devolvió",
+              "en": "Returned"
+            },
+            "items": [
+              {
+                "es": "Reembolsado",
+                "en": "Refunded"
+              },
+              {
+                "es": "Contracargo",
+                "en": "Charged back"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Mi parte",
+        "en": "My role"
+      },
+      "body": [
+        {
+          "es": "Lo desarrollamos en dupla desde Gentío MKT. Trabajé en el frontend y en el backend.",
+          "en": "We built it as a two-person team at Gentío MKT. I worked on both the frontend and the backend."
+        }
+      ]
+    }
+  ]
+}

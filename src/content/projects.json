@@ -3,11 +3,40 @@
     "slug": "loopin",
     "title": "Loopin",
     "description": {
-      "es": "Frontend de una app de puntos y beneficios para comercios."
+      "es": "Frontend de una app de puntos y beneficios para comercios.",
+      "en": "Frontend for a points and rewards app for local shops."
     },
     "tagline": {
-      "es": "Puntos y cupones para comercios."
+      "es": "Puntos y cupones para comercios.",
+      "en": "Points and coupons for local shops."
     },
+    "summary": {
+      "es": "Una app de fidelización que reemplaza la tarjeta de cartón. Trabajo en el frontend, en un equipo de 10 personas.",
+      "en": "A loyalty app that replaces the punch card. I work on the frontend, in a team of 10."
+    },
+    "facts": [
+      {
+        "value": "+100",
+        "label": {
+          "es": "comercios",
+          "en": "shops"
+        }
+      },
+      {
+        "value": "5",
+        "label": {
+          "es": "planes",
+          "en": "plans"
+        }
+      },
+      {
+        "value": "10",
+        "label": {
+          "es": "personas en el equipo",
+          "en": "people on the team"
+        }
+      }
+    ],
     "category": "apps",
     "role": "frontend",
     "featured": true,
@@ -22,36 +51,56 @@
       "ipad": ["../assets/projects/loopin/ipad.webp"],
       "iphone": ["../assets/projects/loopin/iphone.webp"]
     },
-    "stack": ["nextjs", "typescript", "tailwind"],
+    "stack": ["nextjs", "typescript", "tailwind", "reactquery", "firebase", "gsap"],
     "highlights": [
       {
-        "es": "Programa de puntos y cupones para comercios locales."
+        "es": "Programa de puntos y cupones para comercios locales.",
+        "en": "Points and coupons program for local shops."
       },
       {
-        "es": "Cinco planes para comercios, con uno gratuito para empezar."
+        "es": "Cinco planes para comercios, con uno gratuito para empezar.",
+        "en": "Five plans for shops, with a free one to get started."
       }
-    ],
-    "caseStudy": {
-      "problem": {
-        "es": "Un comercio de barrio no siempre tiene una forma simple de lograr que quien compró una vez vuelva. Las tarjetas de cartón se pierden y no dejan ningún dato del cliente."
-      },
-      "contribution": {
-        "es": "Soy Frontend Developer del producto: desarrollo la interfaz con Next.js, TypeScript y Tailwind, y participo en las decisiones de front."
-      },
-      "approach": {
-        "es": "Loopin reemplaza la tarjeta de cartón por un programa de puntos y cupones propio. El comercio crea su cuenta, registra a sus clientes, suma puntos con cada compra y ellos los canjean por recompensas."
-      }
-    }
+    ]
   },
   {
     "slug": "ucfa",
     "title": "UCFA",
     "description": {
-      "es": "Sitio institucional y plataforma de gestión para la Unión Cordobesa de Fútbol Amateur."
+      "es": "Sitio institucional y plataforma de gestión para la Unión Cordobesa de Fútbol Amateur.",
+      "en": "Website and management platform for the Unión Cordobesa de Fútbol Amateur, an amateur football league."
     },
     "tagline": {
-      "es": "La liga, minuto a minuto."
+      "es": "La liga, minuto a minuto.",
+      "en": "The league, minute by minute."
     },
+    "summary": {
+      "es": "Relevé cómo trabaja la liga, armé la plataforma completa y capacité a quienes la usan. Va de la inscripción al minuto a minuto.",
+      "en": "I studied how the league works, built the whole platform and trained the people who use it. It covers everything from registration to live scores."
+    },
+    "facts": [
+      {
+        "value": "98",
+        "label": {
+          "es": "equipos cargados",
+          "en": "teams on the platform"
+        }
+      },
+      {
+        "value": "15",
+        "label": {
+          "es": "canchas",
+          "en": "pitches"
+        }
+      },
+      {
+        "value": "16",
+        "label": {
+          "es": "módulos",
+          "en": "modules"
+        }
+      }
+    ],
     "category": "apps",
     "role": "fullstack",
     "featured": true,
@@ -66,42 +115,77 @@
       "ipad": ["../assets/projects/ucfa/ipad.webp"],
       "iphone": ["../assets/projects/ucfa/iphone.webp"]
     },
-    "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma"],
+    "stack": [
+      "nextjs",
+      "typescript",
+      "nodejs",
+      "express",
+      "postgresql",
+      "prisma",
+      "redis",
+      "socketio",
+      "firebase",
+      "mercadopago",
+      "sentry",
+      "reactquery"
+    ],
     "highlights": [
       {
-        "es": "Fixture, resultados y tablas de posiciones."
+        "es": "Fixture, resultados y tablas de posiciones.",
+        "en": "Fixtures, results and standings."
       },
       {
-        "es": "Seguimiento de partidos minuto a minuto."
+        "es": "Seguimiento de partidos minuto a minuto.",
+        "en": "Live match tracking."
       },
       {
-        "es": "Estadísticas individuales y por equipo."
+        "es": "Estadísticas individuales y por equipo.",
+        "en": "Player and team stats."
       },
       {
-        "es": "Noticias, registro e inicio de sesión."
+        "es": "Noticias, registro e inicio de sesión.",
+        "en": "News, sign-up and login."
       }
-    ],
-    "caseStudy": {
-      "problem": {
-        "es": "Una liga amateur de fútbol 11 tiene que mantener informados a muchos equipos y jugadores: cuándo juegan, cómo salieron y en qué puesto están."
-      },
-      "contribution": {
-        "es": "Hice el frontend y el backend."
-      },
-      "approach": {
-        "es": "El sitio institucional y la gestión de la liga conviven en un mismo lugar. Fixture, resultados, tablas y estadísticas se consultan desde el celular, y los partidos se siguen minuto a minuto."
-      }
-    }
+    ]
   },
   {
     "slug": "copa-relampago",
     "title": "Copa Relámpago",
     "description": {
-      "es": "Plataforma de gestión para un torneo de fútbol 7: fixture, resultados, estadísticas y distintos roles de usuario."
+      "es": "Plataforma de gestión para un torneo de fútbol 7: fixture, resultados, estadísticas y distintos roles de usuario.",
+      "en": "Management platform for a seven-a-side football tournament: fixtures, results, stats and different user roles."
     },
     "tagline": {
-      "es": "Un torneo entero, en orden."
+      "es": "Un torneo entero, en orden.",
+      "en": "A whole tournament, in order."
     },
+    "summary": {
+      "es": "Mi tesis de Analista en Sistemas, hoy en uso. Relevamiento, requerimientos, desarrollo, pruebas en la cancha y capacitaciones.",
+      "en": "My Systems Analyst thesis, now in real use. Discovery, requirements, development, pitch-side testing and training."
+    },
+    "facts": [
+      {
+        "value": "65",
+        "label": {
+          "es": "equipos cargados",
+          "en": "teams on the platform"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "es": "sedes",
+          "en": "venues"
+        }
+      },
+      {
+        "value": "4",
+        "label": {
+          "es": "roles de usuario",
+          "en": "user roles"
+        }
+      }
+    ],
     "category": "apps",
     "role": "fullstack",
     "featured": true,
@@ -116,39 +200,73 @@
       "ipad": ["../assets/projects/copa-relampago/ipad.webp"],
       "iphone": ["../assets/projects/copa-relampago/iphone.webp"]
     },
-    "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma"],
+    "stack": [
+      "nextjs",
+      "typescript",
+      "nodejs",
+      "express",
+      "postgresql",
+      "prisma",
+      "redis",
+      "socketio",
+      "firebase",
+      "mercadopago",
+      "sentry",
+      "reactquery"
+    ],
     "highlights": [
       {
-        "es": "Generación de fixture y tablas de posiciones."
+        "es": "Generación de fixture y tablas de posiciones.",
+        "en": "Fixture generation and standings."
       },
       {
-        "es": "Gestión de planteles, sanciones y estadísticas."
+        "es": "Gestión de planteles, sanciones y estadísticas.",
+        "en": "Squad, suspension and stats management."
       },
       {
-        "es": "Permisos por rol, con accesos para planilleros y capitanes."
+        "es": "Permisos por rol, con accesos para planilleros y capitanes.",
+        "en": "Role-based access for scorekeepers and captains."
       }
-    ],
-    "caseStudy": {
-      "problem": {
-        "es": "Organizar un torneo de fútbol 7 implica cruzar equipos, zonas, canchas y horarios, y después mantener al día resultados, sanciones y tablas."
-      },
-      "contribution": {
-        "es": "Hice el frontend y el backend."
-      },
-      "approach": {
-        "es": "El fixture se genera a partir de las zonas, las canchas y la franja horaria, y verifica que cada cancha esté disponible. Cada rol, como planillero o capitán, accede solo a lo que le corresponde."
-      }
-    }
+    ]
   },
   {
     "slug": "altiplano",
     "title": "Altiplano Experience",
     "description": {
-      "es": "Plataforma de expediciones y trekking con calendario de salidas, destinos y reservas."
+      "es": "Plataforma de expediciones y trekking con calendario de salidas, destinos y reservas.",
+      "en": "Expedition and trekking platform with a trip calendar, destinations and bookings."
     },
     "tagline": {
-      "es": "De la salida a la reserva."
+      "es": "De la salida a la reserva.",
+      "en": "From the trip to the booking."
     },
+    "summary": {
+      "es": "Orienta a cada viajero según su nivel, controla los cupos y guarda cifrados los datos médicos.",
+      "en": "It guides travelers by fitness level, controls availability and stores medical data encrypted."
+    },
+    "facts": [
+      {
+        "value": "19",
+        "label": {
+          "es": "datos sensibles cifrados",
+          "en": "encrypted fields"
+        }
+      },
+      {
+        "value": "5",
+        "label": {
+          "es": "pasos hasta confirmar",
+          "en": "steps to confirm"
+        }
+      },
+      {
+        "value": "2",
+        "label": {
+          "es": "pagos por reserva",
+          "en": "payments per booking"
+        }
+      }
+    ],
     "category": "apps",
     "role": "fullstack",
     "featured": true,
@@ -163,42 +281,76 @@
       "ipad": ["../assets/projects/altiplano/ipad.webp"],
       "iphone": ["../assets/projects/altiplano/iphone.webp"]
     },
-    "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma", "express", "firebase"],
+    "stack": [
+      "nextjs",
+      "typescript",
+      "nodejs",
+      "express",
+      "postgresql",
+      "prisma",
+      "firebase",
+      "cloudinary",
+      "zod",
+      "vitest",
+      "reactquery"
+    ],
     "highlights": [
       {
-        "es": "Calendario de salidas con control de cupos."
+        "es": "Calendario de salidas con control de cupos.",
+        "en": "Trip calendar with availability control."
       },
       {
-        "es": "Inscripciones con seguimiento de reserva y saldo."
+        "es": "Inscripciones con seguimiento de reserva y saldo.",
+        "en": "Bookings with deposit and balance tracking."
       },
       {
-        "es": "Cuestionario de nivel que orienta la elección de la salida."
+        "es": "Cuestionario de nivel que orienta la elección de la salida.",
+        "en": "Fitness quiz that helps choose a trip."
       },
       {
-        "es": "Datos personales y médicos cifrados en la base."
+        "es": "Datos personales y médicos cifrados en la base.",
+        "en": "Personal and medical data encrypted in the database."
       }
-    ],
-    "caseStudy": {
-      "problem": {
-        "es": "Vender expediciones de montaña no es vender un producto cualquiera: los cupos son pocos, el nivel de cada persona importa y hay que pedir datos médicos."
-      },
-      "contribution": {
-        "es": "Hice el frontend y el backend."
-      },
-      "approach": {
-        "es": "Un cuestionario orienta a cada persona según su nivel. La inscripción valida que queden cupos, y los datos personales y médicos sensibles se guardan cifrados."
-      }
-    }
+    ]
   },
   {
     "slug": "maxshop",
     "title": "Maxshop",
     "description": {
-      "es": "Tienda online de herramientas, tecnología y hogar, con panel de administración."
+      "es": "Tienda online de herramientas, tecnología y hogar, con panel de administración.",
+      "en": "Online store for tools, technology and home goods, with an admin panel."
     },
     "tagline": {
-      "es": "De la vidriera al panel."
+      "es": "De la vidriera al panel.",
+      "en": "From storefront to back office."
     },
+    "summary": {
+      "es": "Tienda y panel pensados juntos desde el boceto, con envíos de Andreani y pagos de Mercado Pago.",
+      "en": "Store and admin panel planned together from the first sketch, with Andreani shipping and Mercado Pago payments."
+    },
+    "facts": [
+      {
+        "value": "3",
+        "label": {
+          "es": "pasos para comprar",
+          "en": "steps to buy"
+        }
+      },
+      {
+        "value": "11",
+        "label": {
+          "es": "estados de pago resueltos",
+          "en": "payment statuses handled"
+        }
+      },
+      {
+        "value": "2",
+        "label": {
+          "es": "desarrolladores",
+          "en": "developers"
+        }
+      }
+    ],
     "category": "ecommerce",
     "role": "fullstack",
     "featured": true,
@@ -214,38 +366,42 @@
       "iphone": ["../assets/projects/maxshop/iphone.webp"]
     },
     "collaboration": true,
-    "stack": ["nextjs", "typescript", "nodejs", "postgresql", "prisma", "tailwind", "firebase"],
+    "stack": [
+      "nextjs",
+      "typescript",
+      "tailwind",
+      "reactquery",
+      "nodejs",
+      "postgresql",
+      "prisma",
+      "firebase",
+      "mercadopago"
+    ],
     "highlights": [
       {
-        "es": "Checkout por pasos con cotización de envío de Andreani y pago con Mercado Pago."
+        "es": "Checkout por pasos con cotización de envío de Andreani y pago con Mercado Pago.",
+        "en": "Step-by-step checkout with Andreani shipping quotes and Mercado Pago payments."
       },
       {
-        "es": "Registro, inicio de sesión y recuperación de contraseña con Firebase."
+        "es": "Registro, inicio de sesión y recuperación de contraseña con Firebase.",
+        "en": "Sign-up, login and password recovery with Firebase."
       },
       {
-        "es": "Panel para administrar productos, ventas y clientes."
+        "es": "Panel para administrar productos, ventas y clientes.",
+        "en": "Admin panel for products, sales and customers."
       }
     ],
     "note": {
-      "es": "Los datos del panel que se ven en la captura son ficticios."
-    },
-    "caseStudy": {
-      "problem": {
-        "es": "Una tienda online necesita que comprar sea simple para el cliente y que el negocio pueda manejar productos, ventas y clientes sin depender de un desarrollador."
-      },
-      "contribution": {
-        "es": "Lo desarrollamos en dupla desde Gentío MKT. Trabajé en el frontend y en el backend."
-      },
-      "approach": {
-        "es": "El checkout va por pasos, permite comprar como invitado, cotiza el envío con Andreani y cobra con Mercado Pago. Cada estado del pago tiene su propia pantalla, y un panel concentra la administración."
-      }
+      "es": "Los datos del panel que se ven en la captura son ficticios.",
+      "en": "The admin panel data shown in the screenshot is fictional."
     }
   },
   {
     "slug": "gnd",
     "title": "Grupo Natural Design",
     "description": {
-      "es": "Ecommerce de indumentaria corporativa."
+      "es": "Ecommerce de indumentaria corporativa.",
+      "en": "Online store for corporate uniforms."
     },
     "category": "ecommerce",
     "role": "fullstack",
@@ -261,24 +417,38 @@
       "ipad": ["../assets/projects/gnd/ipad.webp"],
       "iphone": ["../assets/projects/gnd/iphone.webp"]
     },
-    "stack": ["nextjs", "typescript", "nodejs", "mysql", "prisma", "tailwind", "express"],
+    "stack": [
+      "nextjs",
+      "typescript",
+      "tailwind",
+      "nodejs",
+      "express",
+      "mysql",
+      "prisma",
+      "redis",
+      "docker"
+    ],
     "highlights": [
       {
-        "es": "API propia con Express, Prisma y MySQL."
+        "es": "API propia con Express, Prisma y MySQL.",
+        "en": "Custom API with Express, Prisma and MySQL."
       },
       {
-        "es": "Catálogo sincronizado desde el ERP S-Factory."
+        "es": "Catálogo sincronizado desde el ERP S-Factory.",
+        "en": "Catalog synced from the S-Factory ERP."
       }
     ],
     "note": {
-      "es": "Desarrollé la versión original de este ecommerce. Después el proyecto se delegó, así que el sitio actual puede incluir cambios que no hice yo."
+      "es": "Desarrollé la versión original de este ecommerce. Después el proyecto se delegó, así que el sitio actual puede incluir cambios que no hice yo.",
+      "en": "I built the original version of this store. The project was later handed over, so the current site may include changes I did not make."
     }
   },
   {
     "slug": "ducco",
     "title": "Duccó",
     "description": {
-      "es": "Sitio corporativo de una mueblería, con sus productos y servicios personalizados."
+      "es": "Sitio corporativo de una mueblería, con sus productos y servicios personalizados.",
+      "en": "Corporate website for a furniture store, with its products and custom services."
     },
     "category": "sitios-corporativos",
     "role": "frontend",
@@ -298,7 +468,8 @@
     "slug": "rayces",
     "title": "Rayces",
     "description": {
-      "es": "Sitio corporativo de una tienda de muebles a medida."
+      "es": "Sitio corporativo de una tienda de muebles a medida.",
+      "en": "Corporate website for a custom furniture maker."
     },
     "category": "sitios-corporativos",
     "role": "frontend",
@@ -318,7 +489,8 @@
     "slug": "bzn",
     "title": "Grupo BZN",
     "description": {
-      "es": "Landing para una desarrolladora inmobiliaria de Córdoba, con foco en la marca y el impacto visual."
+      "es": "Landing para una desarrolladora inmobiliaria de Córdoba, con foco en la marca y el impacto visual.",
+      "en": "Landing page for a real estate developer in Córdoba, focused on brand and visual impact."
     },
     "category": "landing",
     "role": "frontend",
@@ -339,7 +511,8 @@
     "slug": "gentio",
     "title": "Gentío",
     "description": {
-      "es": "Sitio de una agencia de comunicación, hecho a medida de su identidad visual."
+      "es": "Sitio de una agencia de comunicación, hecho a medida de su identidad visual.",
+      "en": "Website for a communication agency, tailored to its visual identity."
     },
     "category": "landing",
     "role": "frontend",
@@ -361,7 +534,8 @@
     "slug": "rennella",
     "title": "Grupo Rennella",
     "description": {
-      "es": "Landing para una empresa de publicidad exterior con más de 60 años de trayectoria."
+      "es": "Landing para una empresa de publicidad exterior con más de 60 años de trayectoria.",
+      "en": "Landing page for an outdoor advertising company with over 60 years in business."
     },
     "category": "landing",
     "role": "frontend",
@@ -389,7 +563,8 @@
     "slug": "florencia-diz",
     "title": "Florencia Diz",
     "description": {
-      "es": "Landing para un consultorio odontológico de Córdoba, con servicios y agenda."
+      "es": "Landing para un consultorio odontológico de Córdoba, con servicios y agenda.",
+      "en": "Landing page for a dental practice in Córdoba, with services and booking."
     },
     "category": "landing",
     "role": "frontend",
@@ -413,7 +588,8 @@
     "slug": "mglqh",
     "title": "Me gusta lo que hago",
     "description": {
-      "es": "Landing de un proyecto audiovisual, con temporadas y episodios."
+      "es": "Landing de un proyecto audiovisual, con temporadas y episodios.",
+      "en": "Landing page for a video interview series, with seasons and episodes."
     },
     "category": "landing",
     "role": "frontend",
@@ -435,7 +611,8 @@
     "slug": "quantiva",
     "title": "Quantiva Group",
     "description": {
-      "es": "Landing para un importador mayorista de termos y productos térmicos."
+      "es": "Landing para un importador mayorista de termos y productos térmicos.",
+      "en": "Landing page for a wholesale importer of thermal drinkware."
     },
     "category": "landing",
     "role": "frontend",
@@ -463,7 +640,8 @@
     "slug": "zc-seguridad",
     "title": "ZC Seguridad",
     "description": {
-      "es": "Landing para una empresa de alarmas AJAX en Córdoba."
+      "es": "Landing para una empresa de alarmas AJAX en Córdoba.",
+      "en": "Landing page for an AJAX alarm company in Córdoba."
     },
     "category": "landing",
     "role": "frontend",
@@ -495,7 +673,8 @@
     "slug": "sommier-world",
     "title": "Sommier World",
     "description": {
-      "es": "Landing para una tienda de colchones y sommiers premium en Córdoba, con marcas y sucursales."
+      "es": "Landing para una tienda de colchones y sommiers premium en Córdoba, con marcas y sucursales.",
+      "en": "Landing page for a premium mattress store in Córdoba, with brands and branches."
     },
     "category": "landing",
     "role": "frontend",

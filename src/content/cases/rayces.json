@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El punto de partida",
+        "en": "The starting point"
+      },
+      "body": [
+        {
+          "es": "Rayces fabrica muebles a medida. Necesitaba mostrar el catálogo y también la fábrica, porque producir lo propio es lo que la diferencia.",
+          "en": "Rayces makes custom furniture. It needed to show the catalog and also the factory, because making its own pieces is what sets it apart."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Cómo está pensado",
+        "en": "The thinking behind it"
+      },
+      "body": [
+        {
+          "es": "El catálogo se recorre por categoría y cada producto tiene su ficha. El formulario arma el mensaje y lo envía por WhatsApp, donde el negocio ya atiende.",
+          "en": "The catalog is organized by category and each product has its own page. The form writes the message and sends it through WhatsApp, where the business already talks to customers."
+        }
+      ]
+    }
+  ]
+}

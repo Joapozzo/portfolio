@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El punto de partida",
+        "en": "The starting point"
+      },
+      "body": [
+        {
+          "es": "Quantiva importa termos al por mayor para grabar. Su cliente es una empresa que necesita saber si hay stock.",
+          "en": "Quantiva imports wholesale drinkware for engraving. Its customers are businesses that need to know what is in stock."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Cómo está pensado",
+        "en": "The thinking behind it"
+      },
+      "body": [
+        {
+          "es": "El producto es protagonista sobre fondo negro, y el botón principal lleva a consultar disponibilidad.",
+          "en": "The product takes center stage on black, and the main button leads to an availability inquiry."
+        }
+      ]
+    }
+  ]
+}

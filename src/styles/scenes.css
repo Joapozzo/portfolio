@@ -74,7 +74,7 @@
 
 .sheet {
   display: grid;
-  grid-template-rows: auto minmax(18rem, 1fr);
+  grid-template-rows: auto minmax(20rem, 1fr);
   min-height: calc(100svh - var(--gap) * 2);
   overflow: clip;
   border-radius: clamp(1.25rem, 2.4vw, 2.25rem);
@@ -91,54 +91,101 @@
   transform-origin: 50% 0;
 }
 
+/* Los tamaños dependen también del alto: la tarjeta entera tiene que entrar en la pantalla. */
 .sheet-text {
-  z-index: 2;
+  --pad: clamp(1.25rem, 3vw, 3rem);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(0.75rem, 2.4svh, 1.5rem);
-  padding: clamp(1.25rem, 3vw, 3rem) clamp(1.25rem, 3vw, 3rem) 0;
+  gap: clamp(0.5rem, 1.8svh, 1.25rem);
+  min-width: 0;
+  padding: var(--pad) var(--pad) 0;
 }
 
 .sheet-logo {
   align-self: flex-start;
-  height: clamp(3rem, 8svh, 4rem);
-  max-width: 70%;
+  height: clamp(2rem, 6svh, 3.5rem);
+  max-width: 60%;
 }
 
 .sheet-logo > svg {
   max-width: 100%;
 }
 
-@media (min-width: 1024px) {
-  .sheet,
-  .motion .sheet {
-    grid-template: minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 8fr);
-  }
+.sheet-tagline {
+  font-size: clamp(1.75rem, min(8.4vw, 5svh), 3.25rem);
+}
 
-  .sheet-text {
-    padding-right: 0;
-    padding-bottom: clamp(1.25rem, 3vw, 3rem);
-  }
+.sheet .rig {
+  margin: clamp(0.75rem, 2svh, 1.5rem) var(--pad, 1.25rem);
+}
 
-  .sheet-logo {
-    height: clamp(5rem, 20svh, 11rem);
-    max-width: 78%;
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+}
+
+.facts dd {
+  font-size: clamp(1.5rem, min(3vw, 4.4svh), 3rem);
+}
+
+@media (max-height: 760px) {
+  .motion .sheet-summary {
+    display: none;
   }
 }
 
-/* Composición de dispositivos. `--u` es el 1% del lado que limita. */
+@media (max-height: 560px) {
+  .motion .sheet .facts {
+    display: none;
+  }
+}
+
+/* Texto y dispositivos lado a lado apenas hay ancho para los dos. */
+@media (min-width: 1024px), (min-width: 640px) and (min-aspect-ratio: 1 / 1) {
+  .sheet,
+  .motion .sheet {
+    grid-template: minmax(0, 1fr) / minmax(0, 6fr) minmax(0, 7fr);
+  }
+
+  .sheet-text {
+    justify-content: flex-end;
+    padding-right: 0;
+    padding-bottom: var(--pad);
+  }
+
+  .sheet-logo {
+    height: clamp(2.5rem, 13svh, 8rem);
+    margin-bottom: auto;
+  }
+
+  .sheet-tagline {
+    font-size: clamp(1.75rem, min(3.7vw, 6.4svh), 4.25rem);
+  }
+
+  .sheet .rig {
+    margin: clamp(1rem, 2.4vw, 2.5rem);
+  }
+}
+
+/*
+ * Composición de dispositivos. Rig.astro calcula cuánto ocupa el conjunto desde su centro, en unidades
+ * `--u` (--l, --r, --t, --b), y acá se busca la unidad más grande con la que entra completo. Así
+ * nunca toca el texto.
+ */
 .rig {
   position: relative;
   container-type: size;
 }
 
 .rig .device {
-  --u: min(1cqw, 1.25cqh);
+  --u: min(100cqw / (var(--l) + var(--r)), 100cqh / (var(--t) + var(--b)));
   position: absolute;
-  top: 50%;
-  left: 50%;
+  left: calc(50% + (var(--l) - var(--r)) * var(--u) / 2);
+  top: calc(50% + (var(--t) - var(--b)) * var(--u) / 2);
   width: var(--w);
+  --w: calc(var(--u) * var(--width));
   translate: -50% -50%;
   transform: translate(
     calc(var(--x) * var(--u)),
@@ -147,106 +194,29 @@
 }
 
 .rig .mac {
-  --w: calc(var(--u) * 112);
-  --x: -2;
-  --y: 0;
   --lag: 14;
-  --drift: 3;
 }
 
 .rig .ipad {
-  --w: calc(var(--u) * 66);
   z-index: 1;
   --lag: 30;
-  --drift: 7;
 }
 
 .rig .iphone {
-  --w: calc(var(--u) * 44);
   z-index: 2;
   --lag: 48;
-  --drift: 12;
-}
-
-.rig-desk .mac {
-  --x: -5;
-  --y: -4;
-}
-
-.rig-desk .iphone {
-  --x: 33;
-  --y: 12;
-}
-
-.rig-solo .mac {
-  --x: 0;
-  --y: 0;
-}
-
-.rig-hand .ipad {
-  --w: calc(var(--u) * 82);
-  --x: -14;
-  --y: -2;
-}
-
-.rig-hand .iphone {
-  --w: calc(var(--u) * 52);
-  --x: 25;
-  --y: 7;
-}
-
-.rig-trio .mac {
-  --w: calc(var(--u) * 104);
-  --x: -1;
-  --y: -10;
-}
-
-.rig-trio .ipad {
-  --w: calc(var(--u) * 54);
-  --x: -26;
-  --y: 14;
-}
-
-.rig-trio .iphone {
-  --w: calc(var(--u) * 38);
-  --x: 34;
-  --y: 16;
-}
-
-.rig-studio .mac {
-  --w: calc(var(--u) * 106);
-  --x: 5;
-  --y: -5;
-}
-
-.rig-studio .ipad {
-  --w: calc(var(--u) * 62);
-  --x: -26;
-  --y: 10;
-}
-
-.rig-lead .mac {
-  --w: calc(var(--u) * 106);
-  --x: 7;
-  --y: -5;
-}
-
-.rig-lead .iphone {
-  --w: calc(var(--u) * 52);
-  --x: -29;
-  --y: 7;
 }
 
 /* Detalle de proyecto: los dispositivos solos, a pantalla completa. */
 .showcase {
   --s: 0.12;
-  padding-bottom: clamp(1.5rem, 6vw, 6rem);
+  padding: 0 var(--gutter) clamp(1.5rem, 4vw, 4rem);
   overflow: clip;
 }
 
 .showcase .rig {
-  height: min(100svh, 80vw);
-  min-height: 24rem;
+  height: min(88svh, 74vw);
+  min-height: 20rem;
 }
 
 .motion .showcase {

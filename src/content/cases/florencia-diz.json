@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El punto de partida",
+        "en": "The starting point"
+      },
+      "body": [
+        {
+          "es": "Quien busca dentista suele llegar con dudas o con miedo. El sitio tenía que dar tranquilidad y hacer fácil pedir un turno.",
+          "en": "People looking for a dentist often arrive with doubts or fear. The site had to be reassuring and make booking easy."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Cómo está pensado",
+        "en": "The thinking behind it"
+      },
+      "body": [
+        {
+          "es": "Tonos suaves, fotos cálidas y el botón para agendar siempre a mano. Horarios, dirección y urgencias se ven sin bajar.",
+          "en": "Soft colors, warm photos and a booking button always within reach. Hours, address and emergency contact are visible without scrolling."
+        }
+      ]
+    }
+  ]
+}

@@ -2,9 +2,7 @@ import type { I18nString, Locale } from '@/content/schemas';
 import { ui, type Dictionary } from './ui';
 
 export function getDictionary(locale: Locale): Dictionary {
-  const dictionary = ui[locale];
-  if (!dictionary) throw new Error(`Falta el diccionario "${locale}" en src/i18n/ui.ts`);
-  return dictionary;
+  return ui[locale];
 }
 
 /** Falla si falta la traducción: nunca se publica una página con idiomas mezclados. */

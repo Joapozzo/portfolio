@@ -27,7 +27,8 @@ Todos los textos y datos están en `src/content/*.json`. No hace falta tocar com
 
 - **Sumar un proyecto:** agregá una entrada en `projects.json` y sus capturas en `src/assets/projects/<slug>/`. Aparece en la home y se genera `/proyectos/<slug>/`. El orden del archivo es el orden en pantalla.
 - **Destacarlo como caso:** `featured: true` y una `tagline` corta.
-- **Profundizar un caso:** completá `caseStudy` (`problem`, `contribution`, `approach`, `result`). Lo que no está no se muestra.
+- **Contar un proyecto:** la historia va en `cases/<slug>.json`, en capítulos. Cada capítulo puede sumar un gráfico: `flow` (pasos), `layers` (grupos), `matrix` (tabla de sí o no), `schedule`, `bars`, `parts` o `image`.
+- **Datos grandes:** `facts` en `projects.json`, hasta tres.
 - **Textos de interfaz** (botones, títulos de sección): `src/i18n/ui.ts`.
 
 El build falla si un dato no cumple su esquema (`src/content/schemas.ts`), si falta una imagen o si un proyecto apunta a un skill que no existe.
@@ -44,9 +45,9 @@ Las capturas van en `screens` (`mac`, `ipad`, `iphone`). Una sola captura larga 
 
 Se resuelve en `src/lib/site-url.ts`: `url` de `src/content/site.json`, después la variable `SITE_URL` y por último el dominio que asigna Vercel. Con un dominio propio, alcanza con completar `url`.
 
-## Publicar en inglés
+## Idiomas
 
-Completá `en` en todos los textos de `src/content`, sumá el diccionario `en` en `src/i18n/ui.ts` y agregá `"en"` a `locales` en `site.json`. Recién ahí se generan `/en/`, `hreflang` y el selector. Si falta una traducción, el build falla.
+Español en la raíz e inglés en `/en/`. Cada texto lleva `es` y `en`: si falta una traducción, el build falla. Los textos de interfaz están en `src/i18n/ui.ts` y los idiomas publicados, en `locales` de `site.json`.
 
 ## Deploy
 

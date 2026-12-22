@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El punto de partida",
+        "en": "The starting point"
+      },
+      "body": [
+        {
+          "es": "El sitio de una agencia de comunicación es su propia carta de presentación. Tenía que parecerse a la marca, no a una plantilla.",
+          "en": "A communication agency’s website is its calling card. It had to feel like the brand, not a template."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Cómo está pensado",
+        "en": "The thinking behind it"
+      },
+      "body": [
+        {
+          "es": "Video de fondo, tipografía grande y textos cortos, a medida de la identidad de Gentío. Está disponible en más de un idioma.",
+          "en": "Background video, large type and short copy, tailored to Gentío’s identity. It is available in more than one language."
+        }
+      ]
+    }
+  ]
+}

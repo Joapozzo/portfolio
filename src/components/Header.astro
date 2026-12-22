@@ -42,9 +42,11 @@ const otherLocales = site.locales.filter((item) => item !== locale);
           <a
             href={localizePath(pagePath, item, site.defaultLocale)}
             hreflang={item}
-            class="link p-2"
+            lang={item}
+            class="link inline-block p-2 font-semibold"
           >
-            {item.toUpperCase()}
+            <span aria-hidden="true">{item.toUpperCase()}</span>
+            <span class="sr-only">{ui.switchTo[item]}</span>
           </a>
         ))}
       </nav>

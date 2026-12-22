@@ -24,6 +24,16 @@
     "featured": true
   },
   {
+    "id": "reactquery",
+    "name": "React Query",
+    "group": "frontend"
+  },
+  {
+    "id": "gsap",
+    "name": "GSAP",
+    "group": "frontend"
+  },
+  {
     "id": "javascript",
     "name": "JavaScript",
     "group": "languages",
@@ -46,6 +56,16 @@
     "group": "backend"
   },
   {
+    "id": "socketio",
+    "name": "Socket.IO",
+    "group": "backend"
+  },
+  {
+    "id": "zod",
+    "name": "Zod",
+    "group": "backend"
+  },
+  {
     "id": "postgresql",
     "name": "PostgreSQL",
     "group": "data"
@@ -61,8 +81,33 @@
     "group": "data"
   },
   {
+    "id": "redis",
+    "name": "Redis",
+    "group": "data"
+  },
+  {
     "id": "firebase",
     "name": "Firebase",
+    "group": "cloud"
+  },
+  {
+    "id": "mercadopago",
+    "name": "Mercado Pago",
+    "group": "cloud"
+  },
+  {
+    "id": "cloudinary",
+    "name": "Cloudinary",
+    "group": "cloud"
+  },
+  {
+    "id": "sentry",
+    "name": "Sentry",
+    "group": "cloud"
+  },
+  {
+    "id": "docker",
+    "name": "Docker",
     "group": "cloud"
   },
   {
@@ -83,6 +128,11 @@
   {
     "id": "git",
     "name": "Git",
+    "group": "workflow"
+  },
+  {
+    "id": "vitest",
+    "name": "Vitest",
     "group": "workflow"
   },
   {

@@ -11,9 +11,11 @@ interface Props {
   alt: string;
   sizes: string;
   class?: string;
+  /** Variables de posición que usa quien lo contiene. */
+  style?: Record<string, number>;
 }
 
-const { kind, side = 'l', shots, alt, sizes, class: className } = Astro.props;
+const { kind, side = 'l', shots, alt, sizes, class: className, style } = Astro.props;
 const renders = import.meta.glob<{ default: ImageMetadata }>('/src/assets/devices/*.webp', {
   eager: true,
 });
@@ -38,7 +40,7 @@ const screen = {
 };
 ---
 
-<div class:list={['device', kind, className]} style={frame}>
+<div class:list={['device', kind, className]} style={{ ...frame, ...style }}>
   <Image src={render} alt="" widths={renderWidths} sizes={sizes} class="render" />
   <div class="screen" style={screen}>
     <div class="viewport">

@@ -1,0 +1,26 @@
+---
+import type { Locale } from '@/content/schemas';
+import type { Chapter } from '@/lib/content';
+import { useLocale } from '@/lib/page';
+import Visual from './Visual.astro';
+
+interface Props {
+  locale: Locale;
+  chapter: Chapter;
+}
+
+const { locale, chapter } = Astro.props;
+const { t } = useLocale(locale);
+---
+
+<section class="chapter">
+  <div data-scene="enter" class="rise grid gap-4 lg:grid-cols-[5fr_7fr] lg:gap-16">
+    <h2 class="display text-[clamp(1.9rem,4.4vw,3.75rem)]">{t(chapter.title)}</h2>
+    <div class="max-w-[60ch] space-y-4 lg:text-xl lg:leading-relaxed">
+      {chapter.body.map((paragraph) => (
+        <p>{t(paragraph)}</p>
+      ))}
+    </div>
+  </div>
+  {chapter.visual && <Visual locale={locale} visual={chapter.visual} title={t(chapter.title)} />}
+</section>

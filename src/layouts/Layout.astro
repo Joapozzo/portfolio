@@ -62,6 +62,9 @@ const person = {
           href={absolute(localizePath(pagePath, item, site.defaultLocale))}
         />
       ))}
+    {site.locales.length > 1 && (
+      <link rel="alternate" hreflang="x-default" href={absolute(pagePath)} />
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:locale" content={locale === 'es' ? 'es_AR' : 'en_US'} />
