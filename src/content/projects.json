@@ -15,8 +15,7 @@
       "background": "#d9d0ff",
       "foreground": "#1d1147"
     },
-    "scene": "spin",
-    "logoHasName": true,
+    "scene": "desk",
     "demoUrl": "https://loopin.com.ar/",
     "screens": {
       "mac": ["../assets/projects/loopin/mac.webp"],
@@ -27,14 +26,20 @@
     "highlights": [
       {
         "es": "Programa de puntos y cupones para comercios locales."
+      },
+      {
+        "es": "Cinco planes para comercios, con uno gratuito para empezar."
       }
     ],
     "caseStudy": {
       "problem": {
-        "es": "Un comercio de barrio no siempre tiene una forma simple de lograr que quien compró una vez vuelva. Loopin le da un programa de puntos y cupones propio."
+        "es": "Un comercio de barrio no siempre tiene una forma simple de lograr que quien compró una vez vuelva. Las tarjetas de cartón se pierden y no dejan ningún dato del cliente."
       },
       "contribution": {
         "es": "Soy Frontend Developer del producto: desarrollo la interfaz con Next.js, TypeScript y Tailwind, y participo en las decisiones de front."
+      },
+      "approach": {
+        "es": "Loopin reemplaza la tarjeta de cartón por un programa de puntos y cupones propio. El comercio crea su cuenta, registra a sus clientes, suma puntos con cada compra y ellos los canjean por recompensas."
       }
     }
   },
@@ -54,8 +59,7 @@
       "background": "#0f3d2c",
       "foreground": "#ecf7ef"
     },
-    "scene": "lid",
-    "logoHasName": true,
+    "scene": "hand",
     "demoUrl": "https://ucfa.com.ar",
     "screens": {
       "mac": ["../assets/projects/ucfa/mac.webp"],
@@ -105,7 +109,7 @@
       "background": "#ffd21c",
       "foreground": "#17160f"
     },
-    "scene": "fan",
+    "scene": "trio",
     "demoUrl": "https://coparelampago.com/",
     "screens": {
       "mac": ["../assets/projects/copa-relampago/mac.webp"],
@@ -152,8 +156,7 @@
       "background": "#174a7c",
       "foreground": "#eef6ff"
     },
-    "scene": "track",
-    "logoHasName": true,
+    "scene": "studio",
     "demoUrl": "https://altiplanoexperience.com/",
     "screens": {
       "mac": ["../assets/projects/altiplano/mac.webp"],
@@ -203,11 +206,10 @@
       "background": "#f58a34",
       "foreground": "#1c1206"
     },
-    "scene": "iso",
-    "logoHasName": true,
+    "scene": "lead",
     "demoUrl": "https://maxshop.com.ar",
     "screens": {
-      "mac": ["../assets/projects/maxshop/mac.webp"],
+      "mac": ["../assets/projects/maxshop/mac.webp", "../assets/projects/maxshop/panel.webp"],
       "ipad": ["../assets/projects/maxshop/ipad.webp"],
       "iphone": ["../assets/projects/maxshop/iphone.webp"]
     },
@@ -224,6 +226,9 @@
         "es": "Panel para administrar productos, ventas y clientes."
       }
     ],
+    "note": {
+      "es": "Los datos del panel que se ven en la captura son ficticios."
+    },
     "caseStudy": {
       "problem": {
         "es": "Una tienda online necesita que comprar sea simple para el cliente y que el negocio pueda manejar productos, ventas y clientes sin depender de un desarrollador."
@@ -249,7 +254,7 @@
       "background": "#d3cbc2",
       "foreground": "#191512"
     },
-    "scene": "track",
+    "scene": "studio",
     "demoUrl": "https://gruponaturaldesign-sigma.vercel.app/",
     "screens": {
       "mac": ["../assets/projects/gnd/mac.webp"],
@@ -282,7 +287,7 @@
       "background": "#e8432f",
       "foreground": "#1a0603"
     },
-    "scene": "lid",
+    "scene": "desk",
     "demoUrl": "https://ducco.vercel.app/",
     "screens": {
       "mac": ["../assets/projects/ducco/mac-1.webp"]
@@ -302,7 +307,7 @@
       "background": "#1c5f37",
       "foreground": "#effaf2"
     },
-    "scene": "lid",
+    "scene": "desk",
     "demoUrl": "https://rayces.vercel.app/",
     "screens": {
       "mac": ["../assets/projects/rayces/mac-1.webp"]
@@ -322,7 +327,7 @@
       "background": "#8d1329",
       "foreground": "#fff1f3"
     },
-    "scene": "lid",
+    "scene": "desk",
     "demoUrl": "https://www.bznurbanmaking.com.ar/",
     "screens": {
       "mac": ["../assets/projects/bzn/mac-1.webp"]
@@ -343,7 +348,7 @@
       "background": "#ff7a3d",
       "foreground": "#210b02"
     },
-    "scene": "lid",
+    "scene": "desk",
     "demoUrl": "https://gentiomkt.com/es",
     "screens": {
       "mac": ["../assets/projects/gentio/mac-1.webp"]
@@ -365,7 +370,7 @@
       "background": "#c4122a",
       "foreground": "#ffffff"
     },
-    "scene": "fan",
+    "scene": "trio",
     "demoUrl": "https://www.gruporennella.com.ar/",
     "screens": {
       "mac": ["../assets/projects/rennella/mac-1.webp", "../assets/projects/rennella/mac-2.webp"],
@@ -393,7 +398,7 @@
       "background": "#a5d8bb",
       "foreground": "#0c2a1a"
     },
-    "scene": "lid",
+    "scene": "desk",
     "demoUrl": "https://www.ortodoncia-florenciadiz.com/",
     "screens": {
       "mac": [
@@ -417,7 +422,7 @@
       "background": "#4a78ee",
       "foreground": "#06102b"
     },
-    "scene": "iso",
+    "scene": "lead",
     "demoUrl": "https://mglqh.vercel.app/",
     "screens": {
       "mac": ["../assets/projects/mglqh/mac.webp"],
@@ -439,7 +444,7 @@
       "background": "#e9592a",
       "foreground": "#1d0802"
     },
-    "scene": "spin",
+    "scene": "desk",
     "demoUrl": "https://quantivagroup.com.ar/",
     "screens": {
       "mac": ["../assets/projects/quantiva/mac-1.webp", "../assets/projects/quantiva/mac-2.webp"],
@@ -467,7 +472,7 @@
       "background": "#ffb800",
       "foreground": "#1b1400"
     },
-    "scene": "fan",
+    "scene": "trio",
     "demoUrl": "https://zcseguridad.com",
     "screens": {
       "mac": [
@@ -499,7 +504,7 @@
       "background": "#1f45b8",
       "foreground": "#eff3ff"
     },
-    "scene": "iso",
+    "scene": "lead",
     "demoUrl": "https://www.sommierworld.com/",
     "screens": {
       "mac": ["../assets/projects/sommier-world/mac.webp"],

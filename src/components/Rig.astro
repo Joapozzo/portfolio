@@ -7,32 +7,39 @@ import Device from './Device.astro';
 interface Props {
   locale: Locale;
   project: Project;
-  eager?: boolean;
 }
 
-const { locale, project, eager } = Astro.props;
+const { locale, project } = Astro.props;
 const { ui } = useLocale(locale);
-const { mac, ipad, iphone } = project.screens;
-const alt = (kind: 'mac' | 'ipad' | 'iphone') => `${project.title} ${ui.devices[kind]}`;
+
+/** Qué dispositivos muestra cada composición y hacia dónde miran. */
+const layouts = {
+  desk: { mac: 'l', iphone: 'r' },
+  hand: { ipad: 'l', iphone: 'r' },
+  trio: { mac: 'l', ipad: 'l', iphone: 'r' },
+  studio: { mac: 'r', ipad: 'l' },
+  lead: { mac: 'r', iphone: 'l' },
+} as const;
+const sizes = {
+  mac: '(min-width: 1024px) 60vw, 100vw',
+  ipad: '(min-width: 1024px) 32vw, 55vw',
+  iphone: '(min-width: 1024px) 22vw, 40vw',
+};
+const devices = Object.entries(layouts[project.scene]).flatMap(([key, side]) => {
+  const kind = key as keyof typeof sizes;
+  const shots = project.screens[kind];
+  return shots ? [{ kind, side, shots }] : [];
+});
 ---
 
-<div class:list={['rig', `rig-${project.scene}`]}>
-  <Device
-    kind="mac"
-    shots={mac}
-    alt={alt('mac')}
-    sizes="(min-width: 1024px) 62vw, 92vw"
-    eager={eager}
-  />
-  {ipad && (
-    <Device kind="ipad" shots={ipad} alt={alt('ipad')} sizes="(min-width: 1024px) 30vw, 45vw" />
-  )}
-  {iphone && (
+<div class:list={['rig', `rig-${project.scene}`, devices.length === 1 && 'rig-solo']}>
+  {devices.map(({ kind, side, shots }) => (
     <Device
-      kind="iphone"
-      shots={iphone}
-      alt={alt('iphone')}
-      sizes="(min-width: 1024px) 18vw, 34vw"
+      kind={kind}
+      side={side}
+      shots={shots}
+      alt={`${project.title} ${ui.devices[kind]}`}
+      sizes={sizes[kind]}
     />
-  )}
+  ))}
 </div>

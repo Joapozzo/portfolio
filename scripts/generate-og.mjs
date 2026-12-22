@@ -13,7 +13,7 @@ const dataUri = async (path, type) =>
 const [profile] = await json('profile');
 const cases = (await json('projects')).filter((project) => project.featured);
 const font = await dataUri(
-  'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2',
+  'node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2',
   'font/woff2'
 );
 const strips = await Promise.all(
@@ -25,13 +25,13 @@ const strips = await Promise.all(
 
 const html = `<!doctype html>
 <style>
-  @font-face { font-family: Archivo; src: url(${font}); font-weight: 100 900; font-stretch: 62% 125%; }
+  @font-face { font-family: Instrument; src: url(${font}); font-weight: 400 700; }
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1200px; height: 630px; overflow: hidden; background: #fff; color: #121212; font-family: Archivo; }
-  h1 { padding: 48px 56px 0; font: 800 118px/0.95 Archivo; font-stretch: 125%; letter-spacing: -0.035em; white-space: nowrap; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #fff; color: #121212; font-family: Instrument; }
+  h1 { padding: 40px 52px 0; font: 500 158px/0.95 Instrument; letter-spacing: -0.05em; white-space: nowrap; }
   p { padding: 22px 60px 0; font-size: 46px; font-weight: 600; color: #d0112b; }
   main { position: absolute; inset: 300px 0 0; display: grid; grid-template-columns: repeat(${cases.length}, 1fr); }
-  main div { overflow: hidden; padding: 36px 40px 0; }
+  main div { overflow: hidden; padding: 36px 40px 0; border-radius: 28px 28px 0 0; }
   img { display: block; width: 100%; }
 </style>
 <h1>${profile.name}</h1>

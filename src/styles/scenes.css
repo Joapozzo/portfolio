@@ -1,453 +1,257 @@
 /*
- * Escenas animadas por scroll. src/lib/motion.ts escribe `--p` (0 a 1) y acá se traduce en fases.
+ * Animaciones por scroll. src/lib/motion.ts escribe `--p` (0 a 1) y acá se traduce en fases.
  * Los valores por defecto son la pose final: es lo que se ve sin JavaScript, con
  * prefers-reduced-motion o en pantallas muy bajas.
  *
- *   --leave  sale la portada        --show  entran los dispositivos
- *   --s      se recorre la captura  --end   los dispositivos dejan lugar al texto
+ *   --in     entra la tarjeta     --s  se recorre la captura
+ *   --cover  la tapa la siguiente
  */
-.scene,
+.sheet,
 .toned,
 .card {
   background: var(--bg, var(--paper));
   color: var(--fg, var(--ink));
 }
 
-.scene {
-  --leave: 1;
-  --show: 1;
-  --s: 0.3;
-  --end: 1;
-  /* Unidad de medida de los dispositivos: entra a lo ancho y a lo alto. */
-  --u: min(1.45vw, 0.72svh);
-}
-
-.stage {
+/* Portada del sitio: queda fija mientras la primera tarjeta la tapa. */
+.hero {
   position: relative;
-  display: grid;
-  overflow: clip;
-  min-height: max(100svh, 44rem);
 }
 
-.motion .scene {
-  --leave: clamp(0, var(--p, 0) / 0.2, 1);
-  --show: clamp(0, (var(--p, 0) - 0.05) / 0.27, 1);
-  --s: clamp(0, (var(--p, 0) - 0.3) / 0.6, 1);
-  --end: clamp(0, (var(--p, 0) - 0.66) / 0.2, 1);
-  height: 420svh;
-}
-
-.motion .stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 0;
-}
-
-/* Portada */
-.scene-title {
-  display: none;
-}
-
-.motion .scene-title {
-  position: absolute;
-  inset: 0;
+.hero-pin {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4svh;
-  padding-inline: var(--gutter);
-  text-align: center;
-  font-size: clamp(3rem, 13vw, 13rem);
-  opacity: calc(1.6 - var(--leave) * 1.6);
-  transform: translateY(calc(var(--leave) * -38svh)) scale(calc(1 + var(--leave) * 0.25));
-}
-
-.scene-logo {
-  height: 20svh;
-  max-width: 60vw;
-}
-
-.scene-logo > svg {
-  max-width: 100%;
-}
-
-.scene-logo-only {
-  display: flex;
-  justify-content: center;
-  width: min(74vw, 90svh);
-  height: 46svh;
-  max-width: none;
-}
-
-/* Texto final */
-.scene-info {
-  z-index: 2;
-  align-self: end;
-  padding: 0 var(--gutter) 2.5rem;
-}
-
-.motion .scene-info {
-  opacity: calc(var(--end) * 2 - 1);
-  transform: translateY(calc((1 - var(--end)) * 6rem));
-}
-
-/* Conjunto de dispositivos */
-.rig {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  perspective: calc(var(--u) * 130);
-  transform: translateY(calc(var(--end) * -23svh)) scale(calc(1 - var(--end) * 0.22));
-}
-
-.rig .device {
-  position: absolute;
-  translate: -50% -50%;
-}
-
-.rig .mac {
-  --w: calc(var(--u) * 58);
-}
-
-.rig .ipad {
-  --w: calc(var(--u) * 35);
-}
-
-.rig .iphone {
-  --w: calc(var(--u) * 23);
-}
-
-@media (min-width: 1024px) {
-  .scene {
-    --u: min(1vw, 1.6svh);
-  }
-
-  .scene-info {
-    align-self: center;
-    width: calc(35vw + max(0px, (100vw - 90rem) / 2 * 0.3));
-    padding: 4rem 0 0 var(--gutter);
-  }
-
-  .scene-flip .scene-info {
-    justify-self: end;
-    padding: 4rem var(--gutter) 0 0;
-  }
-
-  .rig {
-    --side: 1;
-    transform: translateX(calc(var(--end) * var(--side) * 17vw)) scale(calc(1 - var(--end) * 0.27));
-  }
-
-  .scene-flip .rig {
-    --side: -1;
-  }
-
-  .rig .mac {
-    --w: calc(var(--u) * 60);
-  }
-
-  .rig .ipad {
-    --w: calc(var(--u) * 28);
-  }
-
-  .rig .iphone {
-    --w: calc(var(--u) * 15);
-  }
-}
-
-/* spin: el celular gira hasta quedar de frente y la computadora aparece detrás. */
-.rig-spin .iphone {
-  z-index: 3;
-  transform: translate3d(
-      calc(var(--back) * var(--u) * 22),
-      calc((1 - var(--show)) * 90svh + var(--back) * var(--u) * 6),
-      calc(var(--u) * 12)
-    )
-    rotateY(calc((1 - var(--show)) * -200deg + var(--back) * -14deg))
-    scale(calc(1.75 - var(--back) * 0.75));
-}
-
-.rig-spin {
-  --back: clamp(0, (var(--s) - 0.3) / 0.35, 1);
-}
-
-.scene:not(.motion *) .rig-spin {
-  --back: 1;
-}
-
-.rig-spin .mac {
-  transform: translate3d(calc(var(--u) * -4), calc((1 - var(--back)) * 100svh), 0)
-    rotateX(calc((1 - var(--back)) * 40deg));
-}
-
-.rig-spin .ipad {
-  z-index: 2;
-  --w: calc(var(--u) * 21);
-  transform: translate3d(
-    calc(var(--u) * -28),
-    calc((1 - var(--back)) * 130svh + var(--u) * 8),
-    calc(var(--u) * 6)
-  );
-}
-
-/* lid: la computadora se abre, la cámara se acerca y los otros equipos entran de costado. */
-.rig-lid {
-  --side-in: clamp(0, (var(--s) - 0.35) / 0.35, 1);
-  --zoom: calc(var(--show) * (1 - var(--side-in)));
-}
-
-.scene:not(.motion *) .rig-lid {
-  --side-in: 1;
-}
-
-.rig-lid .mac {
-  --open: var(--show);
-  transform: translateY(calc((1 - var(--show)) * 42svh)) scale(calc(1 + var(--zoom) * 0.22));
-}
-
-.rig-lid .iphone {
-  z-index: 3;
-  transform: translate3d(
-      calc(var(--u) * 25 + (1 - var(--side-in)) * 70vw),
-      calc(var(--u) * 5),
-      calc(var(--u) * 10)
-    )
-    rotateZ(calc((1 - var(--side-in)) * 24deg));
-}
-
-.rig-lid .ipad {
-  z-index: 2;
-  --w: calc(var(--u) * 21);
-  transform: translate3d(
-      calc(var(--u) * -28 - (1 - var(--side-in)) * 70vw),
-      calc(var(--u) * 6),
-      calc(var(--u) * 6)
-    )
-    rotateZ(calc((1 - var(--side-in)) * -18deg));
-}
-
-/* fan: los tres salen apilados y se abren como un abanico. */
-.rig-fan .mac {
-  transform: translate3d(0, calc((1 - var(--show)) * 100svh - var(--open-fan) * var(--u) * 3), 0)
-    rotateX(calc((1 - var(--open-fan)) * 28deg));
-}
-
-.rig-fan {
-  --open-fan: clamp(0, (var(--s) - 0.05) / 0.4, 1);
-}
-
-.scene:not(.motion *) .rig-fan {
-  --open-fan: 1;
-}
-
-.rig-fan .ipad {
-  z-index: 2;
-  transform-origin: 50% 120%;
-  transform: translate3d(
-      calc(var(--open-fan) * var(--u) * -23),
-      calc((1 - var(--show)) * 120svh + var(--open-fan) * var(--u) * 5),
-      calc(var(--u) * 5)
-    )
-    rotateZ(calc(var(--open-fan) * -9deg)) scale(calc(1 - var(--open-fan) * 0.25));
-}
-
-.rig-fan .iphone {
-  z-index: 3;
-  transform-origin: 50% 120%;
-  transform: translate3d(
-      calc(var(--open-fan) * var(--u) * 23),
-      calc((1 - var(--show)) * 140svh + var(--open-fan) * var(--u) * 4),
-      calc(var(--u) * 10)
-    )
-    rotateZ(calc(var(--open-fan) * 9deg));
-}
-
-/* track: pasan en fila, de costado, y al final la cámara se aleja para mostrarlos juntos. */
-.rig-track {
-  --far: clamp(0, (var(--s) - 0.55) / 0.35, 1);
-  --pan: calc(1 - var(--show) * 0.72 - clamp(0, var(--s) / 0.55, 1) * 0.28);
-}
-
-.scene:not(.motion *) .rig-track {
-  --far: 1;
-  --pan: 0;
-}
-
-.rig-track .device {
-  transform: translateX(calc(var(--x) * var(--u) + var(--pan) * 150 * var(--u)))
-    translateX(calc((1 - var(--far)) * var(--gap) * var(--u))) rotateY(calc(var(--pan) * -38deg));
-}
-
-.rig-track .mac {
-  --x: -8;
-  --gap: -46;
-}
-
-.rig-track .ipad {
-  z-index: 2;
-  --x: 20;
-  --gap: 4;
-  margin-top: calc(var(--far) * var(--u) * 5);
-  scale: calc(1 - var(--far) * 0.2);
-}
-
-.rig-track .iphone {
-  z-index: 3;
-  --x: 33;
-  --gap: 34;
-  margin-top: calc(var(--far) * var(--u) * 9);
-}
-
-/* iso: arrancan acostados en perspectiva y se levantan. */
-.rig-iso {
-  --flat: calc(1 - clamp(0, (var(--s) - 0.25) / 0.45, 1));
-}
-
-.scene:not(.motion *) .rig-iso {
-  --flat: 0;
-}
-
-.rig-iso .device {
-  transform: translateY(calc((1 - var(--show)) * 110svh)) rotateX(calc(var(--flat) * 52deg))
-    rotateZ(calc(var(--flat) * -32deg))
-    translate3d(
-      calc(var(--u) * (var(--x) + var(--flat) * var(--dx))),
-      calc(var(--u) * (var(--y) + var(--flat) * var(--dy))),
-      calc(var(--u) * var(--z))
-    );
-}
-
-.rig-iso .mac {
-  --x: 4;
-  --y: -2;
-  --z: 0;
-  --dx: -14;
-  --dy: -4;
-}
-
-.rig-iso .ipad {
-  --w: calc(var(--u) * 21);
-  z-index: 2;
-  --x: 29;
-  --y: 6;
-  --z: 4;
-  --dx: 6;
-  --dy: -6;
-}
-
-.rig-iso .iphone {
-  z-index: 3;
-  --x: -25;
-  --y: 6;
-  --z: 8;
-  --dx: 32;
-  --dy: 28;
-}
-
-/* Detalle de proyecto: sin portada ni texto lateral. */
-.showcase {
-  --end: 0;
-}
-
-.motion .showcase {
-  --end: 0;
-  --show: clamp(0.55, 0.55 + var(--p, 0) * 1.8, 1);
-  --s: clamp(0, (var(--p, 0) - 0.2) / 0.75, 1);
-  height: 320svh;
-}
-
-.motion .showcase .rig-lid .mac {
-  --open: calc(0.35 + var(--show) * 0.65);
-}
-
-/* Portada del sitio: el muro de capturas avanza hasta cubrir la pantalla. */
-.hero .stage {
-  min-height: max(100svh, 40rem);
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: calc(100svh - 5rem);
+  padding: clamp(2rem, 9svh, 6rem) var(--gutter) clamp(2rem, 6svh, 4rem);
 }
 
 .motion .hero {
-  height: 260svh;
+  height: calc(200svh - 5rem);
 }
 
-.hero-text {
+.motion .hero-pin {
+  position: sticky;
+  top: 0;
+  opacity: calc(1.15 - var(--p, 0) * 1.4);
+  transform: scale(calc(1 - var(--p, 0) * 0.08));
+}
+
+/*
+ * Pila de tarjetas. Cada capa dura --hold con su tarjeta fija y una pantalla más mientras la tapa la
+ * siguiente, que se superpone con el margen negativo.
+ */
+.layer {
+  --gap: max(1vw, 0.5rem);
+  --hold: 0.6;
+  --in: 1;
+  --s: 0.12;
+  --cover: 0;
+  --span: calc(2 + var(--hold));
+  /* Pantallas de scroll que tarda en recorrerse la captura. */
+  --run: 1.25;
+  position: relative;
+  padding: 0 var(--gap) var(--gap);
+}
+
+.layer-last {
+  --span: calc(1 + var(--hold));
+  --run: 0.8;
+}
+
+.motion .layer {
+  --at: calc(var(--p, 0) * var(--span));
+  --in: clamp(0, var(--at), 1);
+  --s: clamp(0, (var(--at) - 0.75) / var(--run), 1);
+  --cover: clamp(0, var(--at) - 1 - var(--hold), 1);
+  height: calc(var(--span) * 100svh);
+  margin-top: -100svh;
+  padding-bottom: 0;
+  /* La capa mide más que su tarjeta: que no tape los clics de la anterior. */
+  pointer-events: none;
+}
+
+.sheet {
+  display: grid;
+  grid-template-rows: auto minmax(18rem, 1fr);
+  min-height: calc(100svh - var(--gap) * 2);
+  overflow: clip;
+  border-radius: clamp(1.25rem, 2.4vw, 2.25rem);
+  pointer-events: auto;
+}
+
+.motion .sheet {
+  position: sticky;
+  top: var(--gap);
+  height: calc(100svh - var(--gap) * 2);
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  transform: scale(calc(1 - var(--cover) * 0.08));
+  transform-origin: 50% 0;
+}
+
+.sheet-text {
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  padding: 5rem var(--gutter) 0;
+  justify-content: space-between;
+  gap: clamp(0.75rem, 2.4svh, 1.5rem);
+  padding: clamp(1.25rem, 3vw, 3rem) clamp(1.25rem, 3vw, 3rem) 0;
 }
 
-.motion .hero-text {
-  transform: translate3d(0, calc(var(--p, 0) * -12svh), 0);
+.sheet-logo {
+  align-self: flex-start;
+  height: clamp(3rem, 8svh, 4rem);
+  max-width: 70%;
 }
 
-.wall {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  overflow: hidden;
-  clip-path: inset(calc((1 - var(--fill, 0)) * 27rem) 0 0 0);
-}
-
-.motion .wall {
-  --fill: clamp(0, (var(--p, 0) - 0.05) / 0.7, 1);
-}
-
-.wall > :nth-child(odd) {
-  transform: translateY(calc(var(--p, 0) * -40%));
-}
-
-.wall > :nth-child(even) {
-  transform: translateY(calc(-40% + var(--p, 0) * 40%));
-}
-
-.tile {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-}
-
-.tile img {
-  position: absolute;
-  max-width: none;
-}
-
-.tile-iphone img {
-  top: 12%;
-  left: 16%;
-  width: 68%;
-}
-
-.tile-mac img {
-  top: 18%;
-  left: 12%;
-  width: auto;
-  height: 64%;
-}
-
-@media (max-width: 1023px) {
-  .wall {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .wall > :nth-child(-n + 2) {
-    display: none;
-  }
+.sheet-logo > svg {
+  max-width: 100%;
 }
 
 @media (min-width: 1024px) {
-  .hero-text {
-    justify-content: center;
-    max-width: 55vw;
-    padding-block: 0 5rem;
+  .sheet,
+  .motion .sheet {
+    grid-template: minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 8fr);
   }
 
-  .wall {
-    clip-path: inset(0 0 0 calc((1 - var(--fill, 0)) * 56%));
+  .sheet-text {
+    padding-right: 0;
+    padding-bottom: clamp(1.25rem, 3vw, 3rem);
   }
+
+  .sheet-logo {
+    height: clamp(5rem, 20svh, 11rem);
+    max-width: 78%;
+  }
+}
+
+/* Composición de dispositivos. `--u` es el 1% del lado que limita. */
+.rig {
+  position: relative;
+  container-type: size;
+}
+
+.rig .device {
+  --u: min(1cqw, 1.25cqh);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  translate: -50% -50%;
+  transform: translate(
+    calc(var(--x) * var(--u)),
+    calc((var(--y) + (1 - var(--in, 1)) * var(--lag) + (0.5 - var(--s)) * var(--drift)) * var(--u))
+  );
+}
+
+.rig .mac {
+  --w: calc(var(--u) * 112);
+  --x: -2;
+  --y: 0;
+  --lag: 14;
+  --drift: 3;
+}
+
+.rig .ipad {
+  --w: calc(var(--u) * 66);
+  z-index: 1;
+  --lag: 30;
+  --drift: 7;
+}
+
+.rig .iphone {
+  --w: calc(var(--u) * 44);
+  z-index: 2;
+  --lag: 48;
+  --drift: 12;
+}
+
+.rig-desk .mac {
+  --x: -5;
+  --y: -4;
+}
+
+.rig-desk .iphone {
+  --x: 33;
+  --y: 12;
+}
+
+.rig-solo .mac {
+  --x: 0;
+  --y: 0;
+}
+
+.rig-hand .ipad {
+  --w: calc(var(--u) * 82);
+  --x: -14;
+  --y: -2;
+}
+
+.rig-hand .iphone {
+  --w: calc(var(--u) * 52);
+  --x: 25;
+  --y: 7;
+}
+
+.rig-trio .mac {
+  --w: calc(var(--u) * 104);
+  --x: -1;
+  --y: -10;
+}
+
+.rig-trio .ipad {
+  --w: calc(var(--u) * 54);
+  --x: -26;
+  --y: 14;
+}
+
+.rig-trio .iphone {
+  --w: calc(var(--u) * 38);
+  --x: 34;
+  --y: 16;
+}
+
+.rig-studio .mac {
+  --w: calc(var(--u) * 106);
+  --x: 5;
+  --y: -5;
+}
+
+.rig-studio .ipad {
+  --w: calc(var(--u) * 62);
+  --x: -26;
+  --y: 10;
+}
+
+.rig-lead .mac {
+  --w: calc(var(--u) * 106);
+  --x: 7;
+  --y: -5;
+}
+
+.rig-lead .iphone {
+  --w: calc(var(--u) * 52);
+  --x: -29;
+  --y: 7;
+}
+
+/* Detalle de proyecto: los dispositivos solos, a pantalla completa. */
+.showcase {
+  --s: 0.12;
+  padding-bottom: clamp(1.5rem, 6vw, 6rem);
+  overflow: clip;
+}
+
+.showcase .rig {
+  height: min(100svh, 80vw);
+  min-height: 24rem;
+}
+
+.motion .showcase {
+  --s: clamp(0, (var(--p, 0) - 0.25) / 0.65, 1);
+  --in: clamp(0.4, 0.4 + var(--p, 0) * 2, 1);
 }
 
 /* Frase que se enciende palabra por palabra. */
@@ -456,9 +260,16 @@
 }
 
 .statement .stage {
+  display: grid;
   align-items: center;
-  min-height: 0;
+  overflow: clip;
   padding-block: 5rem;
+}
+
+.motion .statement .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
 }
 
 .motion .word {
@@ -517,15 +328,16 @@
   transform: translateX(calc((1 - var(--p, 0.3)) * (100vw - 100%)));
 }
 
-/* Tarjetas */
+/* Tarjetas de la grilla */
 .card {
-  --s: 0.2;
+  --s: 0.1;
   --k: 0;
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  border-radius: clamp(1.25rem, 2.4vw, 2.25rem);
   container-type: inline-size;
 }
 
@@ -543,8 +355,8 @@
 }
 
 .card-logo {
-  height: 2.75rem;
-  max-width: 40%;
+  height: 3.5rem;
+  max-width: 45%;
 }
 
 .card-logo > svg {
@@ -554,28 +366,44 @@
 .card-stage {
   position: relative;
   display: block;
-  height: 18rem;
-  margin-top: 1.75rem;
-  perspective: 70rem;
+  height: 19rem;
 }
 
 @media (min-width: 1024px) {
   .card-stage {
-    height: 22rem;
+    height: 23rem;
   }
 }
 
 .card .device {
   position: absolute;
+  top: 50%;
   left: 50%;
-  translate: -50% 0;
+  translate: -50% -50%;
+  transform: translateY(calc(var(--k) * var(--drift)));
 }
 
-.card-mac .mac,
-.card-duo .mac {
-  --w: min(80cqw, 27rem);
-  --open: clamp(0.25, 1.3 - var(--k) * 2.6, 1);
-  bottom: 9%;
+.card .mac {
+  --w: min(118cqw, 32rem);
+  --drift: 3rem;
+}
+
+.card .iphone {
+  --w: min(62cqw, 15rem);
+  --drift: 6rem;
+}
+
+.card .ipad {
+  --w: min(92cqw, 23rem);
+  --drift: 5rem;
+}
+
+.card-phone .iphone {
+  top: 66%;
+}
+
+.card-tablet .ipad {
+  top: 68%;
 }
 
 .card-duo .mac {
@@ -583,22 +411,9 @@
 }
 
 .card-duo .iphone {
-  --w: min(24cqw, 8rem);
-  left: 84%;
-  bottom: -4%;
-  transform: translateY(calc(var(--k) * 9rem));
-}
-
-.card-phone .iphone {
-  --w: min(52cqw, 13rem);
-  top: 4%;
-  transform: translateY(calc(var(--k) * 6rem)) rotateY(calc(var(--k) * 60deg)) rotateZ(6deg);
-}
-
-.card-tablet .ipad {
-  --w: min(68cqw, 19rem);
-  top: 4%;
-  transform: translateY(calc(var(--k) * 6rem)) rotateX(calc(var(--k) * 45deg)) rotateZ(-6deg);
+  --w: min(42cqw, 12rem);
+  top: 60%;
+  left: 82%;
 }
 
 /* El encabezado se esconde al bajar y vuelve al subir o al recibir foco. */

@@ -34,7 +34,9 @@ El build falla si un dato no cumple su esquema (`src/content/schemas.ts`), si fa
 
 ## Animaciones
 
-`src/lib/motion.ts` escribe en cada escena una variable `--p` (0 a 1) según el scroll, y `src/styles/scenes.css` la traduce en movimiento. La coreografía de cada proyecto se elige con `scene` en `projects.json`: `spin`, `lid`, `fan`, `track` o `iso`. Con `prefers-reduced-motion` o sin JavaScript se ve la pose final.
+`src/lib/motion.ts` escribe en cada escena una variable `--p` (0 a 1) según el scroll, y `src/styles/scenes.css` la traduce en movimiento. Los casos destacados son tarjetas que se apilan: `--hold` define cuánto dura cada una. La composición de dispositivos se elige con `scene` en `projects.json`: `desk`, `hand`, `trio`, `studio` o `lead`. Con `prefers-reduced-motion` o sin JavaScript se ven las tarjetas una debajo de la otra.
+
+Los dispositivos son renders 3D (`src/assets/devices`). `devices.json` guarda la posición de cada pantalla para montar la captura con la misma perspectiva.
 
 Las capturas van en `screens` (`mac`, `ipad`, `iphone`). Una sola captura larga de la página completa da el mejor recorrido. Los logos y los íconos son SVG de un color: `src/assets/logos/<slug>.svg` y `src/assets/icons/<id>.svg`.
 

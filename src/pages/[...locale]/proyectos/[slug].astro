@@ -44,7 +44,7 @@ const tone = { '--bg': project.tone.background, '--fg': project.tone.foreground 
 const nextTone = { '--bg': next.tone.background, '--fg': next.tone.foreground };
 const sectionClass =
   'rise grid gap-3 border-t-2 border-ink py-8 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-12';
-const headingClass = 'text-2xl font-extrabold tracking-tight lg:text-4xl';
+const headingClass = 'text-2xl font-semibold tracking-tight lg:text-4xl';
 ---
 
 <Layout
@@ -110,10 +110,8 @@ const headingClass = 'text-2xl font-extrabold tracking-tight lg:text-4xl';
           </dl>
         </div>
       </header>
-      <div data-scene="sticky" class="scene showcase">
-        <div class="stage">
-          <Rig locale={locale} project={project} eager />
-        </div>
+      <div data-scene="view" class="showcase">
+        <Rig locale={locale} project={project} />
       </div>
     </div>
 

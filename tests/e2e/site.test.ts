@@ -14,7 +14,8 @@ const pages = ['/', '/proyectos/altiplano/', '/proyectos/ducco/', '/404/'];
 test('la home presenta a Joaquín y muestra cada proyecto una vez', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Joaquín Pozzo | Frontend Developer');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Frontend Developer');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Joaquín Pozzo');
+  await expect(page.locator('.hero').getByText('Frontend Developer')).toBeVisible();
 
   const featured = projects.filter((project) => project.featured);
   await expect(page.locator('#proyectos article')).toHaveCount(featured.length);
@@ -90,34 +91,48 @@ test('se puede saltar al contenido con el teclado', async ({ page }) => {
   await expect(page.locator('#contenido')).toBeFocused();
 });
 
-test('las escenas avanzan con el scroll', async ({ page }) => {
+test('las tarjetas se apilan y avanzan con el scroll', async ({ page }) => {
   await page.goto('/');
-  const scene = page.locator('#proyectos .scene').first();
-  const progress = () => scene.evaluate((el) => Number(el.style.getPropertyValue('--p')));
+  const layer = page.locator('#proyectos .layer').first();
+  const progress = () => layer.evaluate((el) => Number(el.style.getPropertyValue('--p')));
+  const scrollTo = (screens: number) =>
+    layer.evaluate(
+      (el, value) =>
+        window.scrollTo({
+          top: el.getBoundingClientRect().top + window.scrollY + value * window.innerHeight,
+          behavior: 'instant',
+        }),
+      screens
+    );
 
-  await expect.poll(progress).toBe(0);
-  await scene.evaluate((el) =>
-    window.scrollTo({
-      top: el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight,
-      behavior: 'instant',
-    })
-  );
+  await expect.poll(progress).toBeLessThan(0.05);
+  await scrollTo(0.3);
+  await expect.poll(progress).toBeGreaterThan(0.45);
+  await expect(layer.getByRole('link', { name: 'Ver proyecto' })).toBeInViewport();
+  await scrollTo(1.6);
   await expect.poll(progress).toBe(1);
-  await expect(scene.getByRole('link', { name: 'Ver proyecto' })).toBeInViewport();
+  await expect(page.locator('.sheet').nth(1)).toBeInViewport({ ratio: 0.9 });
 });
 
-test('un link de una escena se ve al recibir foco con el teclado', async ({ page }) => {
+test('un link de una tarjeta queda al frente al recibir foco con el teclado', async ({ page }) => {
   await page.goto('/');
-  const scene = page.locator('#proyectos .scene').first();
-  await page.getByRole('link', { name: 'Contactame' }).focus();
+  const sheets = page.locator('.sheet');
+  await sheets.first().getByRole('link', { name: 'Ver sitio' }).focus();
   await page.keyboard.press('Tab');
-  await expect(scene.getByRole('link', { name: 'Ver proyecto' })).toBeFocused();
-  await expect(scene.locator('.scene-info')).toHaveCSS('opacity', '1');
+  const link = sheets.nth(1).getByRole('link', { name: 'Ver proyecto' });
+  await expect(link).toBeFocused();
+  await expect(async () => {
+    const onTop = await link.evaluate((el) => {
+      const { left, top, width, height } = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    });
+    expect(onTop).toBe(true);
+  }).toPass();
 });
 
-test('con movimiento reducido no hay escenas fijas', async ({ page }) => {
+test('con movimiento reducido no hay tarjetas fijas', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('html')).not.toHaveClass(/motion/);
-  await expect(page.locator('.scene-info').first()).toHaveCSS('opacity', '1');
+  await expect(page.locator('.sheet').first()).toHaveCSS('position', 'static');
 });

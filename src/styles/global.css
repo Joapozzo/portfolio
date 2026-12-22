@@ -5,7 +5,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
-  font-family: 'Archivo Fallback';
+  font-family: 'Instrument Fallback';
   src: local('Arial');
   size-adjust: 102%;
 }
@@ -30,7 +30,7 @@
 }
 
 @theme inline {
-  --font-sans: 'Archivo Variable', 'Archivo Fallback', Arial, sans-serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Fallback', Arial, sans-serif;
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
@@ -48,7 +48,6 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    word-spacing: 0.06em;
   }
 
   main,
@@ -79,12 +78,11 @@
   padding-inline: var(--gutter);
 }
 
-/* Titulares: Archivo expandida y pesada. */
+/* Titulares: peso medio, apretados. */
 @utility display {
-  font-weight: 800;
-  font-stretch: 125%;
+  font-weight: 500;
   line-height: 0.95;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
 }
 
 @utility link {
@@ -105,7 +103,8 @@
   min-height: 3.25rem;
   padding-inline: 1.5rem;
   border: 2px solid currentColor;
-  font-weight: 650;
+  border-radius: 99px;
+  font-weight: 600;
   transition:
     background-color 150ms,
     color 150ms;

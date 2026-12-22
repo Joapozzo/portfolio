@@ -1,56 +1,39 @@
 ---
-import { Image } from 'astro:assets';
 import type { Locale } from '@/content/schemas';
-import { getProfile, type Project } from '@/lib/content';
+import { getProfile } from '@/lib/content';
 import { useLocale } from '@/lib/page';
 import ExternalLink from './ExternalLink.astro';
 
 interface Props {
   locale: Locale;
-  cases: Project[];
 }
 
-const { locale, cases } = Astro.props;
+const { locale } = Astro.props;
 const { ui, t } = useLocale(locale);
 const profile = await getProfile();
-
-/** Cuatro columnas de capturas que se cruzan: arrancan de costado y terminan cubriendo la pantalla. */
-const columns = [0, 1, 2, 3].map((column) =>
-  [0, 1, 2, 3, 4, 5].map((row) => {
-    const index = (column + row) % cases.length;
-    return { project: cases[index]!, kind: (row + column) % 2 === 0 ? 'iphone' : 'mac' } as const;
-  })
-);
-
-/** El muro usa solo la primera pantalla de cada captura, no la página completa. */
-const folds = {
-  iphone: { width: 390, height: 844, widths: [200, 390] },
-  mac: { width: 800, height: 500, widths: [480, 800] },
-};
 ---
 
-<section data-scene="sticky" class="scene hero">
-  <div class="stage">
-    <div class="hero-text">
-      {profile.availability.active && (
-        <ExternalLink
-          href={profile.availability.href}
-          hint={ui.opensInNewTab}
-          class="link mb-4 inline-flex items-center gap-2.5 self-start py-2 font-semibold lg:mb-6"
-        >
-          <span class="size-3 shrink-0 bg-accent" aria-hidden="true" />
-          {t(profile.availability.label)}
-        </ExternalLink>
-      )}
-      <h1>
-        <span class="display block text-[clamp(3rem,16.5vw,7rem)] lg:text-[clamp(4.5rem,8.3vw,9.5rem)]">
-          {profile.name}
-        </span>
-        <span class="mt-4 block text-[clamp(1.5rem,2.6vw,2.5rem)] leading-tight font-semibold text-accent lg:mt-5">
-          {t(profile.role)}
-        </span>
-      </h1>
-      <div class="mt-6 flex flex-wrap gap-3 lg:mt-8">
+<section data-scene="sticky" class="hero">
+  <div class="hero-pin">
+    <h1 class="display text-[clamp(4rem,min(20vw,17svh),8rem)] lg:text-[clamp(6rem,min(12.6vw,25svh),14rem)]">
+      {profile.name}
+    </h1>
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-7">
+      <div>
+        <p class="display text-[clamp(1.75rem,3vw,3rem)] text-accent">{t(profile.role)}</p>
+        <p class="mt-2 text-lg lg:text-xl">{t(profile.location)}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        {profile.availability.active && (
+          <ExternalLink
+            href={profile.availability.href}
+            hint={ui.opensInNewTab}
+            class="link mr-3 inline-flex items-center gap-2.5 py-2 font-semibold"
+          >
+            <span class="size-3 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+            {t(profile.availability.label)}
+          </ExternalLink>
+        )}
         <a
           href="#proyectos"
           class="button border-ink bg-ink text-paper hover:bg-paper hover:text-ink"
@@ -61,37 +44,6 @@ const folds = {
           {ui.contactMe}
         </a>
       </div>
-    </div>
-
-    <div class="wall" aria-hidden="true">
-      {columns.map((tiles, column) => (
-        <div>
-          {tiles.map(({ project, kind }, row) => (
-            <div
-              class:list={['tile', `tile-${kind}`]}
-              style={{ background: project.tone.background }}
-            >
-              <Image
-                src={project.screens[kind]?.[0] ?? project.screens.mac[0]!}
-                alt=""
-                {...folds[kind]}
-                fit="cover"
-                position="top"
-                sizes={
-                  kind === 'iphone'
-                    ? '(min-width: 1024px) 17vw, 34vw'
-                    : '(min-width: 1024px) 36vw, 70vw'
-                }
-                loading={
-                  (column === 2 && row < 2) || (column === 3 && row > 1 && row < 5)
-                    ? 'eager'
-                    : 'lazy'
-                }
-              />
-            </div>
-          ))}
-        </div>
-      ))}
     </div>
   </div>
 </section>

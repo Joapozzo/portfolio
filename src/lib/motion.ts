@@ -2,6 +2,7 @@
  * Motor de scroll. Escribe en cada `[data-scene]` una variable `--p` de 0 a 1 y el resto lo resuelve
  * el CSS. Tipos de escena:
  * - sticky: avanza mientras la escena está fija en pantalla.
+ * - stack: tarjeta de la pila. Avanza desde que asoma por abajo hasta que se despega.
  * - view: avanza desde que el elemento entra por abajo hasta que sale por arriba.
  * - enter: avanza durante la entrada y queda en 1.
  */
@@ -27,6 +28,7 @@ export function sceneRange(
   viewport: number
 ) {
   if (kind === 'sticky') return { start: top, distance: height - viewport };
+  if (kind === 'stack') return { start: top - viewport, distance: height };
   if (kind === 'enter') return { start: top - viewport, distance: viewport * 0.55 };
   return { start: top - viewport, distance: height + viewport };
 }
@@ -99,12 +101,12 @@ export function startMotion(): void {
   new ResizeObserver(measure).observe(document.body);
   window.addEventListener('resize', measure);
 
-  // Los links de una escena aparecen al final: si reciben foco antes, se avanza hasta ahí.
+  // Los links de una tarjeta pueden estar tapados por la siguiente: con foco, se la trae al frente.
   document.addEventListener('focusin', (event) => {
-    const element = (event.target as Element).closest<HTMLElement>('.scene:not(.hero)');
+    const element = (event.target as Element).closest<HTMLElement>('.layer');
     const scene = scenes.find((item) => item.element === element);
     if (!scene || !(event.target as Element).matches(':focus-visible')) return;
-    window.scrollTo({ top: scene.start + scene.distance, behavior: 'instant' });
+    window.scrollTo({ top: scene.start + window.innerHeight, behavior: 'instant' });
   });
 
   measure();

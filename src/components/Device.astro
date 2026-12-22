@@ -1,35 +1,52 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import geometry from '@/assets/devices/devices.json';
 
 interface Props {
   kind: 'mac' | 'ipad' | 'iphone';
+  /** Hacia dónde mira el dispositivo. */
+  side?: 'l' | 'r';
   shots: ImageMetadata[];
   alt: string;
   sizes: string;
-  eager?: boolean;
   class?: string;
 }
 
-const { kind, shots, alt, sizes, eager = false, class: className } = Astro.props;
-const widths = { mac: [480, 800, 1200], ipad: [320, 560, 834], iphone: [200, 390] }[kind];
+const { kind, side = 'l', shots, alt, sizes, class: className } = Astro.props;
+const renders = import.meta.glob<{ default: ImageMetadata }>('/src/assets/devices/*.webp', {
+  eager: true,
+});
+const name = `${kind}-${side}` as const;
+const render = renders[`/src/assets/devices/${name}.webp`]!.default;
+const { ratio, perspective, origin, at, size, matrix } = geometry[name];
+const widths = { mac: [480, 800, 1200], ipad: [320, 560, 760], iphone: [200, 480] }[kind];
+const renderWidths = { mac: [640, 1000], ipad: [400, 720], iphone: [280, 560] }[kind];
+
+/** Largo relativo al ancho del dispositivo. */
+const w = (value: number) => `calc(var(--w) * ${value})`;
+const frame = {
+  aspectRatio: String(ratio),
+  perspective: w(perspective),
+  perspectiveOrigin: origin.map(w).join(' '),
+};
+/** Ubica la captura sobre la pantalla del render, con la misma cámara. */
+const screen = {
+  width: w(size[0]!),
+  height: w(size[1]!),
+  transform: `translate3d(${at.map(w).join(', ')}) matrix3d(${matrix.join(', ')})`,
+};
 ---
 
-<div class:list={['device', kind, className]}>
-  <div class="lid">
-    <div class="screen">
+<div class:list={['device', kind, className]} style={frame}>
+  <Image src={render} alt="" widths={renderWidths} sizes={sizes} class="render" />
+  <div class="screen" style={screen}>
+    <div class="viewport">
       <div class="page">
         {shots.map((shot, index) => (
-          <Image
-            src={shot}
-            alt={index === 0 ? alt : ''}
-            widths={widths}
-            sizes={sizes}
-            loading={eager && index === 0 ? 'eager' : 'lazy'}
-          />
+          <Image src={shot} alt={index === 0 ? alt : ''} widths={widths} sizes={sizes} />
         ))}
       </div>
     </div>
   </div>
-  {kind === 'mac' && <div class="base" />}
 </div>

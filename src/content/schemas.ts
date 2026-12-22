@@ -83,18 +83,16 @@ export const createProjectSchema = <Image extends z.ZodType>(image: Image) =>
       role: z.enum(['fullstack', 'frontend']),
       /** true = caso destacado en la home. Requiere `tagline`. */
       featured: z.boolean(),
-      /** Frase corta para la escena de la home. */
+      /** Frase corta para la tarjeta de la home. */
       tagline: text.optional(),
       /** Color propio del proyecto. */
       tone: z.strictObject({ background: color, foreground: color }),
-      /** Coreografía de los dispositivos al scrollear (ver src/styles/scenes.css). */
-      scene: z.enum(['spin', 'lid', 'fan', 'track', 'iso']),
+      /** Composición de dispositivos (ver Rig.astro y src/styles/scenes.css). */
+      scene: z.enum(['desk', 'hand', 'trio', 'studio', 'lead']),
       demoUrl: z.url(),
       /** Si está presente, se muestra. Solo repos públicos. */
       repoUrl: z.url().optional(),
       collaboration: z.boolean().optional(),
-      /** El logo ya dice el nombre: la portada de la escena muestra solo el logo. */
-      logoHasName: z.boolean().optional(),
       /** Capturas por dispositivo. Si hay varias, se apilan y se recorren al scrollear. */
       screens: z.strictObject({
         mac: z.array(image).min(1),
