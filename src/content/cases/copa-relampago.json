@@ -7,8 +7,8 @@
       },
       "body": [
         {
-          "es": "Organizar un torneo de fútbol 7 implica cruzar equipos, zonas, canchas y horarios, y después mantener al día resultados, sanciones y tablas. Con varias sedes y categorías, un solo cambio de horario obliga a revisar todo lo demás.",
-          "en": "Running a seven-a-side tournament means matching teams, groups, pitches and time slots, then keeping results, suspensions and standings up to date. With several venues and categories, one schedule change forces you to recheck everything else."
+          "es": "Cada partido de un torneo deja trabajo: pasar la planilla, corregir la tabla, contar las fechas de los sancionados y ver quién juega contra quién en la próxima fase. Con varias categorías y sedes, un solo dato mal pasado arrastra errores a todo lo demás.",
+          "en": "Every tournament match leaves work behind: copying the match sheet, fixing the standings, counting suspensions and working out who plays whom in the next stage. With several categories and venues, one wrong entry spreads errors everywhere else."
         }
       ]
     },
@@ -91,6 +91,209 @@
     },
     {
       "title": {
+        "es": "Un torneo que avanza solo",
+        "en": "A tournament that moves itself forward"
+      },
+      "body": [
+        {
+          "es": "El organizador define las reglas una vez: qué zonas hay y qué lugar ocupa cada clasificado en la fase siguiente. Desde ahí, cada resultado empuja al torneo hasta la final.",
+          "en": "The organizer sets the rules once: which groups there are and where each qualifier goes in the next stage. From there, every result pushes the tournament toward the final."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Zonas y fases",
+              "en": "Groups and stages"
+            },
+            "text": {
+              "es": "Todos contra todos, eliminación directa o ida y vuelta.",
+              "en": "Round robin, knockout or two-legged ties."
+            }
+          },
+          {
+            "title": {
+              "es": "Fixture",
+              "en": "Fixtures"
+            },
+            "text": {
+              "es": "Se generan los cruces, con cancha y horario.",
+              "en": "Pairings are generated, with pitch and time slot."
+            }
+          },
+          {
+            "title": {
+              "es": "Resultado",
+              "en": "Result"
+            },
+            "text": {
+              "es": "Al cerrar el partido se actualiza la tabla.",
+              "en": "Closing the match updates the standings."
+            }
+          },
+          {
+            "title": {
+              "es": "Clasificados",
+              "en": "Qualifiers"
+            },
+            "text": {
+              "es": "Al terminar la zona, cada puesto pasa a su lugar en la fase siguiente.",
+              "en": "When a group ends, each position moves to its place in the next stage."
+            }
+          },
+          {
+            "title": {
+              "es": "Llave",
+              "en": "Bracket"
+            },
+            "text": {
+              "es": "El ganador entra solo en el próximo cruce, también si se definió por penales.",
+              "en": "The winner drops into the next tie, even after a penalty shootout."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "La planilla digital",
+        "en": "The digital match sheet"
+      },
+      "body": [
+        {
+          "es": "Reemplaza la planilla de papel y controla las reglas mientras se juega. Si el planillero se equivoca, borrar o corregir un gol también corrige el resultado y las estadísticas.",
+          "en": "It replaces the paper sheet and enforces the rules during the game. If the scorekeeper makes a mistake, deleting or fixing a goal also fixes the score and the stats."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Formación",
+              "en": "Line-up"
+            },
+            "text": {
+              "es": "No acepta dorsales repetidos ni jugadores sancionados.",
+              "en": "No repeated shirt numbers, no suspended players."
+            }
+          },
+          {
+            "title": {
+              "es": "Inicio",
+              "en": "Kick-off"
+            },
+            "text": {
+              "es": "Arranca solo si cada equipo tiene 5 jugadores con dorsal.",
+              "en": "It only starts if each team has 5 numbered players."
+            }
+          },
+          {
+            "title": {
+              "es": "Goles",
+              "en": "Goals"
+            },
+            "text": {
+              "es": "Gol, asistencia, estadísticas y resultado se guardan juntos.",
+              "en": "Goal, assist, stats and score are saved together."
+            }
+          },
+          {
+            "title": {
+              "es": "Tarjetas",
+              "en": "Cards"
+            },
+            "text": {
+              "es": "La segunda amarilla genera la expulsión y una fecha de sanción.",
+              "en": "A second yellow triggers the red card and a one-match ban."
+            }
+          },
+          {
+            "title": {
+              "es": "Cierre",
+              "en": "Full time"
+            },
+            "text": {
+              "es": "Se actualiza el torneo y se descuentan las fechas cumplidas.",
+              "en": "The tournament updates and served bans are counted down."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "El mercado de pases",
+        "en": "The transfer market"
+      },
+      "body": [
+        {
+          "es": "Los planteles los arman los propios equipos, sin pasar por el organizador. Un jugador pide sumarse o el capitán lo invita. Un pedido pasa seis controles antes de llegar al capitán, y los principales se repiten al aceptarlo, por si algo cambió en el medio.",
+          "en": "Teams build their own squads, without going through the organizer. A player asks to join or the captain invites them. A request goes through six checks before it reaches the captain, and the main ones run again on acceptance, in case something changed in between."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "El mercado",
+              "en": "The market"
+            },
+            "items": [
+              {
+                "es": "Está abierto",
+                "en": "It is open"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "El equipo",
+              "en": "The team"
+            },
+            "items": [
+              {
+                "es": "Está inscripto",
+                "en": "Is registered"
+              },
+              {
+                "es": "No fue expulsado",
+                "en": "Has not been expelled"
+              },
+              {
+                "es": "Tiene lugar en el plantel",
+                "en": "Has room in the squad"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "El jugador",
+              "en": "The player"
+            },
+            "items": [
+              {
+                "es": "No juega en otro equipo de la categoría",
+                "en": "Is not on another team in the category"
+              },
+              {
+                "es": "No tiene otro pedido pendiente",
+                "en": "Has no other pending request"
+              }
+            ]
+          }
+        ],
+        "caption": {
+          "es": "Los seis controles de cada pedido.",
+          "en": "The six checks on every request."
+        }
+      }
+    },
+    {
+      "title": {
         "es": "Cada rol ve lo suyo",
         "en": "Each role sees what it needs"
       },
@@ -161,62 +364,13 @@
     },
     {
       "title": {
-        "es": "El problema del fixture",
-        "en": "The fixture problem"
+        "es": "El fixture, en un paso",
+        "en": "Fixtures in one step"
       },
       "body": [
         {
-          "es": "En una zona donde juegan todos contra todos, los partidos crecen mucho más rápido que los equipos. Armarlos a mano, sin repetir cruces ni pisar canchas, es donde aparecen los errores.",
-          "en": "In a round-robin group, matches grow much faster than teams. Building the schedule by hand, with no repeated pairings or double-booked pitches, is where mistakes creep in."
-        }
-      ],
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": {
-              "es": "6 equipos",
-              "en": "6 teams"
-            },
-            "value": 15
-          },
-          {
-            "label": {
-              "es": "8 equipos",
-              "en": "8 teams"
-            },
-            "value": 28
-          },
-          {
-            "label": {
-              "es": "10 equipos",
-              "en": "10 teams"
-            },
-            "value": 45
-          },
-          {
-            "label": {
-              "es": "12 equipos",
-              "en": "12 teams"
-            },
-            "value": 66
-          }
-        ],
-        "caption": {
-          "es": "Partidos de una zona a una sola ronda, según la cantidad de equipos.",
-          "en": "Matches in a single round-robin group, by number of teams."
-        }
-      }
-    },
-    {
-      "title": {
-        "es": "Cómo lo resuelve",
-        "en": "How it solves it"
-      },
-      "body": [
-        {
-          "es": "El sistema rota los equipos con el método de tablas de Berger, alterna la localía y reparte los partidos entre las canchas elegidas. Antes de asignar un horario calcula cuánto dura el partido y revisa que la cancha esté libre. Si no entra en la franja, avisa.",
-          "en": "The system rotates teams using Berger tables, alternates home and away, and spreads matches across the chosen pitches. Before assigning a slot it works out how long a match lasts and checks that the pitch is free. If it does not fit the time window, it says so."
+          "es": "Una zona de 12 equipos son 66 partidos. El sistema arma los cruces con tablas de Berger, reparte canchas y horarios, y avisa si algo no entra en la franja elegida.",
+          "en": "A group of 12 teams means 66 matches. The system builds the pairings with Berger tables, assigns pitches and time slots, and warns you if something does not fit."
         }
       ],
       "visual": {
@@ -259,93 +413,12 @@
               "en": "Round 2, 9 PM"
             },
             "cells": ["E – B", "D – C"]
-          },
-          {
-            "label": {
-              "es": "Fecha 3, 20:00",
-              "en": "Round 3, 8 PM"
-            },
-            "cells": ["A – F", "G – E"]
-          },
-          {
-            "label": {
-              "es": "Fecha 3, 21:00",
-              "en": "Round 3, 9 PM"
-            },
-            "cells": ["H – D", "B – C"]
           }
         ],
         "caption": {
-          "es": "Ejemplo con ocho equipos y dos canchas: las tres primeras fechas.",
-          "en": "Example with eight teams and two pitches: the first three rounds."
+          "es": "Ejemplo con ocho equipos y dos canchas: las dos primeras fechas.",
+          "en": "Example with eight teams and two pitches: the first two rounds."
         }
-      }
-    },
-    {
-      "title": {
-        "es": "El mercado de pases",
-        "en": "The transfer market"
-      },
-      "body": [
-        {
-          "es": "Los planteles los arman los propios equipos. El capitán invita o el jugador pide sumarse, y el sistema controla las reglas del torneo antes de aceptar.",
-          "en": "Teams build their own squads. The captain invites or the player asks to join, and the system checks the tournament rules before accepting."
-        }
-      ],
-      "visual": {
-        "type": "flow",
-        "steps": [
-          {
-            "title": {
-              "es": "Solicitud o invitación",
-              "en": "Request or invitation"
-            },
-            "text": {
-              "es": "La inicia el jugador o el capitán.",
-              "en": "Started by the player or the captain."
-            }
-          },
-          {
-            "title": {
-              "es": "Mercado abierto",
-              "en": "Market open"
-            },
-            "text": {
-              "es": "Solo dentro de las fechas permitidas.",
-              "en": "Only within the allowed dates."
-            }
-          },
-          {
-            "title": {
-              "es": "Equipo habilitado",
-              "en": "Team in good standing"
-            },
-            "text": {
-              "es": "Inscripto, sin expulsión y con lugar.",
-              "en": "Registered, not expelled and with room."
-            }
-          },
-          {
-            "title": {
-              "es": "Jugador libre",
-              "en": "Player available"
-            },
-            "text": {
-              "es": "Sin otro equipo en la misma categoría.",
-              "en": "Not on another team in the category."
-            }
-          },
-          {
-            "title": {
-              "es": "Alta en el plantel",
-              "en": "Added to the squad"
-            },
-            "text": {
-              "es": "La otra parte acepta y queda registrado.",
-              "en": "The other side accepts and it is recorded."
-            }
-          }
-        ]
       }
     },
     {

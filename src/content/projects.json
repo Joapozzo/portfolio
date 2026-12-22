@@ -16,7 +16,7 @@
     },
     "facts": [
       {
-        "value": "+100",
+        "value": "500",
         "label": {
           "es": "comercios",
           "en": "shops"
@@ -75,8 +75,8 @@
       "en": "The league, minute by minute."
     },
     "summary": {
-      "es": "Relevé cómo trabaja la liga, armé la plataforma completa y capacité a quienes la usan. Va de la inscripción al minuto a minuto.",
-      "en": "I studied how the league works, built the whole platform and trained the people who use it. It covers everything from registration to live scores."
+      "es": "Una liga entera en una plataforma. Lo que se carga en la cancha actualiza el resultado, las sanciones y la tabla.",
+      "en": "A whole league on one platform. What gets logged at the pitch updates scores, suspensions and standings."
     },
     "facts": [
       {
@@ -87,17 +87,17 @@
         }
       },
       {
-        "value": "15",
-        "label": {
-          "es": "canchas",
-          "en": "pitches"
-        }
-      },
-      {
         "value": "16",
         "label": {
           "es": "módulos",
           "en": "modules"
+        }
+      },
+      {
+        "value": "2",
+        "label": {
+          "es": "ligas en la misma plataforma",
+          "en": "leagues on one platform"
         }
       }
     ],
@@ -152,16 +152,16 @@
     "slug": "copa-relampago",
     "title": "Copa Relámpago",
     "description": {
-      "es": "Plataforma de gestión para un torneo de fútbol 7: fixture, resultados, estadísticas y distintos roles de usuario.",
-      "en": "Management platform for a seven-a-side football tournament: fixtures, results, stats and different user roles."
+      "es": "Plataforma que automatiza un torneo de fútbol 7: planilla digital, mercado de pases, sanciones, tablas y llaves.",
+      "en": "A platform that automates a seven-a-side football tournament: digital match sheets, transfers, suspensions, standings and brackets."
     },
     "tagline": {
-      "es": "Un torneo entero, en orden.",
-      "en": "A whole tournament, in order."
+      "es": "Un torneo que avanza solo.",
+      "en": "A tournament that moves on its own."
     },
     "summary": {
-      "es": "Mi tesis de Analista en Sistemas, hoy en uso. Relevamiento, requerimientos, desarrollo, pruebas en la cancha y capacitaciones.",
-      "en": "My Systems Analyst thesis, now in real use. Discovery, requirements, development, pitch-side testing and training."
+      "es": "Mi tesis de Analista en Sistemas, hoy en uso. Automatiza el torneo, la planilla del partido y el mercado de pases.",
+      "en": "My Systems Analyst thesis, now in real use. It automates the tournament, the match sheet and player transfers."
     },
     "facts": [
       {
@@ -172,17 +172,17 @@
         }
       },
       {
-        "value": "3",
+        "value": "228",
         "label": {
-          "es": "sedes",
-          "en": "venues"
+          "es": "endpoints en la API",
+          "en": "API endpoints"
         }
       },
       {
-        "value": "4",
+        "value": "6",
         "label": {
-          "es": "roles de usuario",
-          "en": "user roles"
+          "es": "controles por cada pase",
+          "en": "checks per transfer"
         }
       }
     ],
@@ -216,16 +216,16 @@
     ],
     "highlights": [
       {
-        "es": "Generación de fixture y tablas de posiciones.",
-        "en": "Fixture generation and standings."
+        "es": "Tablas, sanciones y cruces que se actualizan al cerrar cada partido.",
+        "en": "Standings, suspensions and pairings that update when a match ends."
       },
       {
-        "es": "Gestión de planteles, sanciones y estadísticas.",
-        "en": "Squad, suspension and stats management."
+        "es": "Planilla digital con las reglas del torneo incluidas.",
+        "en": "Digital match sheet with the tournament rules built in."
       },
       {
-        "es": "Permisos por rol, con accesos para planilleros y capitanes.",
-        "en": "Role-based access for scorekeepers and captains."
+        "es": "Mercado de pases que manejan capitanes y jugadores.",
+        "en": "Transfer market run by captains and players."
       }
     ]
   },
@@ -253,17 +253,17 @@
         }
       },
       {
-        "value": "5",
+        "value": "59",
         "label": {
-          "es": "pasos hasta confirmar",
-          "en": "steps to confirm"
+          "es": "tests automáticos",
+          "en": "automated tests"
         }
       },
       {
-        "value": "2",
+        "value": "121",
         "label": {
-          "es": "pagos por reserva",
-          "en": "payments per booking"
+          "es": "endpoints en la API",
+          "en": "API endpoints"
         }
       }
     ],

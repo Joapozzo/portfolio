@@ -14,222 +14,8 @@
     },
     {
       "title": {
-        "es": "Del campo al código",
-        "en": "From the pitch to the code"
-      },
-      "body": [
-        {
-          "es": "No alcanzaba con programar. Hubo que entender cómo trabaja la liga, bajar eso a requerimientos, probarlo en la cancha y enseñar a usarlo.",
-          "en": "Writing code was not enough. I had to understand how the league works, turn that into requirements, test it at the pitch and teach people to use it."
-        }
-      ],
-      "visual": {
-        "type": "flow",
-        "steps": [
-          {
-            "title": {
-              "es": "Relevamiento",
-              "en": "Discovery"
-            },
-            "text": {
-              "es": "Cómo se organiza una fecha y quién hace cada tarea.",
-              "en": "How a matchday is organized and who does what."
-            }
-          },
-          {
-            "title": {
-              "es": "Requerimientos",
-              "en": "Requirements"
-            },
-            "text": {
-              "es": "Qué necesita cada rol, ordenado por módulo.",
-              "en": "What each role needs, grouped by module."
-            }
-          },
-          {
-            "title": {
-              "es": "Desarrollo",
-              "en": "Development"
-            },
-            "text": {
-              "es": "Frontend y backend.",
-              "en": "Frontend and backend."
-            }
-          },
-          {
-            "title": {
-              "es": "Pruebas de campo",
-              "en": "Field testing"
-            },
-            "text": {
-              "es": "El sistema, usado donde se juega.",
-              "en": "The system, used where the games happen."
-            }
-          },
-          {
-            "title": {
-              "es": "Capacitaciones",
-              "en": "Training"
-            },
-            "text": {
-              "es": "Enseñar a usarlo a quienes lo operan.",
-              "en": "Teaching the people who run it."
-            }
-          }
-        ]
-      }
-    },
-    {
-      "title": {
-        "es": "Dos ligas, una plataforma",
-        "en": "Two leagues, one platform"
-      },
-      "body": [
-        {
-          "es": "UCFA y Copa Relámpago corren sobre la misma base de código. Cada liga tiene su marca, su dominio y sus datos, y activa solo las funciones que necesita. Una mejora llega a las dos sin mantener dos sistemas.",
-          "en": "UCFA and Copa Relámpago run on the same codebase. Each league has its own brand, domain and data, and turns on only the features it needs. An improvement reaches both without maintaining two systems."
-        }
-      ],
-      "visual": {
-        "type": "matrix",
-        "columns": [
-          {
-            "es": "UCFA",
-            "en": "UCFA"
-          },
-          {
-            "es": "Copa Relámpago",
-            "en": "Copa Relámpago"
-          }
-        ],
-        "rows": [
-          {
-            "label": {
-              "es": "Inscripciones online",
-              "en": "Online registration"
-            },
-            "cells": [true, true]
-          },
-          {
-            "label": {
-              "es": "Ficha médica",
-              "en": "Medical records"
-            },
-            "cells": [true, true]
-          },
-          {
-            "label": {
-              "es": "Mercado de pases",
-              "en": "Player transfers"
-            },
-            "cells": [true, true]
-          },
-          {
-            "label": {
-              "es": "Avisos de tesorería",
-              "en": "Treasury warnings"
-            },
-            "cells": [true, false]
-          },
-          {
-            "label": {
-              "es": "Caja diaria",
-              "en": "Daily cash register"
-            },
-            "cells": [false, true]
-          },
-          {
-            "label": {
-              "es": "Equipo ideal de la fecha",
-              "en": "Team of the week"
-            },
-            "cells": [false, true]
-          },
-          {
-            "label": {
-              "es": "Validación biométrica de DNI",
-              "en": "Biometric ID check"
-            },
-            "cells": [false, true]
-          }
-        ],
-        "caption": {
-          "es": "Funciones activas en cada liga.",
-          "en": "Features turned on in each league."
-        }
-      }
-    },
-    {
-      "title": {
-        "es": "El minuto a minuto",
-        "en": "Live, minute by minute"
-      },
-      "body": [
-        {
-          "es": "Un gol cambia el resultado, la tabla y la lista de goleadores. Si una de esas tres cosas queda atrasada, el jugador deja de confiar en la app. Por eso cada evento se guarda completo o no se guarda, y recién después se avisa a los celulares.",
-          "en": "One goal changes the score, the standings and the top scorers list. If any of the three falls behind, players stop trusting the app. So each event is saved in full or not at all, and only then are phones notified."
-        }
-      ],
-      "visual": {
-        "type": "flow",
-        "steps": [
-          {
-            "title": {
-              "es": "El planillero carga el gol",
-              "en": "The scorekeeper logs a goal"
-            },
-            "text": {
-              "es": "Desde el celular, al costado de la cancha.",
-              "en": "From a phone, on the sideline."
-            }
-          },
-          {
-            "title": {
-              "es": "La API valida",
-              "en": "The API validates"
-            },
-            "text": {
-              "es": "Quién es, qué permiso tiene y si el dato es correcto.",
-              "en": "Who they are, what they can do and whether the data is right."
-            }
-          },
-          {
-            "title": {
-              "es": "Se guarda en una transacción",
-              "en": "It’s saved in one transaction"
-            },
-            "text": {
-              "es": "PostgreSQL con Prisma.",
-              "en": "PostgreSQL with Prisma."
-            }
-          },
-          {
-            "title": {
-              "es": "Se renueva la caché",
-              "en": "The cache is refreshed"
-            },
-            "text": {
-              "es": "Redis descarta la tabla anterior.",
-              "en": "Redis drops the old standings."
-            }
-          },
-          {
-            "title": {
-              "es": "Llega a cada pantalla",
-              "en": "It reaches every screen"
-            },
-            "text": {
-              "es": "Socket.IO empuja el cambio en vivo.",
-              "en": "Socket.IO pushes the change live."
-            }
-          }
-        ]
-      }
-    },
-    {
-      "title": {
-        "es": "Qué cubre",
-        "en": "What it covers"
+        "es": "Toda la temporada en un lugar",
+        "en": "The whole season in one place"
       },
       "body": [
         {
@@ -333,13 +119,242 @@
     },
     {
       "title": {
+        "es": "Un dato, todo lo demás",
+        "en": "One entry, everything else follows"
+      },
+      "body": [
+        {
+          "es": "En la cancha se carga una sola vez. A partir de ahí el sistema sabe qué tiene que cambiar, y nadie vuelve a pasar los mismos datos a otra planilla.",
+          "en": "Data is entered once, at the pitch. From there the system knows what has to change, and nobody copies the same data into another sheet."
+        }
+      ],
+      "visual": {
+        "type": "matrix",
+        "columns": [
+          {
+            "es": "Gol",
+            "en": "Goal"
+          },
+          {
+            "es": "Roja",
+            "en": "Red card"
+          },
+          {
+            "es": "Cierre",
+            "en": "Full time"
+          }
+        ],
+        "rows": [
+          {
+            "label": {
+              "es": "Resultado",
+              "en": "Score"
+            },
+            "cells": [true, false, false]
+          },
+          {
+            "label": {
+              "es": "Estadísticas del jugador",
+              "en": "Player stats"
+            },
+            "cells": [true, true, false]
+          },
+          {
+            "label": {
+              "es": "Sanciones",
+              "en": "Suspensions"
+            },
+            "cells": [false, true, true]
+          },
+          {
+            "label": {
+              "es": "Tabla de posiciones",
+              "en": "Standings"
+            },
+            "cells": [false, false, true]
+          },
+          {
+            "label": {
+              "es": "Cruces de la próxima fase",
+              "en": "Next-stage pairings"
+            },
+            "cells": [false, false, true]
+          }
+        ],
+        "caption": {
+          "es": "Qué se actualiza solo con cada evento del partido.",
+          "en": "What updates by itself with each match event."
+        }
+      }
+    },
+    {
+      "title": {
+        "es": "El minuto a minuto",
+        "en": "Live, minute by minute"
+      },
+      "body": [
+        {
+          "es": "Un gol cambia el resultado y las estadísticas del jugador. Si una de las dos cosas queda atrasada, el jugador deja de confiar en la app. Por eso cada evento se guarda completo o no se guarda, y recién después llega a los celulares.",
+          "en": "One goal changes the score and the player’s stats. If either falls behind, players stop trusting the app. So each event is saved in full or not at all, and only then does it reach their phones."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "El planillero carga el gol",
+              "en": "The scorekeeper logs a goal"
+            },
+            "text": {
+              "es": "Desde el celular, al costado de la cancha.",
+              "en": "From a phone, on the sideline."
+            }
+          },
+          {
+            "title": {
+              "es": "La API valida",
+              "en": "The API validates"
+            },
+            "text": {
+              "es": "Quién es, qué permiso tiene y si el dato es correcto.",
+              "en": "Who they are, what they can do and whether the data is right."
+            }
+          },
+          {
+            "title": {
+              "es": "Se guarda en una transacción",
+              "en": "It’s saved in one transaction"
+            },
+            "text": {
+              "es": "PostgreSQL con Prisma.",
+              "en": "PostgreSQL with Prisma."
+            }
+          },
+          {
+            "title": {
+              "es": "Se renueva la caché",
+              "en": "The cache is refreshed"
+            },
+            "text": {
+              "es": "Redis descarta los datos anteriores.",
+              "en": "Redis drops the old data."
+            }
+          },
+          {
+            "title": {
+              "es": "Llega a cada pantalla",
+              "en": "It reaches every screen"
+            },
+            "text": {
+              "es": "Socket.IO empuja el cambio en vivo.",
+              "en": "Socket.IO pushes the change live."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Los pases, sin intermediarios",
+        "en": "Transfers without a middleman"
+      },
+      "body": [
+        {
+          "es": "El jugador pide sumarse o el capitán lo invita desde la app. El sistema controla las fechas del mercado, el cupo del plantel y que nadie juegue en dos equipos de la misma categoría.",
+          "en": "The player asks to join or the captain invites them from the app. The system checks the market dates, the squad limit and that nobody plays for two teams in the same category."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Dos ligas, una plataforma",
+        "en": "Two leagues, one platform"
+      },
+      "body": [
+        {
+          "es": "UCFA y Copa Relámpago corren sobre la misma base de código. Cada liga tiene su marca, su dominio y sus datos, y activa solo las funciones que necesita. Una mejora llega a las dos sin mantener dos sistemas.",
+          "en": "UCFA and Copa Relámpago run on the same codebase. Each league has its own brand, domain and data, and turns on only the features it needs. An improvement reaches both without maintaining two systems."
+        }
+      ],
+      "visual": {
+        "type": "matrix",
+        "columns": [
+          {
+            "es": "UCFA",
+            "en": "UCFA"
+          },
+          {
+            "es": "Copa Relámpago",
+            "en": "Copa Relámpago"
+          }
+        ],
+        "rows": [
+          {
+            "label": {
+              "es": "Inscripciones online",
+              "en": "Online registration"
+            },
+            "cells": [true, true]
+          },
+          {
+            "label": {
+              "es": "Ficha médica",
+              "en": "Medical records"
+            },
+            "cells": [true, true]
+          },
+          {
+            "label": {
+              "es": "Mercado de pases",
+              "en": "Player transfers"
+            },
+            "cells": [true, true]
+          },
+          {
+            "label": {
+              "es": "Avisos de tesorería",
+              "en": "Treasury warnings"
+            },
+            "cells": [true, false]
+          },
+          {
+            "label": {
+              "es": "Caja diaria",
+              "en": "Daily cash register"
+            },
+            "cells": [false, true]
+          },
+          {
+            "label": {
+              "es": "Equipo ideal de la fecha",
+              "en": "Team of the week"
+            },
+            "cells": [false, true]
+          },
+          {
+            "label": {
+              "es": "Validación biométrica de DNI",
+              "en": "Biometric ID check"
+            },
+            "cells": [false, true]
+          }
+        ],
+        "caption": {
+          "es": "Funciones activas en cada liga.",
+          "en": "Features turned on in each league."
+        }
+      }
+    },
+    {
+      "title": {
         "es": "Mi parte",
         "en": "My role"
       },
       "body": [
         {
-          "es": "Hice el frontend y el backend, además del relevamiento, las pruebas y las capacitaciones.",
-          "en": "I built the frontend and the backend, and also handled discovery, testing and training."
+          "es": "Hice la plataforma completa: el frontend, el backend y la base de datos.",
+          "en": "I built the whole platform: the frontend, the backend and the database."
         }
       ]
     }
