@@ -15,12 +15,16 @@
     "endDate": null,
     "highlights": [
       {
-        "es": "Soy el único responsable del frontend, en un equipo de 10 personas. Lo desarrollo con Next.js, TypeScript y Tailwind.",
-        "en": "I’m the only frontend developer in a team of 10. I build the app’s interface with Next.js, TypeScript and Tailwind."
+        "es": "Responsable exclusivo del frontend de una app de fidelización que usan 500 comercios, en un equipo de 10 personas.",
+        "en": "Sole frontend developer of a loyalty app used by 500 local shops, in a team of 10."
+      },
+      {
+        "es": "Prototipo las interfaces en Figma y las desarrollo con Next.js, TypeScript y Tailwind CSS.",
+        "en": "Prototype interfaces in Figma and build them with Next.js, TypeScript and Tailwind CSS."
       },
       {
         "es": "Participo en la definición funcional y técnica del producto.",
-        "en": "I take part in functional and technical product decisions."
+        "en": "Take part in functional and technical product decisions."
       }
     ],
     "projectSlugs": ["loopin"]
@@ -41,12 +45,16 @@
     "endDate": null,
     "highlights": [
       {
-        "es": "Diseño y desarrollo sitios corporativos y landings para los clientes de la agencia.",
-        "en": "I design and build corporate websites and landing pages for the agency’s clients."
+        "es": "Diseño y desarrollo sitios corporativos y landings para los clientes de la agencia, del relevamiento a la publicación.",
+        "en": "Design and build corporate websites and landing pages for the agency’s clients, from requirements to launch."
       },
       {
-        "es": "Desarrollé en dupla Maxshop, una tienda online con panel de administración.",
-        "en": "I built Maxshop, an online store with an admin panel, as part of a two-person team."
+        "es": "Desarrollé en dupla Maxshop, una tienda online con panel, pagos con Mercado Pago y envíos con Andreani.",
+        "en": "Built Maxshop in a two-person team: an online store with admin panel, Mercado Pago and Andreani shipping."
+      },
+      {
+        "es": "Participé en automatizar la carga de su catálogo desde un sistema sin API, por FTP y archivos DBF.",
+        "en": "Took part in automating its catalog sync from a legacy system with no API, using FTP and DBF files."
       }
     ],
     "projectSlugs": [

@@ -3,49 +3,9 @@
     "es": "Frontend Developer especializado en React, Next.js y TypeScript. Desde 2022 desarrollo productos web, del diseño de la interfaz a la puesta online. También construí plataformas completas, con su API, su base de datos y su infraestructura.",
     "en": "Frontend Developer specialized in React, Next.js and TypeScript. Since 2022 I have built web products, from interface design to launch. I have also built complete platforms, including their API, database and infrastructure."
   },
-  "experience": [
-    {
-      "id": "loopin",
-      "highlights": [
-        {
-          "es": "Responsable exclusivo del frontend de una app de fidelización que usan 500 comercios, en un equipo de 10 personas.",
-          "en": "Sole frontend developer of a loyalty app used by 500 local shops, in a team of 10."
-        },
-        {
-          "es": "Prototipo las interfaces en Figma y las desarrollo con Next.js, TypeScript y Tailwind CSS.",
-          "en": "Prototype interfaces in Figma and build them with Next.js, TypeScript and Tailwind CSS."
-        },
-        {
-          "es": "Participo en la definición funcional y técnica del producto.",
-          "en": "Take part in functional and technical product decisions."
-        }
-      ]
-    },
-    {
-      "id": "gentio",
-      "highlights": [
-        {
-          "es": "Diseño y desarrollo sitios corporativos y landings para los clientes de la agencia, del relevamiento a la publicación.",
-          "en": "Design and build corporate websites and landing pages for the agency’s clients, from requirements to launch."
-        },
-        {
-          "es": "Desarrollé en dupla Maxshop, una tienda online con panel, pagos con Mercado Pago y envíos con Andreani.",
-          "en": "Built Maxshop in a two-person team: an online store with admin panel, Mercado Pago and Andreani shipping."
-        },
-        {
-          "es": "Participé en automatizar la carga de su catálogo desde un sistema sin API, por FTP y archivos DBF.",
-          "en": "Took part in automating its catalog sync from a legacy system with no API, using FTP and DBF files."
-        }
-      ]
-    }
-  ],
   "projects": [
     {
-      "title": {
-        "es": "Copa Relámpago y UCFA",
-        "en": "Copa Relámpago and UCFA"
-      },
-      "url": "https://coparelampago.com/",
+      "slugs": ["copa-relampago", "ucfa"],
       "stack": "Next.js, TypeScript, Node.js, PostgreSQL, Prisma, Redis, Socket.IO",
       "highlights": [
         {
@@ -59,11 +19,7 @@
       ]
     },
     {
-      "title": {
-        "es": "mate+2",
-        "en": "mate+2"
-      },
-      "url": "https://matemas2.com.ar/",
+      "slugs": ["mate-mas-2"],
       "stack": "Next.js, TypeScript, Cloudflare Workers, D1, Drizzle, Playwright",
       "highlights": [
         {
@@ -77,11 +33,7 @@
       ]
     },
     {
-      "title": {
-        "es": "Altiplano Experience",
-        "en": "Altiplano Experience"
-      },
-      "url": "https://altiplanoexperience.com/",
+      "slugs": ["altiplano"],
       "stack": "Next.js, TypeScript, Node.js, PostgreSQL, Prisma, Vitest",
       "highlights": [
         {
@@ -91,11 +43,7 @@
       ]
     },
     {
-      "title": {
-        "es": "Grupo Natural Design",
-        "en": "Grupo Natural Design"
-      },
-      "url": "https://gruponaturaldesign-sigma.vercel.app/",
+      "slugs": ["gnd"],
       "stack": "Next.js, TypeScript, Express, MySQL, Prisma",
       "highlights": [
         {

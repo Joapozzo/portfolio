@@ -57,6 +57,24 @@ describe('contenido publicado', () => {
   it('no tiene referencias rotas', () => {
     expect(findRelationErrors({ projects, skills, experience })).toEqual([]);
   });
+
+  it('el CV no publica cifras que el sitio no tenga', () => {
+    const numbers = (value: string) =>
+      value.replace(/(\d)[.,](?=\d{3})/g, '$1').match(/\d+/g) ?? [];
+    for (const { slugs, highlights } of read('cv').projects as {
+      slugs: string[];
+      highlights: { es: string; en: string }[];
+    }[]) {
+      const source = slugs.map((slug) => {
+        const project = projects.find((item) => item.slug === slug);
+        expect(project, slug).toBeDefined();
+        return JSON.stringify([project, read(`cases/${slug}`)]);
+      });
+      const known = new Set(numbers(source.join(' ')));
+      for (const { es, en } of highlights)
+        for (const number of numbers(`${es} ${en}`)) expect(known, es).toContain(number);
+    }
+  });
 });
 
 describe('validación', () => {

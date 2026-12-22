@@ -1,6 +1,6 @@
 /**
  * Genera public/cv-joaquin-pozzo-{es,en}.pdf. Correr `pnpm cv` si cambian cv.json, el perfil, la
- * experiencia o la educación. Una sola columna y texto real, para que lo lean los filtros de CV.
+ * experiencia, la educación o los proyectos. Una sola columna y texto real, para que lo lean los filtros de CV.
  */
 import { readFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
@@ -8,8 +8,8 @@ import { chromium } from '@playwright/test';
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url));
 const json = async (name) => JSON.parse(await read(`src/content/${name}.json`));
 
-const [[profile], jobs, education, cv] = await Promise.all(
-  ['profile', 'experience', 'education', 'cv'].map(json)
+const [[profile], jobs, education, sites, cv] = await Promise.all(
+  ['profile', 'experience', 'education', 'projects', 'cv'].map(json)
 );
 const font = (
   await read(
@@ -27,6 +27,7 @@ const labels = {
     skills: 'Habilidades',
     education: 'Formación e idiomas',
     present: 'actualidad',
+    and: 'y',
   },
   en: {
     title: 'Résumé',
@@ -36,6 +37,7 @@ const labels = {
     skills: 'Skills',
     education: 'Education and languages',
     present: 'present',
+    and: 'and',
   },
 };
 
@@ -65,21 +67,21 @@ function render(locale) {
       .map((date) => (date === null ? ui.present : formatDate(date, locale)))
       .join(' – ');
 
-  const experience = cv.experience.map(({ id, highlights }) => {
-    const job = jobs.find((item) => item.id === id);
-    return `<article>
+  const experience = jobs.map(
+    (job) => `<article>
       <h3>${escape(job.company)} <span>${escape(t(job.title))}</span></h3>
       <p class="meta">${escape(t(job.employmentLabel))}, ${period(job)}</p>
+      ${list(job.highlights.map(t))}
+    </article>`
+  );
+  const projects = cv.projects.map(({ slugs, stack, highlights }) => {
+    const items = slugs.map((slug) => sites.find((site) => site.slug === slug));
+    return `<article>
+      <h3>${escape(items.map(({ title }) => title).join(` ${ui.and} `))}</h3>
+      <p class="meta">${link(items[0].demoUrl)}. ${escape(stack)}</p>
       ${list(highlights.map(t))}
     </article>`;
   });
-  const projects = cv.projects.map(
-    ({ title, url, stack, highlights }) => `<article>
-      <h3>${escape(t(title))}</h3>
-      <p class="meta">${link(url)}. ${escape(stack)}</p>
-      ${list(highlights.map(t))}
-    </article>`
-  );
   const skills = cv.skills.map(
     ({ label, items }) => `<p><b>${escape(t(label))}:</b> ${escape(items)}</p>`
   );

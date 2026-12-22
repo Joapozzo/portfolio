@@ -7,7 +7,7 @@
     },
     "institution": "Colegio Universitario IES",
     "startDate": "2022",
-    "endDate": "2026-09"
+    "endDate": "2025"
   },
   {
     "id": "curso-fullstack",
@@ -16,6 +16,8 @@
       "en": "Full Stack Web Development"
     },
     "institution": "NUCBA",
+    "startDate": "2022",
+    "endDate": "2023",
     "highlights": [
       {
         "es": "JavaScript, React, Node.js, Git, Astro y Next.js.",
