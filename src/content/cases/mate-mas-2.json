@@ -7,7 +7,7 @@
       },
       "body": [
         {
-          "es": "Un comercio que recién arranca necesita una tienda completa, pero no debería pagar un servidor encendido todo el mes para vender 18 productos. El objetivo fue que todo entrara en el plan gratuito de Cloudflare, que da 10 milisegundos de procesador por pedido.",
+          "es": "Un comercio que recién arranca necesita una tienda completa, pero no debería pagar un servidor encendido todo el mes para vender 18 productos. El objetivo fue que todo entrara en el plan gratuito de Cloudflare, que da 10 milisegundos de CPU por solicitud.",
           "en": "A business that is just starting needs a complete store, but shouldn’t pay for a server running all month to sell 18 products. The goal was to fit everything in Cloudflare’s free plan, which allows 10 milliseconds of CPU per request."
         }
       ]
@@ -22,52 +22,7 @@
           "es": "Revisé módulo por módulo dos ecommerce anteriores y separé qué convenía reutilizar, qué reescribir y qué dejar afuera. Con eso definí el alcance. Cada decisión de arquitectura quedó escrita con su motivo, y hoy son 16.",
           "en": "I went through two earlier e-commerce projects module by module and sorted what to reuse, what to rewrite and what to leave out. That set the scope. Every architecture decision is written down with its reason, 16 so far."
         }
-      ],
-      "visual": {
-        "type": "flow",
-        "steps": [
-          {
-            "title": {
-              "es": "Analizar",
-              "en": "Analyze"
-            },
-            "text": {
-              "es": "Dos tiendas anteriores, módulo por módulo.",
-              "en": "Two earlier stores, module by module."
-            }
-          },
-          {
-            "title": {
-              "es": "Elegir",
-              "en": "Choose"
-            },
-            "text": {
-              "es": "Qué se reutiliza, qué se reescribe y qué no va.",
-              "en": "What to reuse, rewrite or drop."
-            }
-          },
-          {
-            "title": {
-              "es": "Decidir",
-              "en": "Decide"
-            },
-            "text": {
-              "es": "Cada decisión, escrita con su motivo.",
-              "en": "Every decision written down with its reason."
-            }
-          },
-          {
-            "title": {
-              "es": "Medir",
-              "en": "Measure"
-            },
-            "text": {
-              "es": "Una prueba real antes de seguir.",
-              "en": "A real test before moving on."
-            }
-          }
-        ]
-      }
+      ]
     },
     {
       "title": {
@@ -76,12 +31,12 @@
       },
       "body": [
         {
-          "es": "La primera versión armaba las páginas con Next.js en el servidor. Funcionaba, pero cada pedido dinámico usaba entre 162 y 257 milisegundos de procesador, muy por encima del límite. En vez de pagar un plan mayor, cambié la arquitectura. La tienda pasó a ser estática y la API, un Worker liviano hecho a medida.",
+          "es": "La primera versión armaba las páginas con Next.js en el servidor. Funcionaba, pero cada solicitud dinámica usaba entre 162 y 257 milisegundos de CPU, muy por encima del límite. En vez de pagar un plan mayor, cambié la arquitectura. La tienda pasó a ser estática y la API, un Worker liviano hecho a medida.",
           "en": "The first version rendered pages with Next.js on the server. It worked, but each dynamic request used between 162 and 257 milliseconds of CPU, far over the limit. Instead of paying for a bigger plan, I changed the architecture. The store became static and the API a small custom Worker."
         },
         {
-          "es": "El código del servidor bajó de 6105 a 830 KB. La mudanza se hizo por etapas, con tests sobre las respuestas y una vuelta atrás ensayada. En la última medición, sobre el entorno de pruebas, el 99 % de los pedidos usó menos de 4 milisegundos.",
-          "en": "The server bundle went from 6105 to 830 KB. The move was done in stages, with tests on the responses and a rehearsed rollback. In the latest measurement, on the staging environment, 99% of requests used less than 4 milliseconds."
+          "es": "El código del servidor bajó de 6105 a 830 KB. La migración se hizo por etapas, con tests sobre las respuestas y una vuelta atrás ensayada. En la última medición, en el entorno de pruebas, el 99 % de las solicitudes usó menos de 4 milisegundos.",
+          "en": "The server bundle went from 6105 to 830 KB. The migration was done in stages, with tests on the responses and a rehearsed rollback. In the latest measurement, in the staging environment, 99% of requests used less than 4 milliseconds."
         }
       ],
       "visual": {
@@ -110,7 +65,7 @@
           }
         ],
         "caption": {
-          "es": "Milisegundos de procesador por pedido, en el peor caso de cada medición.",
+          "es": "Milisegundos de CPU por solicitud, en el peor caso de cada medición.",
           "en": "Milliseconds of CPU per request, worst case of each measurement."
         }
       }
@@ -144,8 +99,8 @@
                 "en": "Files on Cloudflare’s network"
               },
               {
-                "es": "Imágenes WebP",
-                "en": "WebP images"
+                "es": "Catálogo incluido en la publicación",
+                "en": "Catalog bundled at release"
               }
             ]
           },
@@ -186,6 +141,10 @@
               {
                 "es": "Respaldos cifrados",
                 "en": "Encrypted backups"
+              },
+              {
+                "es": "Separados por entorno",
+                "en": "Separate per environment"
               }
             ]
           },
@@ -290,8 +249,8 @@
           "en": "The admin panel covers catalog, stock, orders, customers, shipping and returns. There are six roles, so whoever packs orders can’t change prices, and every action is logged."
         },
         {
-          "es": "Como la tienda es estática, los cambios del catálogo no salen de a uno. Se preparan juntos en una versión nueva, que el comercio revisa antes de hacerla visible.",
-          "en": "Since the store is static, catalog changes don’t go out one by one. They are prepared together as a new version, which the business reviews before making it visible."
+          "es": "Como la tienda es estática, los cambios del catálogo se publican juntos, en una versión nueva.",
+          "en": "Since the store is static, catalog changes are published together, as a new version."
         }
       ],
       "visual": {
@@ -347,8 +306,8 @@
       },
       "body": [
         {
-          "es": "Un solo comando revisa todo antes de salir. También cuida el costo: avisa al llegar a la mitad del plan gratuito y frena la publicación al 70 %.",
-          "en": "A single command checks everything before release. It also watches the cost: it warns at half of the free plan and blocks the release at 70%."
+          "es": "Un solo comando corre todas las revisiones. También cuida el costo: avisa cuando el uso llega a la mitad del plan gratuito y frena la publicación al 70 %.",
+          "en": "A single command runs every check. It also watches the cost: it warns when usage reaches half of the free plan and blocks the release at 70%."
         }
       ],
       "visual": {
@@ -393,16 +352,12 @@
             },
             "items": [
               {
-                "es": "Respaldo cifrado",
-                "en": "Encrypted backup"
+                "es": "Cifrado del respaldo",
+                "en": "Backup encryption"
               },
               {
-                "es": "Presupuesto de uso",
-                "en": "Usage budget"
-              },
-              {
-                "es": "Local, pruebas y producción separados",
-                "en": "Separate local, staging and production"
+                "es": "Uso del plan gratuito",
+                "en": "Free plan usage"
               }
             ]
           }
@@ -411,25 +366,13 @@
     },
     {
       "title": {
-        "es": "También enseña a cebar",
-        "en": "It also teaches you to brew"
-      },
-      "body": [
-        {
-          "es": "La tienda no es solo una grilla. Una guía ilustrada explica en cinco pasos cómo cebar un mate, y el catálogo se puede recorrer por momento: en casa, en la ruta o para regalar.",
-          "en": "The store is more than a grid. An illustrated guide explains how to brew mate in five steps, and the catalog can be browsed by moment: at home, on the road or as a gift."
-        }
-      ]
-    },
-    {
-      "title": {
         "es": "Mi parte",
         "en": "My role"
       },
       "body": [
         {
-          "es": "Hice el análisis, el diseño de la arquitectura, la tienda, la API, el panel y la infraestructura.",
-          "en": "I did the analysis, the architecture, the store, the API, the admin panel and the infrastructure."
+          "es": "Lo hice solo, del análisis y la arquitectura a la tienda, la API, el panel y la infraestructura.",
+          "en": "I built it on my own, from the analysis and architecture to the store, the API, the admin panel and the infrastructure."
         }
       ]
     }

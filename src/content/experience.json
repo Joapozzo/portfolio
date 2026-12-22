@@ -15,12 +15,12 @@
     "endDate": null,
     "highlights": [
       {
-        "es": "Desarrollo frontend con Next.js, TypeScript y Tailwind.",
-        "en": "Frontend development with Next.js, TypeScript and Tailwind."
+        "es": "Desarrollo la interfaz de la app con Next.js, TypeScript y Tailwind, en un equipo de 10 personas.",
+        "en": "I build the app’s interface with Next.js, TypeScript and Tailwind, in a team of 10."
       },
       {
-        "es": "Participación en la toma de decisiones de front.",
-        "en": "Taking part in frontend decisions."
+        "es": "Participo en las decisiones de frontend.",
+        "en": "I take part in frontend decisions."
       }
     ],
     "projectSlugs": ["loopin"]
@@ -41,12 +41,12 @@
     "endDate": null,
     "highlights": [
       {
-        "es": "Diseño y desarrollo de sitios corporativos y landings para clientes de la agencia.",
-        "en": "Design and development of corporate websites and landing pages for the agency’s clients."
+        "es": "Diseño y desarrollo sitios corporativos y landings para los clientes de la agencia.",
+        "en": "I design and build corporate websites and landing pages for the agency’s clients."
       },
       {
-        "es": "Desarrollo full stack de Maxshop, una tienda online, en dupla.",
-        "en": "Full stack development of Maxshop, an online store, as a two-person team."
+        "es": "Desarrollé en dupla Maxshop, una tienda online con panel de administración.",
+        "en": "I built Maxshop, an online store with an admin panel, as part of a two-person team."
       }
     ],
     "projectSlugs": [

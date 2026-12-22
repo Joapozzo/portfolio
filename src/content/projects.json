@@ -3,16 +3,16 @@
     "slug": "loopin",
     "title": "Loopin",
     "description": {
-      "es": "Frontend de una app de puntos y beneficios para comercios.",
-      "en": "Frontend for a points and rewards app for local shops."
+      "es": "App de fidelización para comercios. Los clientes suman puntos con cada compra y los canjean por premios.",
+      "en": "Loyalty app for local shops. Customers earn points with every purchase and trade them for rewards."
     },
     "tagline": {
       "es": "Puntos y cupones para comercios.",
       "en": "Points and coupons for local shops."
     },
     "summary": {
-      "es": "Una app de fidelización que reemplaza la tarjeta de cartón. Trabajo en el frontend, en un equipo de 10 personas.",
-      "en": "A loyalty app that replaces the punch card. I work on the frontend, in a team of 10."
+      "es": "Reemplaza la tarjeta de cartón y le muestra al comercio quién vuelve y qué compra. Trabajo en el frontend.",
+      "en": "It replaces the punch card and shows each shop who comes back and what they buy. I work on the frontend."
     },
     "facts": [
       {
@@ -51,24 +51,14 @@
       "ipad": ["../assets/projects/loopin/ipad.webp"],
       "iphone": ["../assets/projects/loopin/iphone.webp"]
     },
-    "stack": ["nextjs", "typescript", "tailwind", "reactquery", "firebase", "gsap"],
-    "highlights": [
-      {
-        "es": "Programa de puntos y cupones para comercios locales.",
-        "en": "Points and coupons program for local shops."
-      },
-      {
-        "es": "Cinco planes para comercios, con uno gratuito para empezar.",
-        "en": "Five plans for shops, with a free one to get started."
-      }
-    ]
+    "stack": ["nextjs", "typescript", "tailwind", "reactquery", "firebase", "gsap"]
   },
   {
     "slug": "mate-mas-2",
     "title": "mate+2",
     "description": {
       "es": "Tienda online de mates, materas, termos y bombillas, con pagos y panel de gestión, sobre la red de Cloudflare.",
-      "en": "Online store for mates, carriers, thermoses and straws, with payments and an admin panel, on Cloudflare’s network."
+      "en": "Online store for mate gourds, carrying cases, thermoses and metal straws, with payments and an admin panel, on Cloudflare’s network."
     },
     "tagline": {
       "es": "Una tienda sin servidor que mantener.",
@@ -85,15 +75,15 @@
       {
         "value": "4 ms",
         "label": {
-          "es": "de CPU en el 99 % de los pedidos",
-          "en": "of CPU for 99% of requests"
+          "es": "de CPU o menos en el 99 % de las solicitudes",
+          "en": "of CPU or less for 99% of requests"
         }
       },
       {
         "value": "7×",
         "label": {
-          "es": "más liviano el código del servidor",
-          "en": "lighter server code"
+          "es": "menos código en el servidor",
+          "en": "less server code"
         }
       },
       {
@@ -124,24 +114,6 @@
       "zod",
       "mercadopago",
       "vitest"
-    ],
-    "highlights": [
-      {
-        "es": "Tienda exportada como archivos estáticos y API propia en Cloudflare Workers.",
-        "en": "Store exported as static files, with its own API on Cloudflare Workers."
-      },
-      {
-        "es": "Compra con reserva de stock, precio confirmado por el servidor y Mercado Pago.",
-        "en": "Checkout with stock reservation, server-confirmed prices and Mercado Pago."
-      },
-      {
-        "es": "Panel con seis roles, pedidos, stock, devoluciones y registro de cambios.",
-        "en": "Admin panel with six roles, orders, stock, returns and a change log."
-      },
-      {
-        "es": "Publicación del catálogo por versiones, con revisión previa de los cambios.",
-        "en": "Versioned catalog publishing, with a review of the changes first."
-      }
     ]
   },
   {
@@ -177,8 +149,8 @@
       {
         "value": "16",
         "label": {
-          "es": "módulos",
-          "en": "modules"
+          "es": "módulos en la plataforma",
+          "en": "platform modules"
         }
       }
     ],
@@ -209,24 +181,6 @@
       "mercadopago",
       "sentry",
       "reactquery"
-    ],
-    "highlights": [
-      {
-        "es": "Fixture, resultados y tablas de posiciones.",
-        "en": "Fixtures, results and standings."
-      },
-      {
-        "es": "Seguimiento de partidos minuto a minuto.",
-        "en": "Live match tracking."
-      },
-      {
-        "es": "Estadísticas individuales y por equipo.",
-        "en": "Player and team stats."
-      },
-      {
-        "es": "Noticias, registro e inicio de sesión.",
-        "en": "News, sign-up and login."
-      }
     ]
   },
   {
@@ -294,20 +248,6 @@
       "mercadopago",
       "sentry",
       "reactquery"
-    ],
-    "highlights": [
-      {
-        "es": "Tablas, sanciones y cruces que se actualizan al cerrar cada partido.",
-        "en": "Standings, suspensions and pairings that update when a match ends."
-      },
-      {
-        "es": "Planilla digital con las reglas del torneo incluidas.",
-        "en": "Digital match sheet with the tournament rules built in."
-      },
-      {
-        "es": "Mercado de pases que manejan capitanes y jugadores.",
-        "en": "Transfer market run by captains and players."
-      }
     ]
   },
   {
@@ -318,8 +258,8 @@
       "en": "Expedition and trekking platform with a trip calendar, destinations and bookings."
     },
     "tagline": {
-      "es": "De la salida a la reserva.",
-      "en": "From the trip to the booking."
+      "es": "Una salida para cada nivel.",
+      "en": "A trip for every level."
     },
     "summary": {
       "es": "Orienta a cada viajero según su nivel, controla los cupos y guarda cifrados los datos médicos.",
@@ -374,24 +314,6 @@
       "zod",
       "vitest",
       "reactquery"
-    ],
-    "highlights": [
-      {
-        "es": "Calendario de salidas con control de cupos.",
-        "en": "Trip calendar with availability control."
-      },
-      {
-        "es": "Inscripciones con seguimiento de reserva y saldo.",
-        "en": "Bookings with deposit and balance tracking."
-      },
-      {
-        "es": "Cuestionario de nivel que orienta la elección de la salida.",
-        "en": "Fitness quiz that helps choose a trip."
-      },
-      {
-        "es": "Datos personales y médicos cifrados en la base.",
-        "en": "Personal and medical data encrypted in the database."
-      }
     ]
   },
   {
@@ -458,20 +380,6 @@
       "firebase",
       "mercadopago"
     ],
-    "highlights": [
-      {
-        "es": "Checkout por pasos con cotización de envío de Andreani y pago con Mercado Pago.",
-        "en": "Step-by-step checkout with Andreani shipping quotes and Mercado Pago payments."
-      },
-      {
-        "es": "Registro, inicio de sesión y recuperación de contraseña con Firebase.",
-        "en": "Sign-up, login and password recovery with Firebase."
-      },
-      {
-        "es": "Panel para administrar productos, ventas y clientes.",
-        "en": "Admin panel for products, sales and customers."
-      }
-    ],
     "note": {
       "es": "Los datos del panel que se ven en la captura son ficticios.",
       "en": "The admin panel data shown in the screenshot is fictional."
@@ -508,21 +416,7 @@
       "prisma",
       "redis",
       "docker"
-    ],
-    "highlights": [
-      {
-        "es": "API propia con Express, Prisma y MySQL.",
-        "en": "Custom API with Express, Prisma and MySQL."
-      },
-      {
-        "es": "Catálogo sincronizado desde el ERP S-Factory.",
-        "en": "Catalog synced from the S-Factory ERP."
-      }
-    ],
-    "note": {
-      "es": "Desarrollé la versión original de este ecommerce. Después el proyecto se delegó, así que el sitio actual puede incluir cambios que no hice yo.",
-      "en": "I built the original version of this store. The project was later handed over, so the current site may include changes I did not make."
-    }
+    ]
   },
   {
     "slug": "ducco",
@@ -570,8 +464,8 @@
     "slug": "bzn",
     "title": "Grupo BZN",
     "description": {
-      "es": "Landing para una desarrolladora inmobiliaria de Córdoba, con foco en la marca y el impacto visual.",
-      "en": "Landing page for a real estate developer in Córdoba, focused on brand and visual impact."
+      "es": "Landing para una desarrolladora inmobiliaria de Córdoba, con su trayectoria y sus emprendimientos.",
+      "en": "Landing page for a real estate developer in Córdoba, with its track record and developments."
     },
     "category": "landing",
     "role": "frontend",
@@ -592,8 +486,8 @@
     "slug": "gentio",
     "title": "Gentío",
     "description": {
-      "es": "Sitio de una agencia de comunicación, hecho a medida de su identidad visual.",
-      "en": "Website for a communication agency, tailored to its visual identity."
+      "es": "Sitio de una agencia de comunicación y marketing.",
+      "en": "Website for a communication and marketing agency."
     },
     "category": "landing",
     "role": "frontend",
@@ -669,7 +563,7 @@
     "slug": "mglqh",
     "title": "Me gusta lo que hago",
     "description": {
-      "es": "Landing de un proyecto audiovisual, con temporadas y episodios.",
+      "es": "Landing de un ciclo de entrevistas en video, con temporadas y episodios.",
       "en": "Landing page for a video interview series, with seasons and episodes."
     },
     "category": "landing",

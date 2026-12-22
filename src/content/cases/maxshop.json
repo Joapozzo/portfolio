@@ -19,8 +19,8 @@
       },
       "body": [
         {
-          "es": "Antes de programar dibujamos el recorrido completo: de la home al resumen de compra, con el caso del invitado y el del pago rechazado. Discutir una pantalla en un boceto lleva minutos.",
-          "en": "Before coding we sketched the whole journey, from the home page to the order summary, including guest checkout and rejected payments. Discussing a screen on a sketch takes minutes."
+          "es": "Antes de programar dibujamos el recorrido completo, de la home al resumen de compra. Incluimos la compra sin cuenta y el pago rechazado.",
+          "en": "Before coding we sketched the whole journey, from the home page to the order summary, including guest checkout and rejected payments."
         }
       ],
       "visual": {
@@ -102,16 +102,6 @@
             "text": {
               "es": "Mercado Pago o transferencia.",
               "en": "Mercado Pago or bank transfer."
-            }
-          },
-          {
-            "title": {
-              "es": "Resultado",
-              "en": "Result"
-            },
-            "text": {
-              "es": "Una pantalla para cada estado.",
-              "en": "A screen for each status."
             }
           }
         ]

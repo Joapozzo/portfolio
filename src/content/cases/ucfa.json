@@ -19,8 +19,8 @@
       },
       "body": [
         {
-          "es": "La plataforma acompaña toda la temporada, desde la inscripción del equipo hasta la última fecha.",
-          "en": "The platform covers the whole season, from team registration to the last matchday."
+          "es": "Desde la inscripción del equipo hasta la última fecha, toda la liga trabaja sobre los mismos datos.",
+          "en": "From team registration to the last matchday, the whole league works on the same data."
         }
       ],
       "visual": {
@@ -334,8 +334,8 @@
           },
           {
             "label": {
-              "es": "Validación biométrica de DNI",
-              "en": "Biometric ID check"
+              "es": "Verificación de identidad con DNI y selfie",
+              "en": "Identity check with ID and selfie"
             },
             "cells": [false, true]
           }

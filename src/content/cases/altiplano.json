@@ -7,8 +7,8 @@
       },
       "body": [
         {
-          "es": "Vender expediciones de montaña no es vender un producto cualquiera. Los cupos son pocos, el nivel de cada persona importa y hay que pedir datos médicos antes de salir.",
-          "en": "Selling mountain expeditions is not like selling any other product. Spots are few, each person’s level matters, and you need medical information before setting off."
+          "es": "En una expedición de montaña los cupos son pocos, el nivel de cada persona importa y hay que pedir datos médicos antes de salir.",
+          "en": "On a mountain expedition, spots are few, each person’s level matters, and medical information is needed before setting off."
         }
       ]
     },
@@ -19,8 +19,8 @@
       },
       "body": [
         {
-          "es": "La primera duda del viajero no es el precio, es si le va a dar el físico. Un cuestionario corto suma puntos por respuesta, ubica el total en un nivel de dificultad y muestra las salidas que le corresponden.",
-          "en": "A traveler’s first question is not the price, it’s whether they are fit enough. A short quiz scores each answer, places the total in a difficulty level and shows the matching trips."
+          "es": "Antes de anotarse, cada viajero necesita saber si le va a dar el físico. Un cuestionario corto se lo responde.",
+          "en": "Before signing up, travelers need to know whether they are fit enough. A short quiz gives them the answer."
         }
       ],
       "visual": {
@@ -71,13 +71,13 @@
     },
     {
       "title": {
-        "es": "Nunca dos personas en el mismo lugar",
-        "en": "Never two people in one spot"
+        "es": "El último lugar se vende una sola vez",
+        "en": "The last spot is sold only once"
       },
       "body": [
         {
-          "es": "Con pocos cupos, dos inscripciones al mismo tiempo pueden vender el último lugar dos veces. El control se hace dentro de la misma transacción que guarda la inscripción, así que una de las dos recibe el aviso de que no queda lugar.",
-          "en": "With few spots, two sign-ups at once could sell the last one twice. The check happens in the same transaction that saves the booking, so one of them is told there is no room left."
+          "es": "Dos personas pueden inscribirse al mismo tiempo cuando queda un solo cupo. El control se hace en la misma transacción que guarda la inscripción, así que una entra y la otra recibe el aviso de que no queda lugar.",
+          "en": "Two people can sign up at the same moment when one spot is left. The check runs in the same transaction that saves the booking, so one gets in and the other is told there is no room."
         }
       ],
       "visual": {
@@ -109,8 +109,8 @@
               "en": "Availability check"
             },
             "text": {
-              "es": "Dentro de la transacción.",
-              "en": "Inside the transaction."
+              "es": "Al guardar la inscripción.",
+              "en": "When the booking is saved."
             }
           },
           {
@@ -180,22 +180,6 @@
           },
           {
             "label": {
-              "es": "Sin cifrar",
-              "en": "Not encrypted"
-            },
-            "items": [
-              {
-                "es": "Nombre",
-                "en": "First name"
-              },
-              {
-                "es": "Apellido",
-                "en": "Last name"
-              }
-            ]
-          },
-          {
-            "label": {
               "es": "Protección de la API",
               "en": "API protection"
             },
@@ -205,7 +189,7 @@
                 "en": "CSRF token"
               },
               {
-                "es": "Límite de pedidos",
+                "es": "Límite de solicitudes",
                 "en": "Rate limiting"
               },
               {

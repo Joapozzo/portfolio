@@ -62,7 +62,7 @@ export const createProfileSchema = <Image extends z.ZodType>(image: Image) =>
     statement: text,
     about: z.array(text).min(1),
     languages: z.array(z.strictObject({ name: text, level: text })),
-    photos: z.strictObject({ avatar: image, about: image }),
+    photos: z.strictObject({ about: image }),
     socials: z.array(
       z.strictObject({
         id: z.enum(['email', 'linkedin', 'github', 'whatsapp']),
@@ -107,8 +107,6 @@ export const createProjectSchema = <Image extends z.ZodType>(image: Image) =>
       }),
       /** ids de skills.json */
       stack: z.array(z.string()).min(1),
-      /** Qué incluye el producto. */
-      highlights: z.array(text).optional(),
       note: text.optional(),
     })
     .refine((project) => !project.featured || project.tagline, {

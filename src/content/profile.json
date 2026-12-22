@@ -28,16 +28,16 @@
         "en": "I build web products with React, Next.js and TypeScript, from interface design to launch."
       },
       {
-        "es": "Empecé a programar en 2022, cuando arranqué la carrera de Analista en Sistemas. Ese mismo año comencé a trabajar en Gentío MKT, donde diseño y desarrollo sitios para los clientes de la agencia.",
+        "es": "Empecé a programar en 2022, con la carrera de Analista en Sistemas. Ese mismo año entré a Gentío MKT, donde diseño y desarrollo sitios para los clientes de la agencia.",
         "en": "I started programming in 2022, when I began my Systems Analyst degree. That same year I joined Gentío MKT, where I design and build websites for the agency’s clients."
       },
       {
-        "es": "Desde 2025 también soy Frontend Developer en Loopin, una app de fidelización para comercios, donde participo en las decisiones de front.",
-        "en": "Since 2025 I’ve also been a Frontend Developer at Loopin, a loyalty app for local shops, where I take part in frontend decisions."
+        "es": "Desde 2025 también soy Frontend Developer en Loopin, una app de fidelización que usan 500 comercios.",
+        "en": "Since 2025 I’ve also been a Frontend Developer at Loopin, a loyalty app used by 500 local shops."
       },
       {
-        "es": "Me enfoco en el frontend, con base en diseño de interfaces. Además desarrollé proyectos full stack con Node.js, PostgreSQL y Prisma, y eso me ayuda a pensar cada pantalla junto con los datos y la API que necesita.",
-        "en": "I focus on frontend, with a background in interface design. I’ve also built full stack projects with Node.js, PostgreSQL and Prisma, which helps me think about each screen together with the data and API it needs."
+        "es": "Me enfoco en el frontend, pero también hice sistemas completos. Mi tesis, Copa Relámpago, es una plataforma que construí entera, del modelo de datos a la interfaz, y hoy la usan dos ligas de fútbol.",
+        "en": "I focus on frontend, but I’ve also built complete systems. My thesis, Copa Relámpago, is a platform I built on my own, from the data model to the interface, and two football leagues use it today."
       }
     ],
     "languages": [
@@ -63,7 +63,6 @@
       }
     ],
     "photos": {
-      "avatar": "../assets/profile/avatar.jpg",
       "about": "../assets/profile/about.webp"
     },
     "socials": [

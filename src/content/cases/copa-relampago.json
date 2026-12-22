@@ -76,7 +76,7 @@
       },
       "body": [
         {
-          "es": "Fue mi proyecto final de Analista de Sistemas, con un cliente real que pidió el sistema. Antes de escribir código estudié cómo funcionaba el torneo, desde la oficina hasta el costado de la cancha.",
+          "es": "Fue mi proyecto final de Analista en Sistemas, para un cliente real que pidió el sistema. Antes de escribir código estudié cómo funcionaba el torneo, desde la oficina hasta el costado de la cancha.",
           "en": "It was my final project as a Systems Analyst, for a real client who asked for the system. Before writing any code I studied how the tournament worked, from the office to the sideline."
         }
       ],
@@ -138,13 +138,13 @@
     },
     {
       "title": {
-        "es": "Un torneo que avanza solo",
-        "en": "A tournament that moves itself forward"
+        "es": "Las reglas se cargan una vez",
+        "en": "Set the rules once"
       },
       "body": [
         {
-          "es": "El organizador define las reglas una vez: qué zonas hay y qué lugar ocupa cada clasificado en la fase siguiente. Desde ahí, cada resultado empuja al torneo hasta la final.",
-          "en": "The organizer sets the rules once: which groups there are and where each qualifier goes in the next stage. From there, every result pushes the tournament toward the final."
+          "es": "El organizador define qué zonas hay y qué lugar ocupa cada clasificado en la fase siguiente. Desde ahí, cada resultado hace avanzar el torneo hasta la final.",
+          "en": "The organizer defines the groups and where each qualifier goes in the next stage. From there, every result moves the tournament toward the final."
         }
       ],
       "visual": {
