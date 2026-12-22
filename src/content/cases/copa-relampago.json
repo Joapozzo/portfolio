@@ -7,20 +7,77 @@
       },
       "body": [
         {
-          "es": "Cada partido de un torneo deja trabajo: pasar la planilla, corregir la tabla, contar las fechas de los sancionados y ver quién juega contra quién en la próxima fase. Con varias categorías y sedes, un solo dato mal pasado arrastra errores a todo lo demás.",
-          "en": "Every tournament match leaves work behind: copying the match sheet, fixing the standings, counting suspensions and working out who plays whom in the next stage. With several categories and venues, one wrong entry spreads errors everywhere else."
+          "es": "Copa Relámpago organiza fútbol 7 en Córdoba desde 2016. La información existía, pero estaba repartida en cuatro herramientas que no se hablaban. Cada dato se copiaba a mano de una a otra, y ahí aparecían las demoras y los errores.",
+          "en": "Copa Relámpago has been running seven-a-side football in Córdoba since 2016. The information existed, but it was scattered across four tools that did not talk to each other. Every entry was copied by hand from one to the next, and that is where delays and mistakes crept in."
         }
-      ]
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "Papel",
+              "en": "Paper"
+            },
+            "items": [
+              {
+                "es": "Planilla de cada partido",
+                "en": "Match sheets"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "WhatsApp",
+              "en": "WhatsApp"
+            },
+            "items": [
+              {
+                "es": "Avisos y coordinación",
+                "en": "Notices and coordination"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Excel",
+              "en": "Excel"
+            },
+            "items": [
+              {
+                "es": "Planteles",
+                "en": "Squads"
+              },
+              {
+                "es": "Historial",
+                "en": "Match history"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "WordPress",
+              "en": "WordPress"
+            },
+            "items": [
+              {
+                "es": "Estadísticas cargadas a mano",
+                "en": "Stats entered by hand"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "title": {
-        "es": "Una tesis que salió a la cancha",
-        "en": "A thesis that made it to the pitch"
+        "es": "Primero, entender",
+        "en": "Understanding it first"
       },
       "body": [
         {
-          "es": "Copa Relámpago fue mi proyecto de tesis de Analista en Sistemas. Lo encaré como un trabajo de análisis completo, no solo como una app: relevamiento, requerimientos, diseño, desarrollo, pruebas de campo y capacitaciones. Hoy lo usa un torneo real.",
-          "en": "Copa Relámpago was my thesis project for my Systems Analyst degree. I treated it as a full analysis job, not just an app: discovery, requirements, design, development, field testing and training. Today a real tournament runs on it."
+          "es": "Fue mi proyecto final de Analista de Sistemas, con un cliente real que pidió el sistema. Antes de escribir código estudié cómo funcionaba el torneo, desde la oficina hasta el costado de la cancha.",
+          "en": "It was my final project as a Systems Analyst, for a real client who asked for the system. Before writing any code I studied how the tournament worked, from the office to the sideline."
         }
       ],
       "visual": {
@@ -28,12 +85,42 @@
         "steps": [
           {
             "title": {
-              "es": "Relevamiento",
-              "en": "Discovery"
+              "es": "Entrevistas",
+              "en": "Interviews"
             },
             "text": {
-              "es": "Cómo se organizaba el torneo.",
-              "en": "How the tournament was being run."
+              "es": "Con los dueños y organizadores del torneo.",
+              "en": "With the tournament’s owners and organizers."
+            }
+          },
+          {
+            "title": {
+              "es": "Documentos",
+              "en": "Documents"
+            },
+            "text": {
+              "es": "Años de planillas de Excel y el sitio anterior.",
+              "en": "Years of Excel files and the previous website."
+            }
+          },
+          {
+            "title": {
+              "es": "Observación",
+              "en": "Observation"
+            },
+            "text": {
+              "es": "Un día de partido: planillero, cobros y planillas en papel.",
+              "en": "A matchday: scorekeeper, payments and paper sheets."
+            }
+          },
+          {
+            "title": {
+              "es": "Diagnóstico",
+              "en": "Diagnosis"
+            },
+            "text": {
+              "es": "Datos dispersos, trabajo manual, nada en tiempo real y poco control.",
+              "en": "Scattered data, manual work, nothing in real time and little oversight."
             }
           },
           {
@@ -42,48 +129,8 @@
               "en": "Requirements"
             },
             "text": {
-              "es": "Qué tiene que hacer el sistema y para quién.",
-              "en": "What the system must do, and for whom."
-            }
-          },
-          {
-            "title": {
-              "es": "Diseño",
-              "en": "Design"
-            },
-            "text": {
-              "es": "Modelo de datos y pantallas por rol.",
-              "en": "Data model and screens for each role."
-            }
-          },
-          {
-            "title": {
-              "es": "Desarrollo",
-              "en": "Development"
-            },
-            "text": {
-              "es": "Frontend y backend.",
-              "en": "Frontend and backend."
-            }
-          },
-          {
-            "title": {
-              "es": "Pruebas de campo",
-              "en": "Field testing"
-            },
-            "text": {
-              "es": "El sistema, usado donde se juega.",
-              "en": "The system, used where the games happen."
-            }
-          },
-          {
-            "title": {
-              "es": "Capacitaciones",
-              "en": "Training"
-            },
-            "text": {
-              "es": "Enseñar a usarlo a quienes lo operan.",
-              "en": "Teaching the people who run it."
+              "es": "Qué necesita cada rol, módulo por módulo.",
+              "en": "What each role needs, module by module."
             }
           }
         ]
@@ -163,8 +210,8 @@
       },
       "body": [
         {
-          "es": "Reemplaza la planilla de papel y controla las reglas mientras se juega. Si el planillero se equivoca, borrar o corregir un gol también corrige el resultado y las estadísticas.",
-          "en": "It replaces the paper sheet and enforces the rules during the game. If the scorekeeper makes a mistake, deleting or fixing a goal also fixes the score and the stats."
+          "es": "La usa alguien parado al sol, con una mano ocupada y gente hablándole. Por eso se diseñó primero para el celular, con botones grandes y el cronómetro integrado. Si se equivoca, corregir un gol también corrige el resultado y las estadísticas.",
+          "en": "It is used by someone standing in the sun, with one hand busy and people talking to them. So it was designed for the phone first, with large buttons and a built-in timer. If they make a mistake, fixing a goal also fixes the score and the stats."
         }
       ],
       "visual": {
@@ -218,6 +265,63 @@
             "text": {
               "es": "Se actualiza el torneo y se descuentan las fechas cumplidas.",
               "en": "The tournament updates and served bans are counted down."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Que juegue quien dice ser",
+        "en": "Making sure players are who they say"
+      },
+      "body": [
+        {
+          "es": "Con la planilla en papel, cualquiera podía firmar por otro. El sistema suma cuatro controles de identidad, y el último lo hace una persona en la cancha.",
+          "en": "On paper, anyone could sign for someone else. The system adds four identity checks, and the last one is done by a person at the pitch."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Email",
+              "en": "Email"
+            },
+            "text": {
+              "es": "Se verifica antes de seguir con el registro.",
+              "en": "Verified before sign-up can continue."
+            }
+          },
+          {
+            "title": {
+              "es": "DNI",
+              "en": "National ID"
+            },
+            "text": {
+              "es": "Se escanea el código de barras y los datos quedan fijos.",
+              "en": "The barcode is scanned and the data is locked."
+            }
+          },
+          {
+            "title": {
+              "es": "Selfie",
+              "en": "Selfie"
+            },
+            "text": {
+              "es": "Se comprueba que haya un rostro.",
+              "en": "The system checks that there is a face."
+            }
+          },
+          {
+            "title": {
+              "es": "En la cancha",
+              "en": "At the pitch"
+            },
+            "text": {
+              "es": "El planillero compara documento, foto y persona al dar el dorsal.",
+              "en": "The scorekeeper compares ID, photo and person when assigning the shirt number."
             }
           }
         ]
@@ -423,13 +527,90 @@
     },
     {
       "title": {
+        "es": "Trabaja aunque nadie mire",
+        "en": "Working when nobody is watching"
+      },
+      "body": [
+        {
+          "es": "Un torneo no puede quedarse sin sistema un sábado. Si una versión nueva falla, la anterior vuelve sola y llega una alerta.",
+          "en": "A tournament cannot lose its system on a Saturday. If a new version fails, the previous one comes back on its own and an alert goes out."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "Tareas programadas",
+              "en": "Scheduled jobs"
+            },
+            "items": [
+              {
+                "es": "Vencimiento de fichas médicas",
+                "en": "Medical record expiry"
+              },
+              {
+                "es": "Recordatorios a planilleros",
+                "en": "Scorekeeper reminders"
+              },
+              {
+                "es": "Cierre de partidos pendientes",
+                "en": "Closing pending matches"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Publicación",
+              "en": "Releases"
+            },
+            "items": [
+              {
+                "es": "Entornos de prueba separados",
+                "en": "Separate test environments"
+              },
+              {
+                "es": "Control de salud",
+                "en": "Health check"
+              },
+              {
+                "es": "Vuelta atrás automática",
+                "en": "Automatic rollback"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Respaldo",
+              "en": "Backups"
+            },
+            "items": [
+              {
+                "es": "Copia diaria",
+                "en": "Daily copy"
+              },
+              {
+                "es": "Cifrada",
+                "en": "Encrypted"
+              },
+              {
+                "es": "Guardada fuera del servidor",
+                "en": "Stored off the server"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": {
         "es": "La arquitectura",
         "en": "The architecture"
       },
       "body": [
         {
-          "es": "PostgreSQL es la única fuente de verdad. Redis acelera las tablas más consultadas, Socket.IO lleva los cambios en vivo y cada servicio externo resuelve una sola cosa.",
-          "en": "PostgreSQL is the single source of truth. Redis speeds up the most visited standings, Socket.IO delivers live changes, and each external service does one job."
+          "es": "Son 16 módulos, 68 grupos de rutas y más de 100 entidades en el modelo de datos. PostgreSQL es la única fuente de verdad, Redis acelera lo más consultado y Socket.IO lleva los cambios en vivo.",
+          "en": "It has 16 modules, 68 route groups and more than 100 entities in the data model. PostgreSQL is the single source of truth, Redis speeds up the most visited data and Socket.IO delivers live changes."
         }
       ],
       "visual": {
@@ -521,6 +702,18 @@
           }
         ]
       }
+    },
+    {
+      "title": {
+        "es": "El resultado",
+        "en": "The outcome"
+      },
+      "body": [
+        {
+          "es": "En dos ediciones se digitalizaron 286 partidos y se dejaron de imprimir 572 hojas. La organización avaló el trabajo por escrito, y la misma plataforma hoy también funciona en UCFA.",
+          "en": "Over two editions, 286 matches went digital and 572 sheets of paper were never printed. The organization endorsed the work in writing, and the same platform now runs UCFA too."
+        }
+      ]
     },
     {
       "title": {

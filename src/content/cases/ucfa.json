@@ -273,8 +273,8 @@
       },
       "body": [
         {
-          "es": "UCFA y Copa Relámpago corren sobre la misma base de código. Cada liga tiene su marca, su dominio y sus datos, y activa solo las funciones que necesita. Una mejora llega a las dos sin mantener dos sistemas.",
-          "en": "UCFA and Copa Relámpago run on the same codebase. Each league has its own brand, domain and data, and turns on only the features it needs. An improvement reaches both without maintaining two systems."
+          "es": "UCFA y Copa Relámpago corren sobre la misma base de código. Cada liga tiene su marca, su dominio y su propia base de datos, y activa solo las funciones que necesita. Una mejora llega a las dos sin mantener dos sistemas.",
+          "en": "UCFA and Copa Relámpago run on the same codebase. Each league has its own brand, domain and database, and turns on only the features it needs. An improvement reaches both without maintaining two systems."
         }
       ],
       "visual": {

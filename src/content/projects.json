@@ -80,6 +80,13 @@
     },
     "facts": [
       {
+        "value": "1061",
+        "label": {
+          "es": "partidos en seis meses",
+          "en": "matches in six months"
+        }
+      },
+      {
         "value": "98",
         "label": {
           "es": "equipos cargados",
@@ -91,13 +98,6 @@
         "label": {
           "es": "módulos",
           "en": "modules"
-        }
-      },
-      {
-        "value": "2",
-        "label": {
-          "es": "ligas en la misma plataforma",
-          "en": "leagues on one platform"
         }
       }
     ],
@@ -165,6 +165,13 @@
     },
     "facts": [
       {
+        "value": "286",
+        "label": {
+          "es": "partidos digitalizados",
+          "en": "matches digitized"
+        }
+      },
+      {
         "value": "65",
         "label": {
           "es": "equipos cargados",
@@ -172,17 +179,10 @@
         }
       },
       {
-        "value": "228",
+        "value": "572",
         "label": {
-          "es": "endpoints en la API",
-          "en": "API endpoints"
-        }
-      },
-      {
-        "value": "6",
-        "label": {
-          "es": "controles por cada pase",
-          "en": "checks per transfer"
+          "es": "hojas de papel menos",
+          "en": "fewer paper sheets"
         }
       }
     ],
