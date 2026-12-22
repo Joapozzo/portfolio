@@ -20,6 +20,7 @@ pnpm preview
 | `pnpm test`      | Tests unitarios y validación del contenido                         |
 | `pnpm test:e2e`  | Playwright sobre el sitio compilado, con axe                       |
 | `pnpm og`        | Regenera `public/og.png`, la imagen que se ve al compartir el link |
+| `pnpm cv`        | Regenera los CV en PDF de `public/` desde `cv.json`                |
 
 ## Editar el contenido
 
@@ -28,6 +29,7 @@ Todos los textos y datos están en `src/content/*.json`. No hace falta tocar com
 - **Sumar un proyecto:** agregá una entrada en `projects.json` y sus capturas en `src/assets/projects/<slug>/`. Aparece en la home y se genera `/proyectos/<slug>/`. El orden del archivo es el orden en pantalla.
 - **Destacarlo como caso:** `featured: true` y una `tagline` corta.
 - **Contar un proyecto:** la historia va en `cases/<slug>.json`, en capítulos. Cada capítulo puede sumar un gráfico: `flow` (pasos), `layers` (grupos), `matrix` (tabla de sí o no), `schedule`, `bars`, `parts` o `image`.
+- **CV:** los textos propios del CV están en `cv.json`. Fechas, puestos y formación salen de los mismos archivos que el sitio. Después de editar, correr `pnpm cv`.
 - **Datos grandes:** `facts` en `projects.json`, hasta tres.
 - **Textos de interfaz** (botones, títulos de sección): `src/i18n/ui.ts`.
 

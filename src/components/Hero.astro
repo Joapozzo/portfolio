@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '@/content/schemas';
 import { getProfile } from '@/lib/content';
-import { useLocale } from '@/lib/page';
+import { cvPath, useLocale } from '@/lib/page';
 import ExternalLink from './ExternalLink.astro';
 
 interface Props {
@@ -40,7 +40,10 @@ const profile = await getProfile();
         >
           {ui.viewProjects}
         </a>
-        <a href="#contacto" class="button hover:bg-ink hover:text-paper">
+        <a href={cvPath(locale)} download class="button hover:bg-ink hover:text-paper">
+          {ui.downloadCv}
+        </a>
+        <a href="#contacto" class="button hover:bg-ink hover:text-paper max-sm:hidden">
           {ui.contactMe}
         </a>
       </div>

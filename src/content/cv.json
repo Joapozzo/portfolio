@@ -1,0 +1,159 @@
+{
+  "summary": {
+    "es": "Frontend Developer especializado en React, Next.js y TypeScript. Desde 2022 desarrollo productos web, del diseño de la interfaz a la puesta online. También construí plataformas completas, con su API, su base de datos y su infraestructura.",
+    "en": "Frontend Developer specialized in React, Next.js and TypeScript. Since 2022 I have built web products, from interface design to launch. I have also built complete platforms, including their API, database and infrastructure."
+  },
+  "experience": [
+    {
+      "id": "loopin",
+      "highlights": [
+        {
+          "es": "Responsable del frontend de una app de fidelización que usan 500 comercios, en un equipo de 10 personas.",
+          "en": "In charge of the frontend of a loyalty app used by 500 local shops, in a team of 10."
+        },
+        {
+          "es": "Prototipo las interfaces en Figma y las desarrollo con Next.js, TypeScript y Tailwind CSS.",
+          "en": "Prototype interfaces in Figma and build them with Next.js, TypeScript and Tailwind CSS."
+        },
+        {
+          "es": "Participo en la definición funcional y técnica del producto.",
+          "en": "Take part in functional and technical product decisions."
+        }
+      ]
+    },
+    {
+      "id": "gentio",
+      "highlights": [
+        {
+          "es": "Diseño y desarrollo sitios corporativos y landings para los clientes de la agencia, del relevamiento a la publicación.",
+          "en": "Design and build corporate websites and landing pages for the agency’s clients, from requirements to launch."
+        },
+        {
+          "es": "Desarrollé en dupla Maxshop, una tienda online con panel, pagos con Mercado Pago y envíos con Andreani.",
+          "en": "Built Maxshop in a two-person team: an online store with admin panel, Mercado Pago and Andreani shipping."
+        },
+        {
+          "es": "Participé en automatizar la carga de su catálogo desde un sistema sin API, por FTP y archivos DBF.",
+          "en": "Took part in automating its catalog sync from a legacy system with no API, using FTP and DBF files."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": {
+        "es": "Copa Relámpago y UCFA",
+        "en": "Copa Relámpago and UCFA"
+      },
+      "url": "https://coparelampago.com/",
+      "stack": "Next.js, TypeScript, Node.js, PostgreSQL, Prisma, Redis, Socket.IO",
+      "highlights": [
+        {
+          "es": "Plataforma que automatiza torneos de fútbol: planilla digital, mercado de pases, sanciones y tablas. Es mi tesis y la hice entera, del relevamiento a la puesta en marcha.",
+          "en": "Platform that automates football tournaments: digital match sheets, transfers, suspensions and standings. It is my thesis and I built all of it, from requirements to launch."
+        },
+        {
+          "es": "Hoy la usan dos ligas: 286 partidos digitalizados en Copa Relámpago y 1061 en seis meses en UCFA.",
+          "en": "Two leagues use it today: 286 matches digitized at Copa Relámpago and 1061 in six months at UCFA."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "mate+2",
+        "en": "mate+2"
+      },
+      "url": "https://matemas2.com.ar/",
+      "stack": "Next.js, TypeScript, Cloudflare Workers, D1, Drizzle, Playwright",
+      "highlights": [
+        {
+          "es": "Tienda online con pagos, reserva de stock y panel con seis roles. La hice solo.",
+          "en": "Online store with payments, stock reservation and an admin panel with six roles. Built on my own."
+        },
+        {
+          "es": "Medí la primera versión y cambié la arquitectura: de 162 a 257 ms de CPU por solicitud a menos de 4 ms en el 99 %.",
+          "en": "Measured the first version and changed the architecture: from 162 to 257 ms of CPU per request to under 4 ms for 99%."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Altiplano Experience",
+        "en": "Altiplano Experience"
+      },
+      "url": "https://altiplanoexperience.com/",
+      "stack": "Next.js, TypeScript, Node.js, PostgreSQL, Prisma, Vitest",
+      "highlights": [
+        {
+          "es": "Plataforma de expediciones con control de cupos, pagos en dos partes y datos médicos cifrados. API de 121 endpoints y 59 tests automáticos.",
+          "en": "Expedition platform with availability control, two-part payments and encrypted medical data. API with 121 endpoints and 59 automated tests."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Grupo Natural Design",
+        "en": "Grupo Natural Design"
+      },
+      "url": "https://gruponaturaldesign-sigma.vercel.app/",
+      "stack": "Next.js, TypeScript, Express, MySQL, Prisma",
+      "highlights": [
+        {
+          "es": "Versión original de un ecommerce de uniformes, con el catálogo sincronizado desde el ERP de la empresa.",
+          "en": "Original version of a uniform store, with its catalog synced from the company’s ERP."
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "label": {
+        "es": "Frontend",
+        "en": "Frontend"
+      },
+      "items": "React, Next.js, Astro, TypeScript, JavaScript, Tailwind CSS, React Query"
+    },
+    {
+      "label": {
+        "es": "Backend",
+        "en": "Backend"
+      },
+      "items": "Node.js, Express, Socket.IO, Zod"
+    },
+    {
+      "label": {
+        "es": "Bases de datos",
+        "en": "Databases"
+      },
+      "items": "PostgreSQL, MySQL, MongoDB, Prisma, Drizzle, Redis, Firebase"
+    },
+    {
+      "label": {
+        "es": "Infraestructura",
+        "en": "Infrastructure"
+      },
+      "items": "Cloudflare, Docker, Linux, VPS, PM2, GitHub Actions"
+    },
+    {
+      "label": {
+        "es": "Calidad",
+        "en": "Quality"
+      },
+      "items": "Vitest, Playwright, Sentry"
+    },
+    {
+      "label": {
+        "es": "Diseño",
+        "en": "Design"
+      },
+      "items": "Figma, Adobe Illustrator, Adobe Photoshop"
+    },
+    {
+      "label": {
+        "es": "IA",
+        "en": "AI"
+      },
+      "items": "Claude, Cursor, GPT"
+    }
+  ]
+}

@@ -16,3 +16,6 @@ export function useLocale(locale: Locale) {
     path: (path: string) => localizePath(path, locale, site.defaultLocale),
   };
 }
+
+/** PDF que genera `pnpm cv`. */
+export const cvPath = (locale: Locale) => `/cv-joaquin-pozzo-${locale}.pdf`;

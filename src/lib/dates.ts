@@ -1,6 +1,6 @@
 import type { Locale } from '@/content/schemas';
 
-/** "2025-05" → "mayo de 2025"; "2022" → "2022". */
+/** "2025-03" → "marzo de 2025"; "2022" → "2022". */
 export function formatPartialDate(value: string, locale: Locale): string {
   const [year, month] = value.split('-').map(Number);
   if (!year || !month) return value;
