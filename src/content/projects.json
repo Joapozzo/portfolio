@@ -252,9 +252,9 @@
     "scene": "track",
     "demoUrl": "https://gruponaturaldesign-sigma.vercel.app/",
     "screens": {
-      "mac": ["../assets/projects/gnd/mac-1.webp", "../assets/projects/gnd/mac-2.webp"],
-      "ipad": ["../assets/projects/gnd/ipad-1.webp", "../assets/projects/gnd/ipad-2.webp"],
-      "iphone": ["../assets/projects/gnd/iphone-1.webp", "../assets/projects/gnd/iphone-2.webp"]
+      "mac": ["../assets/projects/gnd/mac.webp"],
+      "ipad": ["../assets/projects/gnd/ipad.webp"],
+      "iphone": ["../assets/projects/gnd/iphone.webp"]
     },
     "stack": ["nextjs", "typescript", "nodejs", "mysql", "prisma", "tailwind", "express"],
     "highlights": [
@@ -420,9 +420,9 @@
     "scene": "iso",
     "demoUrl": "https://mglqh.vercel.app/",
     "screens": {
-      "mac": ["../assets/projects/mglqh/mac-1.webp", "../assets/projects/mglqh/mac-2.webp"],
-      "ipad": ["../assets/projects/mglqh/ipad-1.webp", "../assets/projects/mglqh/ipad-2.webp"],
-      "iphone": ["../assets/projects/mglqh/iphone-1.webp", "../assets/projects/mglqh/iphone-2.webp"]
+      "mac": ["../assets/projects/mglqh/mac.webp"],
+      "ipad": ["../assets/projects/mglqh/ipad.webp"],
+      "iphone": ["../assets/projects/mglqh/iphone.webp"]
     },
     "stack": ["nextjs", "typescript"]
   },
@@ -502,18 +502,9 @@
     "scene": "iso",
     "demoUrl": "https://www.sommierworld.com/",
     "screens": {
-      "mac": [
-        "../assets/projects/sommier-world/mac-1.webp",
-        "../assets/projects/sommier-world/mac-2.webp"
-      ],
-      "ipad": [
-        "../assets/projects/sommier-world/ipad-1.webp",
-        "../assets/projects/sommier-world/ipad-2.webp"
-      ],
-      "iphone": [
-        "../assets/projects/sommier-world/iphone-1.webp",
-        "../assets/projects/sommier-world/iphone-2.webp"
-      ]
+      "mac": ["../assets/projects/sommier-world/mac.webp"],
+      "ipad": ["../assets/projects/sommier-world/ipad.webp"],
+      "iphone": ["../assets/projects/sommier-world/iphone.webp"]
     },
     "stack": ["nextjs", "typescript"]
   }
