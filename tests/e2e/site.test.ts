@@ -16,6 +16,7 @@ const pages = [
   '/en/',
   '/en/proyectos/copa-relampago/',
   '/proyectos/maxshop/',
+  '/proyectos/mate-mas-2/',
   '/404/',
 ];
 

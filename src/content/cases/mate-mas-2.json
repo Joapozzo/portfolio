@@ -1,0 +1,437 @@
+{
+  "chapters": [
+    {
+      "title": {
+        "es": "El problema",
+        "en": "The problem"
+      },
+      "body": [
+        {
+          "es": "Un comercio que recién arranca necesita una tienda completa, pero no debería pagar un servidor encendido todo el mes para vender 18 productos. El objetivo fue que todo entrara en el plan gratuito de Cloudflare, que da 10 milisegundos de procesador por pedido.",
+          "en": "A business that is just starting needs a complete store, but shouldn’t pay for a server running all month to sell 18 products. The goal was to fit everything in Cloudflare’s free plan, which allows 10 milliseconds of CPU per request."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Antes de escribir código",
+        "en": "Before writing code"
+      },
+      "body": [
+        {
+          "es": "Revisé módulo por módulo dos ecommerce anteriores y separé qué convenía reutilizar, qué reescribir y qué dejar afuera. Con eso definí el alcance. Cada decisión de arquitectura quedó escrita con su motivo, y hoy son 16.",
+          "en": "I went through two earlier e-commerce projects module by module and sorted what to reuse, what to rewrite and what to leave out. That set the scope. Every architecture decision is written down with its reason, 16 so far."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Analizar",
+              "en": "Analyze"
+            },
+            "text": {
+              "es": "Dos tiendas anteriores, módulo por módulo.",
+              "en": "Two earlier stores, module by module."
+            }
+          },
+          {
+            "title": {
+              "es": "Elegir",
+              "en": "Choose"
+            },
+            "text": {
+              "es": "Qué se reutiliza, qué se reescribe y qué no va.",
+              "en": "What to reuse, rewrite or drop."
+            }
+          },
+          {
+            "title": {
+              "es": "Decidir",
+              "en": "Decide"
+            },
+            "text": {
+              "es": "Cada decisión, escrita con su motivo.",
+              "en": "Every decision written down with its reason."
+            }
+          },
+          {
+            "title": {
+              "es": "Medir",
+              "en": "Measure"
+            },
+            "text": {
+              "es": "Una prueba real antes de seguir.",
+              "en": "A real test before moving on."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Medir y cambiar de rumbo",
+        "en": "Measure, then change course"
+      },
+      "body": [
+        {
+          "es": "La primera versión armaba las páginas con Next.js en el servidor. Funcionaba, pero cada pedido dinámico usaba entre 162 y 257 milisegundos de procesador, muy por encima del límite. En vez de pagar un plan mayor, cambié la arquitectura. La tienda pasó a ser estática y la API, un Worker liviano hecho a medida.",
+          "en": "The first version rendered pages with Next.js on the server. It worked, but each dynamic request used between 162 and 257 milliseconds of CPU, far over the limit. Instead of paying for a bigger plan, I changed the architecture. The store became static and the API a small custom Worker."
+        },
+        {
+          "es": "El código del servidor bajó de 6105 a 830 KB. La mudanza se hizo por etapas, con tests sobre las respuestas y una vuelta atrás ensayada. En la última medición, sobre el entorno de pruebas, el 99 % de los pedidos usó menos de 4 milisegundos.",
+          "en": "The server bundle went from 6105 to 830 KB. The move was done in stages, with tests on the responses and a rehearsed rollback. In the latest measurement, on the staging environment, 99% of requests used less than 4 milliseconds."
+        }
+      ],
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": {
+              "es": "Next.js en el servidor",
+              "en": "Next.js on the server"
+            },
+            "value": 257
+          },
+          {
+            "label": {
+              "es": "Límite del plan gratuito",
+              "en": "Free plan limit"
+            },
+            "value": 10
+          },
+          {
+            "label": {
+              "es": "Worker propio",
+              "en": "Custom Worker"
+            },
+            "value": 6
+          }
+        ],
+        "caption": {
+          "es": "Milisegundos de procesador por pedido, en el peor caso de cada medición.",
+          "en": "Milliseconds of CPU per request, worst case of each measurement."
+        }
+      }
+    },
+    {
+      "title": {
+        "es": "La infraestructura",
+        "en": "The infrastructure"
+      },
+      "body": [
+        {
+          "es": "Todo corre en la red de Cloudflare. Las páginas se entregan como archivos desde el nodo más cercano, así que recorrer la tienda no ejecuta nada en el servidor. El Worker trabaja solo cuando hace falta: un pedido, un pago o el panel.",
+          "en": "Everything runs on Cloudflare’s network. Pages are served as files from the nearest location, so browsing the store runs nothing on the server. The Worker only works when needed: an order, a payment or the admin panel."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "Tienda",
+              "en": "Store"
+            },
+            "items": [
+              {
+                "es": "Next.js exportado",
+                "en": "Exported Next.js"
+              },
+              {
+                "es": "Archivos en la red de Cloudflare",
+                "en": "Files on Cloudflare’s network"
+              },
+              {
+                "es": "Imágenes WebP",
+                "en": "WebP images"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "API",
+              "en": "API"
+            },
+            "items": [
+              {
+                "es": "Worker en TypeScript",
+                "en": "TypeScript Worker"
+              },
+              {
+                "es": "Validación con Zod",
+                "en": "Zod validation"
+              },
+              {
+                "es": "Tarea automática cada 10 minutos",
+                "en": "Automatic job every 10 minutes"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Datos",
+              "en": "Data"
+            },
+            "items": [
+              {
+                "es": "Base D1 con Drizzle",
+                "en": "D1 database with Drizzle"
+              },
+              {
+                "es": "Archivos en R2",
+                "en": "Files in R2"
+              },
+              {
+                "es": "Respaldos cifrados",
+                "en": "Encrypted backups"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Protección",
+              "en": "Protection"
+            },
+            "items": [
+              {
+                "es": "Firewall",
+                "en": "Firewall"
+              },
+              {
+                "es": "Turnstile contra bots",
+                "en": "Turnstile against bots"
+              },
+              {
+                "es": "Access para el panel",
+                "en": "Access for the admin panel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Una compra que no se rompe",
+        "en": "A checkout that holds up"
+      },
+      "body": [
+        {
+          "es": "El carrito guarda qué se eligió y cuánto, nunca el precio. El servidor vuelve a calcular todo y avisa si algo cambió. Un doble clic no genera dos pedidos, y si el importe del pago no coincide, el pedido queda en revisión para que lo vea una persona.",
+          "en": "The cart stores what was chosen and how many, never the price. The server recalculates everything and warns if something changed. A double click doesn’t create two orders, and if the payment amount doesn’t match, the order is held for a person to review."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Cotiza",
+              "en": "Quote"
+            },
+            "text": {
+              "es": "El servidor confirma precio y stock.",
+              "en": "The server confirms price and stock."
+            }
+          },
+          {
+            "title": {
+              "es": "Reserva",
+              "en": "Reserve"
+            },
+            "text": {
+              "es": "Las unidades quedan apartadas 60 minutos.",
+              "en": "Units are held for 60 minutes."
+            }
+          },
+          {
+            "title": {
+              "es": "Paga",
+              "en": "Pay"
+            },
+            "text": {
+              "es": "En Mercado Pago.",
+              "en": "On Mercado Pago."
+            }
+          },
+          {
+            "title": {
+              "es": "Verifica",
+              "en": "Verify"
+            },
+            "text": {
+              "es": "Se controla la firma del aviso y se consulta el pago.",
+              "en": "The notice signature is checked and the payment looked up."
+            }
+          },
+          {
+            "title": {
+              "es": "Confirma",
+              "en": "Confirm"
+            },
+            "text": {
+              "es": "El pedido pasa a preparación.",
+              "en": "The order moves to fulfillment."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "El comercio maneja su tienda",
+        "en": "The business runs its store"
+      },
+      "body": [
+        {
+          "es": "El panel cubre catálogo, stock, pedidos, clientes, envíos y devoluciones. Hay seis roles, para que quien prepara paquetes no pueda cambiar precios, y cada acción queda registrada.",
+          "en": "The admin panel covers catalog, stock, orders, customers, shipping and returns. There are six roles, so whoever packs orders can’t change prices, and every action is logged."
+        },
+        {
+          "es": "Como la tienda es estática, los cambios del catálogo no salen de a uno. Se preparan juntos en una versión nueva, que el comercio revisa antes de hacerla visible.",
+          "en": "Since the store is static, catalog changes don’t go out one by one. They are prepared together as a new version, which the business reviews before making it visible."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Edita",
+              "en": "Edit"
+            },
+            "text": {
+              "es": "Productos, precios y fotos en el panel.",
+              "en": "Products, prices and photos in the panel."
+            }
+          },
+          {
+            "title": {
+              "es": "Prepara",
+              "en": "Prepare"
+            },
+            "text": {
+              "es": "Se genera una versión cerrada del catálogo.",
+              "en": "A closed version of the catalog is generated."
+            }
+          },
+          {
+            "title": {
+              "es": "Revisa",
+              "en": "Review"
+            },
+            "text": {
+              "es": "Se ve qué se agrega, qué cambia y qué se quita.",
+              "en": "It shows what is added, changed and removed."
+            }
+          },
+          {
+            "title": {
+              "es": "Publica",
+              "en": "Publish"
+            },
+            "text": {
+              "es": "La versión nueva pasa a la tienda.",
+              "en": "The new version goes live."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Controles antes de publicar",
+        "en": "Checks before release"
+      },
+      "body": [
+        {
+          "es": "Un solo comando revisa todo antes de salir. También cuida el costo: avisa al llegar a la mitad del plan gratuito y frena la publicación al 70 %.",
+          "en": "A single command checks everything before release. It also watches the cost: it warns at half of the free plan and blocks the release at 70%."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "Código",
+              "en": "Code"
+            },
+            "items": [
+              {
+                "es": "Estilo y tipos",
+                "en": "Lint and types"
+              },
+              {
+                "es": "Tests unitarios",
+                "en": "Unit tests"
+              },
+              {
+                "es": "Revisión de dependencias",
+                "en": "Dependency audit"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Compra",
+              "en": "Checkout"
+            },
+            "items": [
+              {
+                "es": "Recorridos en escritorio y celular con Playwright",
+                "en": "Desktop and mobile journeys with Playwright"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Operación",
+              "en": "Operations"
+            },
+            "items": [
+              {
+                "es": "Respaldo cifrado",
+                "en": "Encrypted backup"
+              },
+              {
+                "es": "Presupuesto de uso",
+                "en": "Usage budget"
+              },
+              {
+                "es": "Local, pruebas y producción separados",
+                "en": "Separate local, staging and production"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "También enseña a cebar",
+        "en": "It also teaches you to brew"
+      },
+      "body": [
+        {
+          "es": "La tienda no es solo una grilla. Una guía ilustrada explica en cinco pasos cómo cebar un mate, y el catálogo se puede recorrer por momento: en casa, en la ruta o para regalar.",
+          "en": "The store is more than a grid. An illustrated guide explains how to brew mate in five steps, and the catalog can be browsed by moment: at home, on the road or as a gift."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Mi parte",
+        "en": "My role"
+      },
+      "body": [
+        {
+          "es": "Hice el análisis, el diseño de la arquitectura, la tienda, la API, el panel y la infraestructura.",
+          "en": "I did the analysis, the architecture, the store, the API, the admin panel and the infrastructure."
+        }
+      ]
+    }
+  ]
+}

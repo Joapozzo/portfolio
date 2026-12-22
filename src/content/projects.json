@@ -64,6 +64,87 @@
     ]
   },
   {
+    "slug": "mate-mas-2",
+    "title": "mate+2",
+    "description": {
+      "es": "Tienda online de mates, materas, termos y bombillas, con pagos y panel de gestión, sobre la red de Cloudflare.",
+      "en": "Online store for mates, carriers, thermoses and straws, with payments and an admin panel, on Cloudflare’s network."
+    },
+    "tagline": {
+      "es": "Una tienda sin servidor que mantener.",
+      "en": "A store with no server to maintain."
+    },
+    "summary": {
+      "es": "Medí la primera versión, vi que no entraba en el presupuesto y cambié la arquitectura. Navegar ya no ejecuta código en el servidor.",
+      "en": "I measured the first version, saw it didn’t fit the budget and changed the architecture. Browsing no longer runs any server code."
+    },
+    "category": "ecommerce",
+    "role": "fullstack",
+    "featured": true,
+    "facts": [
+      {
+        "value": "4 ms",
+        "label": {
+          "es": "de CPU en el 99 % de los pedidos",
+          "en": "of CPU for 99% of requests"
+        }
+      },
+      {
+        "value": "7×",
+        "label": {
+          "es": "más liviano el código del servidor",
+          "en": "lighter server code"
+        }
+      },
+      {
+        "value": "89",
+        "label": {
+          "es": "tests automáticos",
+          "en": "automated tests"
+        }
+      }
+    ],
+    "tone": {
+      "background": "#7a3422",
+      "foreground": "#fff3ea"
+    },
+    "scene": "lead",
+    "demoUrl": "https://matemas2.com.ar/",
+    "screens": {
+      "mac": ["../assets/projects/mate-mas-2/mac.webp"],
+      "ipad": ["../assets/projects/mate-mas-2/ipad.webp"],
+      "iphone": ["../assets/projects/mate-mas-2/iphone.webp"]
+    },
+    "stack": [
+      "nextjs",
+      "react",
+      "typescript",
+      "cloudflare",
+      "drizzle",
+      "zod",
+      "mercadopago",
+      "vitest"
+    ],
+    "highlights": [
+      {
+        "es": "Tienda exportada como archivos estáticos y API propia en Cloudflare Workers.",
+        "en": "Store exported as static files, with its own API on Cloudflare Workers."
+      },
+      {
+        "es": "Compra con reserva de stock, precio confirmado por el servidor y Mercado Pago.",
+        "en": "Checkout with stock reservation, server-confirmed prices and Mercado Pago."
+      },
+      {
+        "es": "Panel con seis roles, pedidos, stock, devoluciones y registro de cambios.",
+        "en": "Admin panel with six roles, orders, stock, returns and a change log."
+      },
+      {
+        "es": "Publicación del catálogo por versiones, con revisión previa de los cambios.",
+        "en": "Versioned catalog publishing, with a review of the changes first."
+      }
+    ]
+  },
+  {
     "slug": "ucfa",
     "title": "UCFA",
     "description": {
