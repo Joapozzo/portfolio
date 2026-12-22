@@ -99,10 +99,8 @@
 }
 
 .layers > div {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 0.6rem;
-  align-items: center;
   padding-block: 1.1rem;
 }
 
@@ -118,11 +116,13 @@
   border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
 }
 
-.layers dt {
-  flex: 0 0 100%;
+.layers ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
-.layers dd {
+.layers li {
   padding: 0.5rem 1rem;
   border-radius: 99px;
   background: var(--fg);
@@ -131,8 +131,9 @@
 }
 
 @media (min-width: 768px) {
-  .layers dt {
-    flex-basis: 14rem;
+  .layers > div {
+    grid-template-columns: 14rem 1fr;
+    align-items: baseline;
   }
 }
 
@@ -208,11 +209,11 @@
   height: clamp(2.25rem, 5vw, 4rem);
   border-radius: 0.6rem;
   background: var(--fg);
-  transform-origin: 0 50%;
 }
 
+/* Se recorta en lugar de escalar: con `scaleX` las esquinas se deforman y dejan píxeles sueltos. */
 .motion .bar {
-  transform: scaleX(clamp(0.04, var(--p, 0) * 1.1, 1));
+  clip-path: inset(0 calc(100% - clamp(4%, var(--p, 0) * 110%, 100%)) 0 0 round 0.6rem);
 }
 
 .parts {

@@ -33,9 +33,13 @@ const max = visual.type === 'bars' ? Math.max(...visual.items.map(({ value }) =>
       {visual.rows.map((row) => (
         <div>
           <dt class="text-lg font-semibold lg:text-xl">{t(row.label)}</dt>
-          {row.items.map((item) => (
-            <dd>{t(item)}</dd>
-          ))}
+          <dd>
+            <ul>
+              {row.items.map((item) => (
+                <li>{t(item)}</li>
+              ))}
+            </ul>
+          </dd>
         </div>
       ))}
     </dl>
