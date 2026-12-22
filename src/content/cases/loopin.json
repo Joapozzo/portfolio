@@ -237,8 +237,8 @@
       },
       "body": [
         {
-          "es": "Desarrollo la interfaz con Next.js, TypeScript y Tailwind, y participo en las decisiones de frontend junto al equipo.",
-          "en": "I build the interface with Next.js, TypeScript and Tailwind, and take part in frontend decisions with the team."
+          "es": "Soy el único responsable del frontend, dentro de un equipo de 10 personas. Prototipo la interfaz en Figma, la desarrollo con Next.js, TypeScript y Tailwind, y participo en la definición del producto.",
+          "en": "I’m the only frontend developer in a team of 10. I prototype the interface in Figma, build it with Next.js, TypeScript and Tailwind, and take part in product decisions."
         }
       ]
     }

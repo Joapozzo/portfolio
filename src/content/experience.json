@@ -15,12 +15,12 @@
     "endDate": null,
     "highlights": [
       {
-        "es": "Desarrollo la interfaz de la app con Next.js, TypeScript y Tailwind, en un equipo de 10 personas.",
-        "en": "I build the app’s interface with Next.js, TypeScript and Tailwind, in a team of 10."
+        "es": "Soy el único responsable del frontend, en un equipo de 10 personas. Lo desarrollo con Next.js, TypeScript y Tailwind.",
+        "en": "I’m the only frontend developer in a team of 10. I build the app’s interface with Next.js, TypeScript and Tailwind."
       },
       {
-        "es": "Participo en las decisiones de frontend.",
-        "en": "I take part in frontend decisions."
+        "es": "Participo en la definición funcional y técnica del producto.",
+        "en": "I take part in functional and technical product decisions."
       }
     ],
     "projectSlugs": ["loopin"]
