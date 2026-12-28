@@ -1,0 +1,205 @@
+/*
+ * Pantalla de carga: «JP.» aparece al centro, se abre al nombre completo y vuela al navbar mientras
+ * entra la página. Solo corre con `.intro-on`, que HeadScript agrega antes del primer render. Todo
+ * termina en la pose normal, así que no hay nada que limpiar.
+ */
+:root {
+  --intro: 2300ms;
+  /* Momento en que el logo despega y la página empieza a entrar. */
+  --intro-out: 1400ms;
+  /* En celular el logo cruza la fila del menú: los links esperan a que pase. */
+  --intro-nav: 620ms;
+}
+
+.intro {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* El telón va debajo del navbar y sube junto con el logo, que siempre queda sobre el fondo liso. */
+.intro::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: var(--paper);
+}
+
+.intro-mark {
+  /* Centro vertical del logo en el navbar. */
+  --logo-y: 1.96875rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  transform-origin: 0 50%;
+}
+
+.intro-mark .monogram {
+  font-size: var(--intro-size);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --intro-nav: 150ms;
+  }
+
+  .intro-mark {
+    --logo-y: 2.21875rem;
+  }
+}
+
+.intro-on {
+  & .intro {
+    animation: intro-show var(--intro);
+  }
+
+  & .intro::before {
+    animation: intro-curtain 760ms var(--intro-out) cubic-bezier(0.65, 0, 0.2, 1) both;
+  }
+
+  & .intro-mark {
+    animation: intro-travel var(--intro) both;
+  }
+
+  & .intro-mark .monogram-letter {
+    animation: intro-letter 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+    &:nth-of-type(3) {
+      animation-delay: 80ms;
+    }
+  }
+
+  & .intro-mark .monogram-dot {
+    animation: intro-dot 450ms 260ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  & .intro-mark .monogram-rest {
+    animation: intro-name var(--intro);
+  }
+
+  /* El logo real espera a que llegue el de la carga. */
+  & .monogram-link {
+    animation: intro-wait calc(var(--intro) - 120ms);
+  }
+
+  & .site-header :is(li, [hreflang], [data-theme-toggle]) {
+    animation: intro-drop 700ms calc(var(--intro-out) + var(--intro-nav) + var(--i, 0) * 50ms)
+      cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  & .site-header li:nth-child(2) {
+    --i: 1;
+  }
+
+  & .site-header li:nth-child(3) {
+    --i: 2;
+  }
+
+  & .site-header li:nth-child(4) {
+    --i: 3;
+  }
+
+  & .site-header [hreflang] {
+    --i: 4;
+  }
+
+  & .site-header [data-theme-toggle] {
+    --i: 5;
+  }
+
+  & :is(.hero-pin, article > .toned > header) > * {
+    animation: intro-rise 1000ms var(--intro-out) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  & :is(.hero-pin, article > .toned > header) > :last-child {
+    animation-delay: calc(var(--intro-out) + 120ms);
+  }
+}
+
+@keyframes intro-show {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes intro-curtain {
+  to {
+    transform: translateY(calc(4.25rem - 100%));
+  }
+}
+
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+
+@keyframes intro-dot {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes intro-name {
+  0%,
+  24% {
+    grid-template-columns: 0fr;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+
+  50%,
+  61% {
+    grid-template-columns: 1fr;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+
+  90%,
+  100% {
+    grid-template-columns: 0fr;
+    opacity: 1;
+  }
+}
+
+@keyframes intro-travel {
+  0%,
+  61% {
+    opacity: 1;
+    transform: translate(calc(50vw - 50%), calc(50svh - 50%));
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+
+  94% {
+    opacity: 1;
+    transform: translate(var(--gutter), calc(var(--logo-y) - 50%)) scale(var(--intro-scale));
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--gutter), calc(var(--logo-y) - 50%)) scale(var(--intro-scale));
+  }
+}
+
+@keyframes intro-wait {
+  from,
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    transform: translateY(5rem);
+  }
+}

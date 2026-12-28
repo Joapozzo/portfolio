@@ -21,7 +21,8 @@ const otherLocales = site.locales.filter((item) => item !== locale);
 <header data-header class="site-header sticky top-0 z-40 bg-paper">
   <div class="wrap flex flex-wrap items-center gap-x-8 py-2 md:py-3">
     <a href={path('/')} class="monogram-link mr-auto py-1">
-      <Monogram name={name} intro={pagePath === '/'} />
+      <span class="sr-only">{name}</span>
+      <Monogram name={name} />
     </a>
     <nav aria-label={ui.mainNav} class="order-last w-full md:order-none md:w-auto">
       <ul class="flex justify-between gap-x-2 text-[0.9375rem] font-medium md:gap-x-7">

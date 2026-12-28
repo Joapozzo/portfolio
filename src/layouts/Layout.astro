@@ -4,6 +4,7 @@ import font from '@fontsource-variable/instrument-sans/files/instrument-sans-lat
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import HeadScript from '@/components/HeadScript.astro';
+import Intro from '@/components/Intro.astro';
 import type { Locale } from '@/content/schemas';
 import { localizePath } from '@/i18n';
 import { getProfile, site } from '@/lib/content';
@@ -87,6 +88,7 @@ const person = {
       {ui.skipToContent}
     </a>
     <Header locale={locale} name={profile.name} pagePath={pagePath} />
+    <Intro name={profile.name} />
     <main id="contenido" tabindex="-1" class="outline-none">
       <slot />
     </main>

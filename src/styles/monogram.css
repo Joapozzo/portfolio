@@ -21,7 +21,6 @@
 
 .monogram-dot {
   color: var(--accent);
-  transform-origin: 50% 75%;
 }
 
 .monogram-link:focus-visible .monogram-rest {
@@ -41,26 +40,5 @@
     transition:
       grid-template-columns 500ms cubic-bezier(0.22, 1, 0.36, 1),
       opacity 300ms;
-  }
-
-  .monogram-intro .monogram-rest {
-    animation: monogram-close 800ms 900ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
-  }
-
-  .monogram-intro .monogram-dot {
-    animation: monogram-dot 500ms 1600ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-}
-
-@keyframes monogram-close {
-  from {
-    grid-template-columns: 1fr;
-    opacity: 1;
-  }
-}
-
-@keyframes monogram-dot {
-  40% {
-    transform: scale(1.9);
   }
 }

@@ -69,6 +69,38 @@ test('el logo se contrae a las iniciales y se abre con el foco', async ({ page }
   await expect.poll(width).toBeGreaterThan(120);
 });
 
+test('la carga lleva el logo al navbar y no se repite al navegar', async ({ page }) => {
+  const root = page.locator('html');
+  for (const width of [390, 1840]) {
+    await page.setViewportSize({ width, height: 860 });
+    await page.goto('/');
+    await expect(root).toHaveClass(/intro-on/);
+    // Con la secuencia frenada justo antes del final, las dos marcas tienen que coincidir.
+    const offset = await page.evaluate(() => {
+      for (const animation of document.getAnimations()) {
+        animation.pause();
+        animation.currentTime = 2180;
+      }
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const from = box('.intro-mark .monogram');
+      const to = box('.monogram-link .monogram');
+      return Math.max(
+        Math.abs(from.left - to.left),
+        Math.abs(from.right - to.right),
+        Math.abs(from.top - to.top)
+      );
+    });
+    expect(offset, `a ${width} px`).toBeLessThan(1);
+  }
+
+  await page.reload();
+  await expect(root).toHaveClass(/intro-on/);
+  await expect(page.locator('.intro')).toBeHidden();
+  await page.getByRole('banner').getByRole('link', { name: 'Contacto' }).click();
+  await page.goto('/proyectos/ucfa/', { referer: new URL('/', page.url()).href });
+  await expect(root).not.toHaveClass(/intro-on/);
+});
+
 for (const { slug, title } of projects) {
   test(`detalle de ${slug}`, async ({ page }) => {
     const response = await page.goto(`/proyectos/${slug}/`);

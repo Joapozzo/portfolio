@@ -1,0 +1,16 @@
+---
+import Monogram from './Monogram.astro';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<!-- Pantalla de carga: HeadScript decide si se muestra y toda la secuencia es CSS (intro.css). -->
+<div class="intro" aria-hidden="true">
+  <div class="intro-mark">
+    <Monogram name={name} />
+  </div>
+</div>

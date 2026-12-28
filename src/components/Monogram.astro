@@ -1,23 +1,20 @@
 ---
 interface Props {
   name: string;
-  /** Al cargar muestra el nombre entero y lo contrae a las iniciales. */
-  intro?: boolean;
 }
 
-const { name, intro = false } = Astro.props;
+const { name } = Astro.props;
 const words = name.split(' ');
 ---
 
-<span class="sr-only">{name}</span>
-<span class:list={['monogram', intro && 'monogram-intro']} aria-hidden="true">
+<span class="monogram" aria-hidden="true">
   {words.map((word, index) => (
     <>
-      <span>{word[0]}</span>
+      <span class="monogram-letter">{word[0]}</span>
       <span class="monogram-rest">
         <span>{word.slice(1) + (index < words.length - 1 ? '\u00a0' : '')}</span>
       </span>
     </>
   ))}
-  <span class="monogram-dot">.</span>
+  <span class="monogram-letter monogram-dot">.</span>
 </span>

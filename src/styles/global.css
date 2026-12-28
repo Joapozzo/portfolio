@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './devices.css';
+@import './intro.css';
 @import './monogram.css';
 @import './scenes.css';
 @import './visuals.css';

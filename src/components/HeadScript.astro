@@ -16,4 +16,27 @@ import { THEME_STORAGE_KEY } from '@/lib/theme';
   // Las escenas animadas necesitan alto suficiente. Sin esta clase, todo queda en su pose final.
   const animated = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 600px)');
   document.documentElement.classList.toggle('motion', animated.matches);
+
+  // Pantalla de carga: al entrar al sitio y al recargar, no al navegar entre páginas.
+  const [navigation] = performance.getEntriesByType('navigation');
+  const internal = document.referrer.startsWith(location.origin + '/');
+  const entering = navigation?.type === 'reload' || (navigation?.type === 'navigate' && !internal);
+  if (animated.matches && entering) {
+    const root = document.documentElement;
+    const logo = 1.625 * parseFloat(getComputedStyle(root).fontSize);
+    const size = Math.min(innerWidth * 0.125, 192);
+    root.style.setProperty('--intro-size', `${size}px`);
+    root.style.setProperty('--intro-scale', logo / size);
+    root.classList.add('intro-on');
+
+    // Quien no quiere esperar la acelera con cualquier gesto.
+    const hurry = () => {
+      for (const animation of document.getAnimations()) {
+        if (animation.animationName?.startsWith('intro-')) animation.updatePlaybackRate(4);
+      }
+    };
+    for (const type of ['pointerdown', 'keydown', 'wheel', 'touchmove']) {
+      addEventListener(type, hurry, { once: true, passive: true });
+    }
+  }
 </script>
