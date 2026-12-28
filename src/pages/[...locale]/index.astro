@@ -15,7 +15,15 @@ export const getStaticPaths = () => localePaths;
 const { locale } = Astro.props;
 const { ui, t } = useLocale(locale);
 const projects = await getProjects();
-const cases = projects.filter((project) => project.featured);
+/** Los destacados seguidos con el mismo `pair` van en una sola tarjeta. */
+const cards = projects
+  .filter((project) => project.featured)
+  .reduce<(typeof projects)[]>((list, project) => {
+    const previous = list.at(-1);
+    if (project.pair && previous?.[0]?.pair === project.pair) previous.push(project);
+    else list.push([project]);
+    return list;
+  }, []);
 const others = projects.filter((project) => !project.featured);
 ---
 
@@ -28,8 +36,8 @@ const others = projects.filter((project) => !project.featured);
   <Hero locale={locale} />
   <section id="proyectos">
     <h2 class="sr-only">{ui.casesTitle}</h2>
-    {cases.map((project, index) => (
-      <CaseCard locale={locale} project={project} last={index === cases.length - 1} />
+    {cards.map((card, index) => (
+      <CaseCard locale={locale} projects={card} last={index === cards.length - 1} />
     ))}
   </section>
   <ExperienceList locale={locale} />

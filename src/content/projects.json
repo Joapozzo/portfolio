@@ -3,16 +3,19 @@
     "slug": "loopin",
     "title": "Loopin",
     "description": {
-      "es": "App de fidelización para comercios. Los clientes suman puntos con cada compra y los canjean por premios.",
-      "en": "Loyalty app for local shops. Customers earn points with every purchase and trade them for rewards."
+      "es": "Sistema de fidelización para comercios. Cada compra suma puntos y le da al cliente un motivo para volver.",
+      "en": "Loyalty system for local shops. Every purchase earns points and gives customers a reason to come back."
     },
+    "category": "apps",
+    "role": "frontend",
+    "featured": true,
     "tagline": {
-      "es": "Puntos y cupones para comercios.",
-      "en": "Points and coupons for local shops."
+      "es": "Fidelización para comercios.",
+      "en": "Loyalty for local shops."
     },
     "summary": {
-      "es": "Reemplaza la tarjeta de cartón y le muestra al comercio quién vuelve y qué compra. Soy el único a cargo del frontend.",
-      "en": "It replaces the punch card and shows each shop who comes back and what they buy. I’m its only frontend developer."
+      "es": "El cliente suma puntos con cada compra y el comercio gana recurrencia: sabe quién vuelve y qué lo hace volver. Soy el único a cargo del frontend.",
+      "en": "Customers earn points with every purchase and shops gain repeat business: they know who returns and why. I’m its only frontend developer."
     },
     "facts": [
       {
@@ -37,9 +40,6 @@
         }
       }
     ],
-    "category": "apps",
-    "role": "frontend",
-    "featured": true,
     "tone": {
       "background": "#d9d0ff",
       "foreground": "#1d1147"
@@ -54,82 +54,23 @@
     "stack": ["nextjs", "typescript", "tailwind", "reactquery", "firebase", "gsap"]
   },
   {
-    "slug": "mate-mas-2",
-    "title": "mate+2",
-    "description": {
-      "es": "Tienda online de mates, materas, termos y bombillas, con pagos y panel de gestión, sobre la red de Cloudflare.",
-      "en": "Online store for mate gourds, carrying cases, thermoses and metal straws, with payments and an admin panel, on Cloudflare’s network."
-    },
-    "tagline": {
-      "es": "Una tienda sin servidor que mantener.",
-      "en": "A store with no server to maintain."
-    },
-    "summary": {
-      "es": "Medí la primera versión, vi que no entraba en el presupuesto y cambié la arquitectura. Navegar ya no ejecuta código en el servidor.",
-      "en": "I measured the first version, saw it didn’t fit the budget and changed the architecture. Browsing no longer runs any server code."
-    },
-    "category": "ecommerce",
-    "role": "fullstack",
-    "featured": true,
-    "facts": [
-      {
-        "value": "4 ms",
-        "label": {
-          "es": "de CPU o menos en el 99 % de las solicitudes",
-          "en": "of CPU or less for 99% of requests"
-        }
-      },
-      {
-        "value": "7×",
-        "label": {
-          "es": "menos código en el servidor",
-          "en": "less server code"
-        }
-      },
-      {
-        "value": "89",
-        "label": {
-          "es": "tests automáticos",
-          "en": "automated tests"
-        }
-      }
-    ],
-    "tone": {
-      "background": "#7a3422",
-      "foreground": "#fff3ea"
-    },
-    "scene": "lead",
-    "demoUrl": "https://matemas2.com.ar/",
-    "screens": {
-      "mac": ["../assets/projects/mate-mas-2/mac.webp"],
-      "ipad": ["../assets/projects/mate-mas-2/ipad.webp"],
-      "iphone": ["../assets/projects/mate-mas-2/iphone.webp"]
-    },
-    "stack": [
-      "nextjs",
-      "react",
-      "typescript",
-      "cloudflare",
-      "drizzle",
-      "zod",
-      "mercadopago",
-      "vitest"
-    ]
-  },
-  {
     "slug": "ucfa",
     "title": "UCFA",
     "description": {
-      "es": "Sitio institucional y plataforma de gestión para la Unión Cordobesa de Fútbol Amateur.",
-      "en": "Website and management platform for the Unión Cordobesa de Fútbol Amateur, an amateur football league."
+      "es": "Plataforma de gestión y sitio institucional de la Unión Cordobesa de Fútbol Amateur.",
+      "en": "Management platform and official website for the Unión Cordobesa de Fútbol Amateur, an amateur football league."
     },
+    "category": "apps",
+    "role": "fullstack",
+    "featured": true,
+    "pair": "torneos",
     "tagline": {
-      "es": "La liga, minuto a minuto.",
-      "en": "The league, minute by minute."
+      "es": "Una liga entera, en tiempo real.",
+      "en": "An entire league, in real time."
     },
     "summary": {
-      "es": "Una liga entera en una plataforma. Lo que se carga en la cancha actualiza el resultado, las sanciones y la tabla.",
-      "en": "A whole league on one platform. What gets logged at the pitch updates scores, suspensions and standings."
+      "es": "La plataforma de mi tesis, a escala de liga. Inscripciones, pases, sanciones y resultados de 98 equipos en 15 canchas.",
+      "en": "The platform from my thesis, at league scale. Sign-ups, transfers, suspensions and results for 98 teams on 15 pitches."
     },
     "facts": [
       {
@@ -143,20 +84,17 @@
         "value": "98",
         "label": {
           "es": "equipos cargados",
-          "en": "teams on the platform"
+          "en": "teams on record"
         }
       },
       {
-        "value": "16",
+        "value": "100+",
         "label": {
-          "es": "módulos en la plataforma",
-          "en": "platform modules"
+          "es": "entidades en la base de datos",
+          "en": "entities in the database"
         }
       }
     ],
-    "category": "apps",
-    "role": "fullstack",
-    "featured": true,
     "tone": {
       "background": "#0f3d2c",
       "foreground": "#ecf7ef"
@@ -188,16 +126,20 @@
     "title": "Copa Relámpago",
     "symbolLogo": true,
     "description": {
-      "es": "Plataforma que automatiza un torneo de fútbol 7: planilla digital, mercado de pases, sanciones, tablas y llaves.",
-      "en": "A platform that automates a seven-a-side football tournament: digital match sheets, transfers, suspensions, standings and brackets."
+      "es": "Plataforma que maneja un torneo de fútbol 7 de punta a punta: caja, administración, planilla digital y jugadores.",
+      "en": "Platform that runs a 7-a-side football tournament end to end: cash desk, administration, digital match sheet and players."
     },
+    "category": "apps",
+    "role": "fullstack",
+    "featured": true,
+    "pair": "torneos",
     "tagline": {
-      "es": "Un torneo que avanza solo.",
-      "en": "A tournament that moves on its own."
+      "es": "El torneo completo, sin papel.",
+      "en": "The whole tournament, paperless."
     },
     "summary": {
-      "es": "Mi tesis de Analista en Sistemas, hoy en uso. Automatiza el torneo, la planilla del partido y el mercado de pases.",
-      "en": "My Systems Analyst thesis, now in real use. It automates the tournament, the match sheet and player transfers."
+      "es": "Mi tesis de Analista en Sistemas, hoy en uso. Une la caja, la administración, los planilleros y los jugadores en un solo sistema.",
+      "en": "My Systems Analyst thesis, now in use. It brings the cash desk, administration, scorekeepers and players into one system."
     },
     "facts": [
       {
@@ -222,9 +164,6 @@
         }
       }
     ],
-    "category": "apps",
-    "role": "fullstack",
-    "featured": true,
     "tone": {
       "background": "#ffd21c",
       "foreground": "#17160f"
@@ -252,33 +191,90 @@
     ]
   },
   {
+    "slug": "mate-mas-2",
+    "title": "mate+2",
+    "description": {
+      "es": "Ecommerce a medida de mates, materas, termos y bombillas, con diseño propio, pagos y panel de gestión.",
+      "en": "Custom online store for mates, bags, thermoses and straws, with its own design, payments and admin panel."
+    },
+    "category": "ecommerce",
+    "role": "fullstack",
+    "featured": true,
+    "tagline": {
+      "es": "Un ecommerce a medida, sin costo de hosting.",
+      "en": "A custom store with no hosting cost."
+    },
+    "summary": {
+      "es": "El cliente quería una tienda propia, sin plantillas y con poco presupuesto. La diseñé para el plan gratuito de Cloudflare: navegar no ejecuta código en el servidor.",
+      "en": "The client wanted a store of their own, with no templates and a small budget. I designed it for Cloudflare’s free plan: browsing runs no code on the server."
+    },
+    "facts": [
+      {
+        "value": "$0",
+        "label": {
+          "es": "de hosting por mes",
+          "en": "hosting cost per month"
+        }
+      },
+      {
+        "value": "4 ms",
+        "label": {
+          "es": "de CPU o menos en el 99 % de las solicitudes",
+          "en": "of CPU or less for 99% of requests"
+        }
+      },
+      {
+        "value": "7×",
+        "label": {
+          "es": "menos código en el servidor",
+          "en": "less server code"
+        }
+      }
+    ],
+    "tone": {
+      "background": "#7a3422",
+      "foreground": "#fff3ea"
+    },
+    "scene": "lead",
+    "demoUrl": "https://matemas2.com.ar/",
+    "screens": {
+      "mac": ["../assets/projects/mate-mas-2/mac.webp"],
+      "ipad": ["../assets/projects/mate-mas-2/ipad.webp"],
+      "iphone": ["../assets/projects/mate-mas-2/iphone.webp"]
+    },
+    "stack": ["nextjs", "react", "typescript", "cloudflare", "drizzle", "zod", "mercadopago"]
+  },
+  {
     "slug": "altiplano",
     "title": "Altiplano Experience",
     "description": {
-      "es": "Plataforma de expediciones y trekking con calendario de salidas, destinos y reservas.",
-      "en": "Expedition and trekking platform with a trip calendar, destinations and bookings."
+      "es": "Plataforma de expediciones y trekking: sitio público, inscripciones y panel de administración.",
+      "en": "Expedition and trekking platform: public website, bookings and admin panel."
     },
+    "category": "apps",
+    "role": "fullstack",
+    "featured": true,
     "tagline": {
-      "es": "Una salida para cada nivel.",
-      "en": "A trip for every level."
+      "es": "Cada expedición, en un solo panel.",
+      "en": "Every expedition in one panel."
     },
     "summary": {
-      "es": "Orienta a cada viajero según su nivel, controla los cupos y guarda cifrados los datos médicos.",
-      "en": "It guides travelers by fitness level, controls availability and stores medical data encrypted."
+      "es": "El equipo genera las inscripciones, controla los cupos y guarda cifrada la ficha médica de cada viajero. Mantenerla no tiene costo.",
+      "en": "The team creates bookings, controls availability and stores every traveler’s medical form encrypted. It costs nothing to maintain."
     },
     "facts": [
+      {
+        "value": "$0",
+        "label": {
+          "es": "de mantenimiento por mes",
+          "en": "maintenance cost per month"
+        }
+      },
       {
         "value": "19",
         "label": {
           "es": "datos sensibles cifrados",
           "en": "encrypted fields"
-        }
-      },
-      {
-        "value": "59",
-        "label": {
-          "es": "tests automáticos",
-          "en": "automated tests"
         }
       },
       {
@@ -289,9 +285,6 @@
         }
       }
     ],
-    "category": "apps",
-    "role": "fullstack",
-    "featured": true,
     "tone": {
       "background": "#174a7c",
       "foreground": "#eef6ff"
@@ -313,7 +306,6 @@
       "firebase",
       "cloudinary",
       "zod",
-      "vitest",
       "reactquery"
     ]
   },
@@ -324,13 +316,17 @@
       "es": "Tienda online de herramientas, tecnología y hogar, con panel de administración.",
       "en": "Online store for tools, technology and home goods, with an admin panel."
     },
+    "category": "ecommerce",
+    "role": "fullstack",
+    "featured": true,
+    "pair": "tiendas",
     "tagline": {
-      "es": "De la vidriera al panel.",
-      "en": "From storefront to back office."
+      "es": "De la vidriera a la web.",
+      "en": "From the shop window to the web."
     },
     "summary": {
-      "es": "Tienda y panel pensados juntos desde el boceto, con envíos de Andreani y pagos de Mercado Pago.",
-      "en": "Store and admin panel planned together from the first sketch, with Andreani shipping and Mercado Pago payments."
+      "es": "Tienda y panel propios, del relevamiento en el local a la puesta en marcha. El stock se actualiza solo, con envíos de Andreani y pagos de Mercado Pago.",
+      "en": "Custom store and admin panel, from on-site research to launch. Stock updates itself, with Andreani shipping and Mercado Pago payments."
     },
     "facts": [
       {
@@ -346,18 +342,8 @@
           "es": "estados de pago resueltos",
           "en": "payment statuses handled"
         }
-      },
-      {
-        "value": "2",
-        "label": {
-          "es": "desarrolladores",
-          "en": "developers"
-        }
       }
     ],
-    "category": "ecommerce",
-    "role": "fullstack",
-    "featured": true,
     "tone": {
       "background": "#f58a34",
       "foreground": "#1c1206"
@@ -391,12 +377,37 @@
     "title": "Grupo Natural Design",
     "symbolLogo": true,
     "description": {
-      "es": "Ecommerce de indumentaria corporativa.",
-      "en": "Online store for corporate uniforms."
+      "es": "Ecommerce de indumentaria corporativa, integrado con el ERP de la empresa.",
+      "en": "Workwear store integrated with the company’s ERP."
     },
     "category": "ecommerce",
     "role": "fullstack",
-    "featured": false,
+    "featured": true,
+    "pair": "tiendas",
+    "tagline": {
+      "es": "Del catálogo estático al ERP.",
+      "en": "From static catalog to ERP."
+    },
+    "summary": {
+      "es": "Un ecommerce en tres etapas: sitio estático, productos por Excel y tienda completa, integrada con el ERP, los pagos y los envíos.",
+      "en": "A store built in three stages: static site, products from Excel, and a full store integrated with the ERP, payments and shipping."
+    },
+    "facts": [
+      {
+        "value": "3",
+        "label": {
+          "es": "etapas de desarrollo",
+          "en": "development stages"
+        }
+      },
+      {
+        "value": "4",
+        "label": {
+          "es": "integraciones: ERP, pagos y envíos",
+          "en": "integrations: ERP, payments and shipping"
+        }
+      }
+    ],
     "tone": {
       "background": "#d3cbc2",
       "foreground": "#191512"
@@ -421,68 +432,27 @@
     ]
   },
   {
-    "slug": "ducco",
-    "title": "Duccó",
+    "slug": "mglqh",
+    "title": "Me gusta lo que hago",
     "description": {
-      "es": "Sitio corporativo de una mueblería, con sus productos y servicios personalizados.",
-      "en": "Corporate website for a furniture store, with its products and custom services."
-    },
-    "category": "sitios-corporativos",
-    "role": "frontend",
-    "featured": false,
-    "tone": {
-      "background": "#e8432f",
-      "foreground": "#1a0603"
-    },
-    "scene": "desk",
-    "demoUrl": "https://ducco.vercel.app/",
-    "screens": {
-      "mac": ["../assets/projects/ducco/mac-1.webp"]
-    },
-    "stack": ["nextjs", "typescript", "tailwind"]
-  },
-  {
-    "slug": "rayces",
-    "title": "Rayces",
-    "description": {
-      "es": "Sitio corporativo de una tienda de muebles a medida.",
-      "en": "Corporate website for a custom furniture maker."
-    },
-    "category": "sitios-corporativos",
-    "role": "frontend",
-    "featured": false,
-    "tone": {
-      "background": "#1c5f37",
-      "foreground": "#effaf2"
-    },
-    "scene": "desk",
-    "demoUrl": "https://rayces.vercel.app/",
-    "screens": {
-      "mac": ["../assets/projects/rayces/mac-1.webp"]
-    },
-    "stack": ["nextjs", "typescript", "tailwind"]
-  },
-  {
-    "slug": "bzn",
-    "title": "Grupo BZN",
-    "description": {
-      "es": "Landing para una desarrolladora inmobiliaria de Córdoba, con su trayectoria y sus emprendimientos.",
-      "en": "Landing page for a real estate developer in Córdoba, with its track record and developments."
+      "es": "Landing de un ciclo de entrevistas en video, con temporadas y episodios.",
+      "en": "Landing page for a video interview series, with seasons and episodes."
     },
     "category": "landing",
     "role": "frontend",
     "featured": false,
     "tone": {
-      "background": "#8d1329",
-      "foreground": "#fff1f3"
+      "background": "#4a78ee",
+      "foreground": "#06102b"
     },
-    "scene": "desk",
-    "demoUrl": "https://www.bznurbanmaking.com.ar/",
+    "scene": "lead",
+    "demoUrl": "https://mglqh.vercel.app/",
     "screens": {
-      "mac": ["../assets/projects/bzn/mac-1.webp"]
+      "mac": ["../assets/projects/mglqh/mac.webp"],
+      "ipad": ["../assets/projects/mglqh/ipad.webp"],
+      "iphone": ["../assets/projects/mglqh/iphone.webp"]
     },
-    "repoUrl": "https://github.com/Joapozzo/bzn-web",
-    "stack": ["astro", "react"]
+    "stack": ["nextjs", "typescript"]
   },
   {
     "slug": "gentio",
@@ -508,36 +478,6 @@
     "stack": ["react", "javascript"]
   },
   {
-    "slug": "rennella",
-    "title": "Grupo Rennella",
-    "symbolLogo": true,
-    "description": {
-      "es": "Landing para una empresa de publicidad exterior con más de 60 años de trayectoria.",
-      "en": "Landing page for an outdoor advertising company with over 60 years in business."
-    },
-    "category": "landing",
-    "role": "frontend",
-    "featured": false,
-    "tone": {
-      "background": "#c4122a",
-      "foreground": "#ffffff"
-    },
-    "scene": "trio",
-    "demoUrl": "https://www.gruporennella.com.ar/",
-    "screens": {
-      "mac": ["../assets/projects/rennella/mac-1.webp", "../assets/projects/rennella/mac-2.webp"],
-      "ipad": [
-        "../assets/projects/rennella/ipad-1.webp",
-        "../assets/projects/rennella/ipad-2.webp"
-      ],
-      "iphone": [
-        "../assets/projects/rennella/iphone-1.webp",
-        "../assets/projects/rennella/iphone-2.webp"
-      ]
-    },
-    "stack": ["nextjs", "typescript", "tailwind"]
-  },
-  {
     "slug": "florencia-diz",
     "title": "Florencia Diz",
     "symbolLogo": true,
@@ -560,29 +500,6 @@
         "../assets/projects/florencia-diz/mac-2.webp"
       ],
       "ipad": ["../assets/projects/florencia-diz/ipad-2.webp"]
-    },
-    "stack": ["nextjs", "typescript"]
-  },
-  {
-    "slug": "mglqh",
-    "title": "Me gusta lo que hago",
-    "description": {
-      "es": "Landing de un ciclo de entrevistas en video, con temporadas y episodios.",
-      "en": "Landing page for a video interview series, with seasons and episodes."
-    },
-    "category": "landing",
-    "role": "frontend",
-    "featured": false,
-    "tone": {
-      "background": "#4a78ee",
-      "foreground": "#06102b"
-    },
-    "scene": "lead",
-    "demoUrl": "https://mglqh.vercel.app/",
-    "screens": {
-      "mac": ["../assets/projects/mglqh/mac.webp"],
-      "ipad": ["../assets/projects/mglqh/ipad.webp"],
-      "iphone": ["../assets/projects/mglqh/iphone.webp"]
     },
     "stack": ["nextjs", "typescript"]
   },
@@ -670,5 +587,99 @@
       "iphone": ["../assets/projects/sommier-world/iphone.webp"]
     },
     "stack": ["nextjs", "typescript"]
+  },
+  {
+    "slug": "bzn",
+    "title": "Grupo BZN",
+    "description": {
+      "es": "Landing para una desarrolladora inmobiliaria de Córdoba, con su trayectoria y sus emprendimientos.",
+      "en": "Landing page for a real estate developer in Córdoba, with its track record and developments."
+    },
+    "category": "landing",
+    "role": "frontend",
+    "featured": false,
+    "tone": {
+      "background": "#8d1329",
+      "foreground": "#fff1f3"
+    },
+    "scene": "desk",
+    "demoUrl": "https://www.bznurbanmaking.com.ar/",
+    "screens": {
+      "mac": ["../assets/projects/bzn/mac-1.webp"]
+    },
+    "repoUrl": "https://github.com/Joapozzo/bzn-web",
+    "stack": ["astro", "react"]
+  },
+  {
+    "slug": "rayces",
+    "title": "Rayces",
+    "description": {
+      "es": "Sitio corporativo de una tienda de muebles a medida.",
+      "en": "Corporate website for a custom furniture maker."
+    },
+    "category": "sitios-corporativos",
+    "role": "frontend",
+    "featured": false,
+    "tone": {
+      "background": "#1c5f37",
+      "foreground": "#effaf2"
+    },
+    "scene": "desk",
+    "demoUrl": "https://rayces.vercel.app/",
+    "screens": {
+      "mac": ["../assets/projects/rayces/mac-1.webp"]
+    },
+    "stack": ["nextjs", "typescript", "tailwind"]
+  },
+  {
+    "slug": "rennella",
+    "title": "Grupo Rennella",
+    "symbolLogo": true,
+    "description": {
+      "es": "Landing para una empresa de publicidad exterior con más de 60 años de trayectoria.",
+      "en": "Landing page for an outdoor advertising company with over 60 years in business."
+    },
+    "category": "landing",
+    "role": "frontend",
+    "featured": false,
+    "tone": {
+      "background": "#c4122a",
+      "foreground": "#ffffff"
+    },
+    "scene": "trio",
+    "demoUrl": "https://www.gruporennella.com.ar/",
+    "screens": {
+      "mac": ["../assets/projects/rennella/mac-1.webp", "../assets/projects/rennella/mac-2.webp"],
+      "ipad": [
+        "../assets/projects/rennella/ipad-1.webp",
+        "../assets/projects/rennella/ipad-2.webp"
+      ],
+      "iphone": [
+        "../assets/projects/rennella/iphone-1.webp",
+        "../assets/projects/rennella/iphone-2.webp"
+      ]
+    },
+    "stack": ["nextjs", "typescript", "tailwind"]
+  },
+  {
+    "slug": "ducco",
+    "title": "Duccó",
+    "description": {
+      "es": "Sitio corporativo de una mueblería, con sus productos y servicios personalizados.",
+      "en": "Corporate website for a furniture store, with its products and custom services."
+    },
+    "category": "sitios-corporativos",
+    "role": "frontend",
+    "featured": false,
+    "tone": {
+      "background": "#e8432f",
+      "foreground": "#1a0603"
+    },
+    "scene": "desk",
+    "demoUrl": "https://ducco.vercel.app/",
+    "screens": {
+      "mac": ["../assets/projects/ducco/mac-1.webp"]
+    },
+    "stack": ["nextjs", "typescript", "tailwind"]
   }
 ]

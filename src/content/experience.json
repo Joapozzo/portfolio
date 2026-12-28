@@ -30,6 +30,29 @@
     "projectSlugs": ["loopin"]
   },
   {
+    "id": "independiente",
+    "title": {
+      "es": "Desarrollador Full Stack",
+      "en": "Full Stack Developer"
+    },
+    "company": "Freelance",
+    "employmentLabel": {
+      "es": "Proyecto de tesis, hoy en uso",
+      "en": "Thesis project, now in use"
+    },
+    "highlights": [
+      {
+        "es": "Desarrollé solo la plataforma que usan dos ligas de fútbol amateur, del relevamiento a la infraestructura. Es mi proyecto de tesis.",
+        "en": "Built on my own the platform used by two amateur football leagues, from requirements to infrastructure. It is my thesis project."
+      },
+      {
+        "es": "Digitaliza inscripciones, pases, planillas, sanciones y resultados en tiempo real.",
+        "en": "It handles sign-ups, transfers, match sheets, suspensions and results in real time."
+      }
+    ],
+    "projectSlugs": ["ucfa", "copa-relampago"]
+  },
+  {
     "id": "gentio",
     "title": {
       "es": "Diseñador y Desarrollador Web / Web Manager",
@@ -59,16 +82,16 @@
     ],
     "projectSlugs": [
       "maxshop",
-      "zc-seguridad",
+      "mglqh",
       "gentio",
-      "ducco",
-      "rayces",
-      "rennella",
+      "florencia-diz",
+      "quantiva",
+      "zc-seguridad",
       "sommier-world",
       "bzn",
-      "quantiva",
-      "mglqh",
-      "florencia-diz"
+      "rayces",
+      "rennella",
+      "ducco"
     ]
   }
 ]

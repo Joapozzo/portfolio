@@ -10,61 +10,75 @@ import Svg from './Svg.astro';
 
 interface Props {
   locale: Locale;
-  project: Project;
+  /** Uno, o dos que comparten la tarjeta. */
+  projects: Project[];
   /** Es la última de la pila: ninguna otra la tapa. */
   last: boolean;
 }
 
-const { locale, project, last } = Astro.props;
+const { locale, projects, last } = Astro.props;
 const { ui, t, path } = useLocale(locale);
-const names = await getSkillNames(project.stack);
-const stack = project.stack.map((id, index) => ({ id, name: names[index] }));
+const paired = projects.length > 1;
+const items = await Promise.all(
+  projects.map(async (project) => {
+    const names = await getSkillNames(project.stack);
+    return { project, stack: project.stack.map((id, index) => ({ id, name: names[index] })) };
+  })
+);
 ---
 
 <div data-scene="stack" class:list={['layer', last && 'layer-last']}>
-  <article
-    class="sheet"
-    style={{ '--bg': project.tone.background, '--fg': project.tone.foreground }}
-  >
-    <div class="sheet-text">
-      <Svg folder="logos" name={project.slug} class="sheet-logo" />
-      <h3 class="flex flex-wrap gap-x-3 font-semibold lg:text-xl">
-        <span class:list={{ 'sr-only': !project.symbolLogo }}>{project.title}</span>
-        <span class="font-normal">
-          {ui.roles[project.role]}
-          {project.collaboration && `. ${ui.collaboration}`}
-        </span>
-      </h3>
-      {project.tagline && <p class="display sheet-tagline text-balance">{t(project.tagline)}</p>}
-      {project.summary && (
-        <p class="sheet-summary max-w-[46ch] leading-snug lg:text-lg">{t(project.summary)}</p>
-      )}
-      {project.facts && <Facts locale={locale} facts={project.facts} />}
-      <ul class="flex flex-wrap gap-x-3 gap-y-2 lg:gap-x-4">
-        {stack.map(({ id, name }) => (
-          <li title={name}>
-            <Svg folder="icons" name={id} class="h-5 lg:h-6" />
-            <span class="sr-only">{name}</span>
-          </li>
-        ))}
-      </ul>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-        <a
-          href={path(`/proyectos/${project.slug}/`)}
-          class="button hover:bg-(--fg) hover:text-(--bg)"
-        >
-          {ui.viewProject}
-          <span class="sr-only">&nbsp;{project.title}</span>
-        </a>
-        <ExternalLink
-          href={project.demoUrl}
-          hint={`${project.title} ${ui.opensInNewTab}`}
-          class="link py-3 font-semibold"
-        >
-          {ui.viewSite}
-        </ExternalLink>
-      </div>
-    </div>
-    <Rig locale={locale} project={project} />
-  </article>
+  <div class:list={['sheet', paired && 'sheet-pair']}>
+    {items.map(({ project, stack }) => (
+      <article
+        class="sheet-case"
+        style={{ '--bg': project.tone.background, '--fg': project.tone.foreground }}
+      >
+        <div class="sheet-text">
+          <div class="sheet-head">
+            <Svg folder="logos" name={project.slug} class="sheet-logo" />
+            <h3 class={project.symbolLogo ? 'display sheet-name' : 'sr-only'}>{project.title}</h3>
+          </div>
+          <ul class="flex flex-wrap gap-2">
+            <li class="badge">{ui.roles[project.role]}</li>
+            {project.collaboration && <li class="badge">{ui.collaboration}</li>}
+          </ul>
+          {project.tagline && (
+            <p class="display sheet-tagline text-balance">{t(project.tagline)}</p>
+          )}
+          {project.summary && (
+            <p class="sheet-summary max-w-[46ch] leading-snug lg:text-lg">{t(project.summary)}</p>
+          )}
+          {project.facts && <Facts locale={locale} facts={project.facts} />}
+          <ul class="sheet-stack flex flex-wrap gap-x-3 gap-y-2 lg:gap-x-4">
+            {stack.map(({ id, name }) => (
+              <li title={name}>
+                <Svg folder="icons" name={id} class="h-5 lg:h-6" />
+                <span class="sr-only">{name}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+            <a
+              href={path(`/proyectos/${project.slug}/`)}
+              class="button hover:bg-(--fg) hover:text-(--bg)"
+            >
+              {ui.viewProject}
+              <span class="sr-only">&nbsp;{project.title}</span>
+            </a>
+            <ExternalLink
+              href={project.demoUrl}
+              hint={`${project.title} ${ui.opensInNewTab}`}
+              class="link py-3 font-semibold"
+            >
+              {ui.viewSite}
+            </ExternalLink>
+          </div>
+        </div>
+        <Rig locale={locale} project={project} />
+        {/* En pantallas angostas cada mitad muestra solo el celular. */}
+        {paired && <Rig locale={locale} project={project} scene="solo" class="rig-solo" />}
+      </article>
+    ))}
+  </div>
 </div>

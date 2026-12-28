@@ -151,12 +151,9 @@ test('en las tarjetas los dispositivos nunca tocan el texto', async ({ page }) =
             const d = device.getBoundingClientRect();
             for (const part of parts) {
               const r = part.getBoundingClientRect();
+              if (r.height === 0) continue;
               const apart =
-                r.height === 0 ||
-                d.right <= r.left ||
-                d.left >= r.right ||
-                d.bottom <= r.top ||
-                d.top >= r.bottom;
+                d.right <= r.left || d.left >= r.right || d.bottom <= r.top || d.top >= r.bottom;
               if (!apart)
                 failed.push(`${layer.querySelector('h3')?.textContent} ${part.className}`);
               if (r.bottom > sheet.getBoundingClientRect().bottom)
@@ -186,7 +183,7 @@ test('un link de una tarjeta queda al frente al recibir foco con el teclado', as
   const sheets = page.locator('.sheet');
   await sheets.first().getByRole('link', { name: 'Ver sitio' }).focus();
   await page.keyboard.press('Tab');
-  const link = sheets.nth(1).getByRole('link', { name: 'Ver proyecto' });
+  const link = sheets.nth(1).getByRole('link', { name: 'Ver proyecto' }).first();
   await expect(link).toBeFocused();
   await expect(async () => {
     const onTop = await link.evaluate((el) => {

@@ -27,7 +27,7 @@ pnpm preview
 Todos los textos y datos están en `src/content/*.json`. No hace falta tocar componentes.
 
 - **Sumar un proyecto:** agregá una entrada en `projects.json` y sus capturas en `src/assets/projects/<slug>/`. Aparece en la home y se genera `/proyectos/<slug>/`. El orden del archivo es el orden en pantalla.
-- **Destacarlo como caso:** `featured: true` y una `tagline` corta.
+- **Destacarlo como caso:** `featured: true` y una `tagline` corta. Dos destacados seguidos con el mismo `pair` comparten una tarjeta.
 - **Contar un proyecto:** la historia va en `cases/<slug>.json`, en capítulos. Cada capítulo puede sumar un gráfico: `flow` (pasos), `layers` (grupos), `matrix` (tabla de sí o no), `schedule`, `bars`, `parts` o `image`.
 - **CV:** fechas, puestos, tareas y formación salen de los mismos archivos que el sitio. En `cv.json` están solo el perfil, los proyectos elegidos y las habilidades. Después de editar, correr `pnpm cv`.
 - **Datos grandes:** `facts` en `projects.json`, hasta tres.

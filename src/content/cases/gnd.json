@@ -7,10 +7,114 @@
       },
       "body": [
         {
-          "es": "Natural Design vende uniformes y gestiona su stock en un ERP, S-Factory. La tienda online necesitaba esos mismos productos, sin cargarlos dos veces.",
+          "es": "Natural Design vende uniformes y gestiona su stock en S-Factory, su ERP. La tienda online necesitaba esos mismos productos, sin cargarlos dos veces.",
           "en": "Natural Design sells uniforms and manages its stock in an ERP called S-Factory. The online store needed those same products without entering them twice."
         }
       ]
+    },
+    {
+      "title": {
+        "es": "Tres etapas",
+        "en": "Three stages"
+      },
+      "body": [
+        {
+          "es": "La tienda creció por etapas, y cada una resolvió la limitación de la anterior.",
+          "en": "The store grew in stages, each one solving the limits of the one before."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Web estática",
+              "en": "Static website"
+            },
+            "text": {
+              "es": "Los productos estaban escritos en el código.",
+              "en": "Products were written into the code."
+            }
+          },
+          {
+            "title": {
+              "es": "Productos por Excel",
+              "en": "Products from Excel"
+            },
+            "text": {
+              "es": "El catálogo se actualizaba con una planilla.",
+              "en": "The catalog was updated with a spreadsheet."
+            }
+          },
+          {
+            "title": {
+              "es": "Tienda integrada",
+              "en": "Integrated store"
+            },
+            "text": {
+              "es": "Con pagos, envíos y la API del ERP.",
+              "en": "With payments, shipping and the ERP’s API."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Definir la integración",
+        "en": "Defining the integration"
+      },
+      "body": [
+        {
+          "es": "Entre etapa y etapa hubo reuniones con los desarrolladores de S-Factory, para acordar qué endpoints y recursos hacían falta. La documentación era una página de FastAPI con una descripción breve de cada endpoint, así que buena parte se definió en esas conversaciones.",
+          "en": "Between stages there were meetings with the S-Factory developers to agree on the endpoints and resources needed. The documentation was a FastAPI page with a short description of each endpoint, so much of it was defined in those conversations."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "ERP",
+              "en": "ERP"
+            },
+            "items": [
+              {
+                "es": "S-Factory",
+                "en": "S-Factory"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Pagos",
+              "en": "Payments"
+            },
+            "items": [
+              {
+                "es": "Mercado Pago",
+                "en": "Mercado Pago"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Envíos",
+              "en": "Shipping"
+            },
+            "items": [
+              {
+                "es": "Andreani",
+                "en": "Andreani"
+              },
+              {
+                "es": "Correo Argentino",
+                "en": "Correo Argentino"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "title": {

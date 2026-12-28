@@ -76,8 +76,8 @@
       },
       "body": [
         {
-          "es": "Fue mi proyecto final de Analista en Sistemas, para un cliente real que pidió el sistema. Antes de escribir código estudié cómo funcionaba el torneo, desde la oficina hasta el costado de la cancha.",
-          "en": "It was my final project as a Systems Analyst, for a real client who asked for the system. Before writing any code I studied how the tournament worked, from the office to the sideline."
+          "es": "Fue mi proyecto final de Analista en Sistemas, para un cliente real que pidió el sistema. Antes de escribir código estudié cómo funcionaba el torneo, desde la oficina hasta adentro de la cancha.",
+          "en": "It was my final project as a Systems Analyst, for a real client who asked for the system. Before writing any code I studied how the tournament worked, from the office to the pitch itself."
         }
       ],
       "visual": {
@@ -532,8 +532,8 @@
       },
       "body": [
         {
-          "es": "Un torneo no puede quedarse sin sistema un sábado. Si una versión nueva falla, la anterior vuelve sola y llega una alerta.",
-          "en": "A tournament cannot lose its system on a Saturday. If a new version fails, the previous one comes back on its own and an alert goes out."
+          "es": "Un torneo no puede quedarse sin sistema un día de partido. Si una versión nueva falla, la anterior vuelve sola y llega una alerta.",
+          "en": "A tournament cannot lose its system on a match day. If a new version fails, the previous one comes back on its own and an alert goes out."
         }
       ],
       "visual": {

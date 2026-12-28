@@ -7,8 +7,12 @@
       },
       "body": [
         {
-          "es": "Un comercio que recién arranca necesita una tienda completa, pero no debería pagar un servidor encendido todo el mes para vender 18 productos. El objetivo fue que todo entrara en el plan gratuito de Cloudflare, que da 10 milisegundos de CPU por solicitud.",
-          "en": "A business that is just starting needs a complete store, but shouldn’t pay for a server running all month to sell 18 products. The goal was to fit everything in Cloudflare’s free plan, which allows 10 milliseconds of CPU per request."
+          "es": "El cliente quería un ecommerce personalizado, sin depender de Tienda Nube o WooCommerce y sus plantillas. El presupuesto era bajo, así que la solución también tenía que ser la más económica de mantener.",
+          "en": "The client wanted a custom store, without depending on Tienda Nube or WooCommerce and their templates. The budget was low, so it also had to be the cheapest option to maintain."
+        },
+        {
+          "es": "Por eso alojé todo en el plan gratuito de Cloudflare. De esa decisión sale el resto del trabajo: optimizar el código, las solicitudes y la caché para aprovechar cada recurso y no generar gastos. El límite más exigente es de 10 milisegundos de CPU por solicitud.",
+          "en": "So I hosted everything on Cloudflare’s free plan. The rest of the work follows from that decision: optimizing code, requests and caching to make the most of every resource and avoid extra costs. The tightest limit is 10 milliseconds of CPU per request."
         }
       ]
     },
@@ -31,12 +35,12 @@
       },
       "body": [
         {
-          "es": "La primera versión armaba las páginas con Next.js en el servidor. Funcionaba, pero cada solicitud dinámica usaba entre 162 y 257 milisegundos de CPU, muy por encima del límite. En vez de pagar un plan mayor, cambié la arquitectura. La tienda pasó a ser estática y la API, un Worker liviano hecho a medida.",
-          "en": "The first version rendered pages with Next.js on the server. It worked, but each dynamic request used between 162 and 257 milliseconds of CPU, far over the limit. Instead of paying for a bigger plan, I changed the architecture. The store became static and the API a small custom Worker."
+          "es": "La primera versión de la tienda armaba cada página en el servidor, con Next.js. Funcionaba, pero cada solicitud dinámica usaba entre 162 y 257 milisegundos de CPU, muy por encima del límite. En vez de pagar un plan mayor, cambié la arquitectura: la tienda pasó a ser estática y la API, un Worker liviano hecho a medida.",
+          "en": "The first version of the store built each page on the server with Next.js. It worked, but each dynamic request used between 162 and 257 milliseconds of CPU, far over the limit. Instead of paying for a bigger plan, I changed the architecture: the store became static and the API a lightweight, custom-built Worker."
         },
         {
-          "es": "El código del servidor bajó de 6105 a 830 KB. La migración se hizo por etapas, con tests sobre las respuestas y una vuelta atrás ensayada. En la última medición, en el entorno de pruebas, el 99 % de las solicitudes usó menos de 4 milisegundos.",
-          "en": "The server bundle went from 6105 to 830 KB. The migration was done in stages, with tests on the responses and a rehearsed rollback. In the latest measurement, in the staging environment, 99% of requests used less than 4 milliseconds."
+          "es": "El código del servidor bajó de 6105 a 830 KB. La migración se hizo por etapas, con una vuelta atrás ensayada. En la última medición, en el entorno de pruebas, el 99 % de las solicitudes usó menos de 4 milisegundos.",
+          "en": "Server code went from 6105 to 830 KB. The migration was done in stages, with a rehearsed rollback. In the latest measurement, in the staging environment, 99% of requests used less than 4 milliseconds."
         }
       ],
       "visual": {
@@ -173,13 +177,13 @@
     },
     {
       "title": {
-        "es": "Una compra que no se rompe",
-        "en": "A checkout that holds up"
+        "es": "Un carrito inteligente",
+        "en": "A smart cart"
       },
       "body": [
         {
-          "es": "El carrito guarda qué se eligió y cuánto, nunca el precio. El servidor vuelve a calcular todo y avisa si algo cambió. Un doble clic no genera dos pedidos, y si el importe del pago no coincide, el pedido queda en revisión para que lo vea una persona.",
-          "en": "The cart stores what was chosen and how many, never the price. The server recalculates everything and warns if something changed. A double click doesn’t create two orders, and if the payment amount doesn’t match, the order is held for a person to review."
+          "es": "El carrito guarda qué se eligió y cuánto, nunca el precio. El servidor vuelve a calcular todo y avisa si algo cambió. La creación del pedido es idempotente: un doble clic no genera dos compras. Si el importe del pago no coincide, el pedido queda en revisión para que lo vea una persona.",
+          "en": "The cart stores what was chosen and how many, never the price. The server recalculates everything and warns if something changed. Order creation is idempotent: a double click doesn’t create two purchases. If the payment amount doesn’t match, the order is held for a person to review."
         }
       ],
       "visual": {
@@ -301,65 +305,57 @@
     },
     {
       "title": {
-        "es": "Controles antes de publicar",
-        "en": "Checks before release"
+        "es": "Una capa que protege el plan",
+        "en": "A layer that protects the plan"
       },
       "body": [
         {
-          "es": "Un solo comando corre todas las revisiones. También cuida el costo: avisa cuando el uso llega a la mitad del plan gratuito y frena la publicación al 70 %.",
-          "en": "A single command runs every check. It also watches the cost: it warns when usage reaches half of the free plan and blocks the release at 70%."
+          "es": "Para que el costo siga en cero, preparé un control que compara el consumo real con los límites del plan gratuito. Avisa con margen para corregir, antes de que aparezca un gasto o la tienda se quede sin servicio.",
+          "en": "To keep the cost at zero, I set up a check that compares real usage with the free plan’s limits. It warns with time to react, before a charge appears or the store loses service."
         }
       ],
       "visual": {
-        "type": "layers",
-        "rows": [
+        "type": "flow",
+        "steps": [
           {
-            "label": {
-              "es": "Código",
-              "en": "Code"
+            "title": {
+              "es": "Mide",
+              "en": "Measures"
             },
-            "items": [
-              {
-                "es": "Estilo y tipos",
-                "en": "Lint and types"
-              },
-              {
-                "es": "Tests unitarios",
-                "en": "Unit tests"
-              },
-              {
-                "es": "Revisión de dependencias",
-                "en": "Dependency audit"
-              }
-            ]
+            "text": {
+              "es": "Solicitudes, CPU, base de datos y archivos.",
+              "en": "Requests, CPU, database and files."
+            }
           },
           {
-            "label": {
-              "es": "Compra",
-              "en": "Checkout"
+            "title": {
+              "es": "Compara",
+              "en": "Compares"
             },
-            "items": [
-              {
-                "es": "Recorridos en escritorio y celular con Playwright",
-                "en": "Desktop and mobile journeys with Playwright"
-              }
-            ]
+            "text": {
+              "es": "Cada uso contra el límite del plan.",
+              "en": "Each figure against the plan’s limit."
+            }
           },
           {
-            "label": {
-              "es": "Operación",
-              "en": "Operations"
+            "title": {
+              "es": "Avisa",
+              "en": "Warns"
             },
-            "items": [
-              {
-                "es": "Cifrado del respaldo",
-                "en": "Backup encryption"
-              },
-              {
-                "es": "Uso del plan gratuito",
-                "en": "Free plan usage"
-              }
-            ]
+            "text": {
+              "es": "Al llegar al 50 % de cualquier límite.",
+              "en": "At 50% of any limit."
+            }
+          },
+          {
+            "title": {
+              "es": "Frena",
+              "en": "Stops"
+            },
+            "text": {
+              "es": "Al 70 % bloquea nuevas publicaciones.",
+              "en": "At 70% it blocks new releases."
+            }
           }
         ]
       }
@@ -371,8 +367,8 @@
       },
       "body": [
         {
-          "es": "Lo hice solo, del análisis y la arquitectura a la tienda, la API, el panel y la infraestructura.",
-          "en": "I built it on my own, from the analysis and architecture to the store, the API, the admin panel and the infrastructure."
+          "es": "Lo hice solo: el análisis, el diseño, la arquitectura, la tienda, la API, el panel y la infraestructura.",
+          "en": "I did it all on my own: analysis, design, architecture, store, API, admin panel and infrastructure."
         }
       ]
     }

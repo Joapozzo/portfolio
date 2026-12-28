@@ -13,6 +13,9 @@ interface Props {
 const { locale, projects } = Astro.props;
 const { ui, path } = useLocale(locale);
 
+/** Cuántas van de a dos por fila para que las demás completen filas de tres. */
+const wide = [6, 4, 2][projects.length % 3]!;
+
 /** Alterna qué dispositivos muestra cada tarjeta, según las capturas que tenga. */
 const poses = ['card-duo', 'card-mac', 'card-phone', 'card-tablet'] as const;
 const cards = projects.map((project, index) => {
@@ -30,10 +33,10 @@ const cards = projects.map((project, index) => {
   <h2 data-scene="enter" class="display slide text-[clamp(2.75rem,9vw,8.5rem)]">
     {ui.moreProjectsTitle}
   </h2>
-  {/* Los dos primeros van a media página y el resto en tercios. */}
+  {/* Los primeros van a media página y el resto en tercios, sin dejar huecos al final. */}
   <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-6">
     {cards.map(({ project, pose, kinds }, index) => (
-      <li class={index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
+      <li class={index < wide ? 'lg:col-span-3' : 'lg:col-span-2'}>
         <a
           href={path(`/proyectos/${project.slug}/`)}
           data-scene="view"

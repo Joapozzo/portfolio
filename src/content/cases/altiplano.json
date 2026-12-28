@@ -7,10 +7,95 @@
       },
       "body": [
         {
-          "es": "En una expedición de montaña los cupos son pocos, el nivel de cada persona importa y hay que pedir datos médicos antes de salir.",
-          "en": "On a mountain expedition, spots are few, each person’s level matters, and medical information is needed before setting off."
+          "es": "La empresa tenía un sitio viejo en WordPress que solo servía para mostrar y gestionar las salidas. Las inscripciones llegaban por Word o Google Forms, y los datos de los clientes quedaban repartidos en planillas de Excel.",
+          "en": "The company had an old WordPress site that could only show and manage its trips. Bookings came in through Word or Google Forms, and client data was scattered across Excel sheets."
+        },
+        {
+          "es": "En una expedición los cupos son pocos, el nivel de cada persona importa y hay que pedir datos médicos antes de salir. Todo eso necesitaba un solo lugar.",
+          "en": "On an expedition places are few, each person’s level matters and medical details are needed before leaving. All of that needed a single place."
         }
       ]
+    },
+    {
+      "title": {
+        "es": "El panel",
+        "en": "The admin panel"
+      },
+      "body": [
+        {
+          "es": "El equipo maneja todo desde un panel hecho a medida. Para inscribir a alguien genera un link personal, y el viajero completa sus propios datos.",
+          "en": "The team runs everything from a custom admin panel. To sign someone up they create a personal link, and travelers fill in their own details."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "Salidas",
+              "en": "Trips"
+            },
+            "items": [
+              {
+                "es": "Calendario",
+                "en": "Calendar"
+              },
+              {
+                "es": "Precios",
+                "en": "Prices"
+              },
+              {
+                "es": "Cupos",
+                "en": "Availability"
+              },
+              {
+                "es": "Coordinadores",
+                "en": "Guides"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Inscripciones",
+              "en": "Bookings"
+            },
+            "items": [
+              {
+                "es": "Links con vencimiento",
+                "en": "Links that expire"
+              },
+              {
+                "es": "Pagos",
+                "en": "Payments"
+              },
+              {
+                "es": "Reembolsos",
+                "en": "Refunds"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Avisos",
+              "en": "Alerts"
+            },
+            "items": [
+              {
+                "es": "Pocos cupos",
+                "en": "Few places left"
+              },
+              {
+                "es": "Fichas médicas incompletas",
+                "en": "Missing medical forms"
+              },
+              {
+                "es": "Presupuestos por vencer",
+                "en": "Quotes about to expire"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "title": {
@@ -71,8 +156,8 @@
     },
     {
       "title": {
-        "es": "El último lugar se vende una sola vez",
-        "en": "The last spot is sold only once"
+        "es": "El último lugar se reserva una sola vez",
+        "en": "The last place is booked only once"
       },
       "body": [
         {
@@ -207,13 +292,37 @@
     },
     {
       "title": {
+        "es": "Una experiencia a medida",
+        "en": "A tailored experience"
+      },
+      "body": [
+        {
+          "es": "La interfaz se diseñó para esta marca, sin partir de una plantilla. Se adapta a celular, tablet y escritorio, y lleva al viajero paso a paso de elegir la salida a confirmar su lugar.",
+          "en": "The interface was designed for this brand, not from a template. It adapts to phone, tablet and desktop, and takes travelers step by step from choosing a trip to confirming their place."
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Mantenerla no cuesta nada",
+        "en": "It costs nothing to maintain"
+      },
+      "body": [
+        {
+          "es": "El costo de mantenimiento es cero. La plataforma está optimizada para funcionar sin un servidor propio que haya que pagar, actualizar o cuidar.",
+          "en": "The maintenance cost is zero. The platform is optimized to run without a dedicated server to pay for, update or look after."
+        }
+      ]
+    },
+    {
+      "title": {
         "es": "Mi parte",
         "en": "My role"
       },
       "body": [
         {
-          "es": "Hice el frontend y el backend. La lógica más delicada, como el puntaje de nivel y la seguridad, está cubierta con tests automáticos.",
-          "en": "I built the frontend and the backend. The most delicate logic, such as level scoring and security, is covered by automated tests."
+          "es": "Hice el frontend y el backend: el sitio, el panel, la API y la protección de los datos.",
+          "en": "I built the frontend and the backend: the website, the admin panel, the API and the data protection."
         }
       ]
     }

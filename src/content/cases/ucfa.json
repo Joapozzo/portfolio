@@ -9,8 +9,113 @@
         {
           "es": "La Unión Cordobesa de Fútbol Amateur organiza torneos desde 1972. Tiene fútbol masculino y femenino, 13 canchas de fútbol 11 y 2 de fútbol 7. Cada fecha hay que coordinar equipos, árbitros, planillas y sanciones, y después avisarle a cada jugador cuándo juega y cómo salió.",
           "en": "The Unión Cordobesa de Fútbol Amateur has been running amateur football leagues in Córdoba since 1972. It has men’s and women’s football, 13 full-size pitches and 2 seven-a-side ones. Every matchday means coordinating teams, referees, match sheets and suspensions, then telling each player when they play and how it went."
+        },
+        {
+          "es": "Trabajaban con un sistema que había quedado obsoleto. Querían digitalizar el torneo completo: las planillas, los equipos y la gestión de todos los días.",
+          "en": "They were working with an outdated system. They wanted to take the whole tournament digital: match sheets, teams and day-to-day management."
         }
       ]
+    },
+    {
+      "title": {
+        "es": "La escala",
+        "en": "The scale"
+      },
+      "body": [
+        {
+          "es": "Entre marzo y septiembre de 2026 pasaron por la plataforma 1061 partidos de 98 equipos. Detrás hay 16 módulos, 68 grupos de rutas y más de 100 entidades en la base de datos.",
+          "en": "Between March and September 2026 the platform handled 1061 matches for 98 teams. Behind it are 16 modules, 68 route groups and more than 100 database entities."
+        }
+      ],
+      "visual": {
+        "type": "layers",
+        "rows": [
+          {
+            "label": {
+              "es": "Interfaz",
+              "en": "Interface"
+            },
+            "items": [
+              {
+                "es": "Next.js",
+                "en": "Next.js"
+              },
+              {
+                "es": "React Query",
+                "en": "React Query"
+              },
+              {
+                "es": "Distribuida por Vercel",
+                "en": "Delivered by Vercel"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "API",
+              "en": "API"
+            },
+            "items": [
+              {
+                "es": "Node.js",
+                "en": "Node.js"
+              },
+              {
+                "es": "Express",
+                "en": "Express"
+              },
+              {
+                "es": "Socket.IO",
+                "en": "Socket.IO"
+              },
+              {
+                "es": "Servidor propio",
+                "en": "Own server"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Datos",
+              "en": "Data"
+            },
+            "items": [
+              {
+                "es": "PostgreSQL",
+                "en": "PostgreSQL"
+              },
+              {
+                "es": "Redis para lo más consultado",
+                "en": "Redis for the most requested data"
+              },
+              {
+                "es": "Respaldo fuera del servidor",
+                "en": "Off-server backup"
+              }
+            ]
+          },
+          {
+            "label": {
+              "es": "Control",
+              "en": "Monitoring"
+            },
+            "items": [
+              {
+                "es": "Sentry",
+                "en": "Sentry"
+              },
+              {
+                "es": "Alertas de cada publicación",
+                "en": "Alerts on every release"
+              },
+              {
+                "es": "Estado del servidor",
+                "en": "Server health"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "title": {
@@ -257,14 +362,116 @@
     {
       "title": {
         "es": "Los pases, sin intermediarios",
-        "en": "Transfers without a middleman"
+        "en": "Transfers without middlemen"
       },
       "body": [
         {
-          "es": "El jugador pide sumarse o el capitán lo invita desde la app. El sistema controla las fechas del mercado, el cupo del plantel y que nadie juegue en dos equipos de la misma categoría.",
-          "en": "The player asks to join or the captain invites them from the app. The system checks the market dates, the squad limit and that nobody plays for two teams in the same category."
+          "es": "Antes, un administrador tenía que intervenir en cada alta y cada baja, jugador por jugador. El mercado de pases delega esa tarea: cada equipo tiene uno o dos responsables que manejan su propio plantel. La organización ahorra tiempo y los equipos no esperan a nadie.",
+          "en": "An administrator used to step in for every player added or removed. The transfer market delegates that task: each team has one or two people in charge of its own squad. The league saves time and teams don’t have to wait for anyone."
         }
-      ]
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Pedido",
+              "en": "Request"
+            },
+            "text": {
+              "es": "El jugador pide sumarse o el capitán lo invita.",
+              "en": "The player asks to join or the captain invites them."
+            }
+          },
+          {
+            "title": {
+              "es": "Control",
+              "en": "Check"
+            },
+            "text": {
+              "es": "Fechas del mercado, cupo del plantel y categoría.",
+              "en": "Transfer window, squad size and category."
+            }
+          },
+          {
+            "title": {
+              "es": "Decisión",
+              "en": "Decision"
+            },
+            "text": {
+              "es": "Responde el capitán o el jugador, no la liga.",
+              "en": "The captain or the player answers, not the league."
+            }
+          },
+          {
+            "title": {
+              "es": "Alta",
+              "en": "Added"
+            },
+            "text": {
+              "es": "El plantel se actualiza en el momento.",
+              "en": "The squad updates right away."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "Un registro que verifica identidad",
+        "en": "Sign-up that verifies identity"
+      },
+      "body": [
+        {
+          "es": "Un registro común pide un email y una contraseña. Acá no alcanza, porque quien se anota después juega, y otra persona podría hacerse pasar por él. Por eso la cuenta se crea por pasos y queda asociada a una persona real.",
+          "en": "A regular sign-up asks for an email and a password. That isn’t enough here: whoever signs up will play, and someone else could pose as them. So accounts are created in steps and tied to a real person."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Email",
+              "en": "Email"
+            },
+            "text": {
+              "es": "Un código confirma que la casilla es suya.",
+              "en": "A code confirms the address is theirs."
+            }
+          },
+          {
+            "title": {
+              "es": "DNI",
+              "en": "ID card"
+            },
+            "text": {
+              "es": "Se escanea y los datos se completan solos.",
+              "en": "It’s scanned and the details fill in on their own."
+            }
+          },
+          {
+            "title": {
+              "es": "Selfie",
+              "en": "Selfie"
+            },
+            "text": {
+              "es": "El sistema detecta que haya un rostro en la foto.",
+              "en": "The system detects that there is a face in the photo."
+            }
+          },
+          {
+            "title": {
+              "es": "En la cancha",
+              "en": "On the pitch"
+            },
+            "text": {
+              "es": "La foto permite comparar a la persona con su cuenta.",
+              "en": "The photo lets staff match the person to the account."
+            }
+          }
+        ]
+      }
     },
     {
       "title": {
@@ -273,8 +480,8 @@
       },
       "body": [
         {
-          "es": "UCFA y Copa Relámpago corren sobre la misma base de código. Cada liga tiene su marca, su dominio y su propia base de datos, y activa solo las funciones que necesita. Una mejora llega a las dos sin mantener dos sistemas.",
-          "en": "UCFA and Copa Relámpago run on the same codebase. Each league has its own brand, domain and database, and turns on only the features it needs. An improvement reaches both without maintaining two systems."
+          "es": "La plataforma es mi proyecto de tesis. Nació con Copa Relámpago y hoy las dos ligas corren sobre la misma base de código. Cada liga tiene su marca, su dominio y su propia base de datos, y activa solo las funciones que necesita. Una mejora llega a las dos sin mantener dos sistemas.",
+          "en": "The platform is my thesis project. It started with Copa Relámpago, and today both leagues run on the same codebase. Each league has its own brand, domain and database, and turns on only the features it needs. An improvement reaches both without maintaining two systems."
         }
       ],
       "visual": {
@@ -337,7 +544,7 @@
               "es": "Verificación de identidad con DNI y selfie",
               "en": "Identity check with ID and selfie"
             },
-            "cells": [false, true]
+            "cells": [true, true]
           }
         ],
         "caption": {
@@ -353,8 +560,8 @@
       },
       "body": [
         {
-          "es": "Hice la plataforma completa: el frontend, el backend y la base de datos.",
-          "en": "I built the whole platform: the frontend, the backend and the database."
+          "es": "Hice el relevamiento completo y la plataforma entera: el frontend, el backend y la base de datos.",
+          "en": "I did all the requirements work and built the whole platform: frontend, backend and database."
         }
       ]
     }

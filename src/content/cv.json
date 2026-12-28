@@ -20,25 +20,25 @@
     },
     {
       "slugs": ["mate-mas-2"],
-      "stack": "Next.js, TypeScript, Cloudflare Workers, D1, Drizzle, Playwright",
+      "stack": "Next.js, TypeScript, Cloudflare Workers, D1, Drizzle",
       "highlights": [
         {
-          "es": "Tienda online con pagos, reserva de stock y panel con seis roles. La hice solo.",
-          "en": "Online store with payments, stock reservation and an admin panel with six roles. Built on my own."
+          "es": "Ecommerce a medida sobre el plan gratuito de Cloudflare, con reserva de stock y panel con seis roles. Lo hice solo.",
+          "en": "Custom store on Cloudflare’s free plan, with stock reservation and an admin panel with six roles. Built on my own."
         },
         {
-          "es": "Medí la primera versión y cambié la arquitectura: de 162 a 257 ms de CPU por solicitud a menos de 4 ms en el 99 %.",
-          "en": "Measured the first version and changed the architecture: from 162 to 257 ms of CPU per request to under 4 ms for 99%."
+          "es": "Pasé las páginas a estáticas y reescribí la API: la CPU por solicitud bajó de 162 ms o más a menos de 4 ms en el 99 %.",
+          "en": "Made the pages static and rewrote the API: CPU per request fell from 162 ms or more to under 4 ms for 99%."
         }
       ]
     },
     {
       "slugs": ["altiplano"],
-      "stack": "Next.js, TypeScript, Node.js, PostgreSQL, Prisma, Vitest",
+      "stack": "Next.js, TypeScript, Node.js, PostgreSQL, Prisma",
       "highlights": [
         {
-          "es": "Plataforma de expediciones con control de cupos, pagos en dos partes y datos médicos cifrados. API de 121 endpoints y 59 tests automáticos.",
-          "en": "Expedition platform with availability control, two-part payments and encrypted medical data. API with 121 endpoints and 59 automated tests."
+          "es": "Plataforma de expediciones con inscripciones, control de cupos y ficha médica cifrada. API de 121 endpoints, sin costo de mantenimiento.",
+          "en": "Expedition platform with bookings, availability control and encrypted medical forms. API with 121 endpoints and no maintenance cost."
         }
       ]
     },
@@ -47,8 +47,8 @@
       "stack": "Next.js, TypeScript, Express, MySQL, Prisma",
       "highlights": [
         {
-          "es": "Versión original de un ecommerce de uniformes, con el catálogo sincronizado desde el ERP de la empresa.",
-          "en": "Original version of a uniform store, with its catalog synced from the company’s ERP."
+          "es": "Ecommerce en tres etapas, de sitio estático a tienda integrada con el ERP, Mercado Pago, Andreani y Correo Argentino.",
+          "en": "Store built in three stages, from static site to full integration with the ERP, Mercado Pago, Andreani and Correo Argentino."
         }
       ]
     }

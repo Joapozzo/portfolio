@@ -23,9 +23,10 @@ export const experienceSchema = z.strictObject({
   company: z.string(),
   companyUrl: z.url().optional(),
   employmentLabel: text,
-  startDate: partialDate,
+  /** Sin fecha, el puesto se muestra sin período y no entra en el CV. */
+  startDate: partialDate.optional(),
   /** null = actualidad */
-  endDate: partialDate.nullable(),
+  endDate: partialDate.nullable().optional(),
   highlights: z.array(text),
   /** Única relación entre proyectos y puestos. */
   projectSlugs: z.array(z.string()),
@@ -84,6 +85,8 @@ export const createProjectSchema = <Image extends z.ZodType>(image: Image) =>
       role: z.enum(['fullstack', 'frontend']),
       /** true = caso destacado en la home. Requiere `tagline`. */
       featured: z.boolean(),
+      /** Dos destacados seguidos con el mismo valor comparten una tarjeta, mitad y mitad. */
+      pair: z.string().optional(),
       /** Frase corta para la tarjeta de la home. */
       tagline: text.optional(),
       /** Resumen de una o dos oraciones para la tarjeta. */

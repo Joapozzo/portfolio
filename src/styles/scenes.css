@@ -6,7 +6,7 @@
  *   --in     entra la tarjeta     --s  se recorre la captura
  *   --cover  la tapa la siguiente
  */
-.sheet,
+.sheet-case,
 .toned,
 .card {
   background: var(--bg, var(--paper));
@@ -74,7 +74,6 @@
 
 .sheet {
   display: grid;
-  grid-template-rows: auto minmax(20rem, 1fr);
   min-height: calc(100svh - var(--gap) * 2);
   overflow: clip;
   border-radius: clamp(1.25rem, 2.4vw, 2.25rem);
@@ -86,9 +85,20 @@
   top: var(--gap);
   height: calc(100svh - var(--gap) * 2);
   min-height: 0;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   transform: scale(calc(1 - var(--cover) * 0.08));
   transform-origin: 50% 0;
+}
+
+.sheet-case {
+  display: grid;
+  grid-template-rows: auto minmax(20rem, 1fr);
+  min-width: 0;
+}
+
+.motion .sheet-case {
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
 }
 
 /* Los tamaños dependen también del alto: la tarjeta entera tiene que entrar en la pantalla. */
@@ -101,10 +111,20 @@
   padding: var(--pad) var(--pad) 0;
 }
 
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
 .sheet-logo {
-  align-self: flex-start;
+  flex: none;
   height: clamp(2rem, 6svh, 3.5rem);
   max-width: 60%;
+}
+
+.sheet-name {
+  font-size: clamp(1.15rem, 2vw, 1.75rem);
 }
 
 .sheet-logo > svg {
@@ -144,8 +164,8 @@
 
 /* Texto y dispositivos lado a lado apenas hay ancho para los dos. */
 @media (min-width: 1024px), (min-width: 640px) and (min-aspect-ratio: 1 / 1) {
-  .sheet,
-  .motion .sheet {
+  .sheet-case,
+  .motion .sheet-case {
     grid-template: minmax(0, 1fr) / minmax(0, 6fr) minmax(0, 7fr);
   }
 
@@ -155,9 +175,12 @@
     padding-bottom: var(--pad);
   }
 
+  .sheet-head {
+    margin-bottom: auto;
+  }
+
   .sheet-logo {
     height: clamp(2.5rem, 13svh, 8rem);
-    margin-bottom: auto;
   }
 
   .sheet-tagline {
@@ -166,6 +189,82 @@
 
   .sheet .rig {
     margin: clamp(1rem, 2.4vw, 2.5rem);
+  }
+}
+
+/* Dos proyectos en una tarjeta: lado a lado si hay ancho, o uno sobre otro con el celular al costado. */
+.motion .sheet-pair {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.sheet-pair .sheet-case {
+  grid-template: minmax(0, 1fr) / minmax(0, 8fr) minmax(0, 5fr);
+}
+
+.sheet-pair .sheet-text {
+  justify-content: center;
+  padding-right: 0;
+  padding-bottom: var(--pad);
+}
+
+.sheet-pair .sheet-logo {
+  height: clamp(2rem, 6svh, 4.25rem);
+}
+
+.sheet-pair .sheet-tagline {
+  font-size: clamp(1.5rem, min(6.4vw, 3.6svh), 3rem);
+}
+
+.sheet-pair :is(.sheet-summary, .facts, .sheet-stack),
+.sheet-pair .rig:not(.rig-solo) {
+  display: none;
+}
+
+@media (min-width: 1024px), (min-width: 640px) and (min-aspect-ratio: 1 / 1) {
+  .sheet-pair,
+  .motion .sheet-pair {
+    grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+  }
+
+  .sheet-pair .sheet-case,
+  .motion .sheet-pair .sheet-case {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  .sheet-pair .sheet-text {
+    justify-content: flex-start;
+    padding-right: var(--pad);
+    padding-bottom: 0;
+  }
+
+  .sheet-pair .sheet-head {
+    margin-bottom: 0;
+  }
+
+  .sheet-pair .sheet-tagline {
+    font-size: clamp(1.5rem, min(3vw, 5svh), 3.25rem);
+  }
+
+  .sheet-pair .sheet-stack {
+    display: flex;
+  }
+
+  .sheet-pair .rig-solo {
+    display: none;
+  }
+
+  .sheet-pair .rig:not(.rig-solo) {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 761px) {
+  .sheet-pair .sheet-summary {
+    display: block;
+  }
+
+  .sheet-pair .facts {
+    display: grid;
   }
 }
 

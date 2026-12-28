@@ -99,7 +99,7 @@ const headingClass = 'text-2xl font-semibold tracking-tight lg:text-4xl';
               <dd>{ui.roles[project.role]}</dd>
               {project.collaboration && <dd>{ui.collaboration}</dd>}
             </div>
-            {job && (
+            {job?.companyUrl && (
               <div>
                 <dt class="font-bold">{ui.developedAt}</dt>
                 <dd>{job.company}</dd>

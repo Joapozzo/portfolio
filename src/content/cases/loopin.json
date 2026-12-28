@@ -9,6 +9,10 @@
         {
           "es": "Un comercio de barrio no siempre tiene una forma simple de lograr que quien compró una vez vuelva. La tarjeta de cartón se pierde, se rompe y no deja ningún dato: el comercio no sabe quién vuelve ni qué compra.",
           "en": "A neighborhood shop rarely has an easy way to bring a first-time customer back. Punch cards get lost or torn, and they leave no data behind: the owner never learns who returns or what they buy."
+        },
+        {
+          "es": "Las grandes cadenas lo resuelven con su propio programa, como Club Grido, Mi Farmacity o la app de McDonald’s. Un comercio chico no puede pagar un desarrollo así.",
+          "en": "Large chains solve this with a program of their own, like the McDonald’s app. A small shop can’t afford to build one."
         }
       ],
       "visual": {
@@ -40,15 +44,29 @@
           },
           {
             "label": {
-              "es": "Muestra quién vuelve",
-              "en": "Shows who comes back"
+              "es": "Guarda el historial de cada cliente",
+              "en": "Keeps each customer’s history"
             },
             "cells": [false, true]
           },
           {
             "label": {
-              "es": "Registra qué compra cada cliente",
-              "en": "Records what each customer buys"
+              "es": "Ofrece premios variados",
+              "en": "Offers a range of rewards"
+            },
+            "cells": [false, true]
+          },
+          {
+            "label": {
+              "es": "Da regalos de cumpleaños",
+              "en": "Gives birthday gifts"
+            },
+            "cells": [false, true]
+          },
+          {
+            "label": {
+              "es": "Suma 2x1 y descuentos",
+              "en": "Adds 2-for-1 deals and discounts"
             },
             "cells": [false, true]
           }
@@ -57,13 +75,13 @@
     },
     {
       "title": {
-        "es": "El recorrido del cliente",
-        "en": "The customer journey"
+        "es": "El recorrido del comercio",
+        "en": "The shop’s journey"
       },
       "body": [
         {
-          "es": "La propuesta tiene que entenderse en el mostrador, con gente esperando. Por eso el recorrido completo son cuatro pasos y el comercio define sus propios premios.",
-          "en": "The idea has to make sense at the counter, with people waiting in line. That is why the whole journey takes four steps and each shop sets its own rewards."
+          "es": "El encargado crea la cuenta y ya puede publicar lo que se va a canjear.",
+          "en": "The manager creates an account and can start publishing rewards right away."
         }
       ],
       "visual": {
@@ -71,42 +89,99 @@
         "steps": [
           {
             "title": {
-              "es": "Configurar",
-              "en": "Set up"
+              "es": "Crea la cuenta",
+              "en": "Creates the account"
             },
             "text": {
-              "es": "El comercio crea su programa de puntos y recompensas.",
-              "en": "The shop creates its points and rewards program."
+              "es": "El encargado registra su comercio.",
+              "en": "The manager registers the shop."
             }
           },
           {
             "title": {
-              "es": "Registrar",
-              "en": "Sign up"
+              "es": "Publica",
+              "en": "Publishes"
             },
             "text": {
-              "es": "El cliente se suma desde el mostrador.",
-              "en": "Customers join right at the counter."
+              "es": "Carga productos, cupones, beneficios o descuentos para canjear.",
+              "en": "Adds products, coupons, benefits or discounts to redeem."
             }
           },
           {
             "title": {
-              "es": "Sumar",
-              "en": "Earn"
+              "es": "Registra la venta",
+              "en": "Records the sale"
             },
             "text": {
-              "es": "Cada venta acredita puntos en su cuenta.",
-              "en": "Every sale adds points to their account."
+              "es": "Solo pide el DNI y los puntos se suman.",
+              "en": "Only asks for an ID number and the points are added."
             }
           },
           {
             "title": {
-              "es": "Canjear",
-              "en": "Redeem"
+              "es": "Entrega el canje",
+              "en": "Hands over the reward"
             },
             "text": {
-              "es": "Cambia puntos por premios y descuentos.",
-              "en": "They trade points for rewards and discounts."
+              "es": "El cliente usa sus puntos en el local.",
+              "en": "The customer spends their points in the shop."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "El recorrido del cliente",
+        "en": "The customer’s journey"
+      },
+      "body": [
+        {
+          "es": "El cliente se registra una sola vez. Después, en el mostrador le alcanza con decir su DNI.",
+          "en": "Customers sign up once. After that, giving their ID number at the counter is enough."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Crea su cuenta",
+              "en": "Creates an account"
+            },
+            "text": {
+              "es": "Desde ese momento ya puede sumar y canjear.",
+              "en": "From then on they can earn and redeem."
+            }
+          },
+          {
+            "title": {
+              "es": "Compra",
+              "en": "Buys"
+            },
+            "text": {
+              "es": "Dice su DNI, sin tarjeta ni comprobante.",
+              "en": "Gives their ID number, with no card or receipt."
+            }
+          },
+          {
+            "title": {
+              "es": "Suma puntos",
+              "en": "Earns points"
+            },
+            "text": {
+              "es": "Cada compra se acredita en su cuenta.",
+              "en": "Every purchase is added to their account."
+            }
+          },
+          {
+            "title": {
+              "es": "Canjea",
+              "en": "Redeems"
+            },
+            "text": {
+              "es": "Elige entre lo que publicó cada comercio.",
+              "en": "Picks from what each shop has published."
             }
           }
         ]
@@ -119,8 +194,12 @@
       },
       "body": [
         {
-          "es": "Loopin lo usan dos personas con necesidades distintas. El comercio quiere vender más y entender a sus clientes. El cliente quiere saber cuántos puntos tiene y qué puede canjear.",
-          "en": "Two people with different needs use Loopin. The shop wants to sell more and understand its customers. The customer wants to know how many points they have and what they can get."
+          "es": "El cliente quiere que su plata rinda. Cada compra le deja puntos, y esos puntos se acumulan para canjear lo que publica cada comercio.",
+          "en": "Customers want their money to go further. Every purchase earns points, and those points add up to redeem what each shop publishes."
+        },
+        {
+          "es": "Para el comercio, ese valor extra es lo que lo distingue y lo que hace que el cliente vuelva.",
+          "en": "For the shop, that extra value is what sets it apart and what brings the customer back."
         }
       ],
       "visual": {
@@ -188,8 +267,12 @@
       },
       "body": [
         {
-          "es": "El producto se vende por suscripción, con cinco planes. El gratuito permite probar sin tarjeta y los demás acompañan el volumen de ventas. Esa lógica atraviesa la interfaz: cada función tiene que saber qué plan tiene el comercio.",
-          "en": "The product is sold as a subscription with five plans. The free one lets shops try it without a card, and the rest scale with sales volume. That logic runs through the interface: each feature needs to know which plan the shop is on."
+          "es": "El producto se vende por suscripción, con cinco planes. El gratuito no pide tarjeta ni pago. Los demás amplían la cantidad de ventas que el comercio puede registrar por mes.",
+          "en": "The product is sold as a subscription with five plans. The free one needs no card and no payment. The rest raise the number of sales a shop can record each month."
+        },
+        {
+          "es": "El panel aplica esos límites en una capa intermedia. Antes de habilitar una función consulta el plan del comercio y define qué puede usar.",
+          "en": "The admin panel enforces those limits in a layer of its own. Before enabling a feature, it checks the shop’s plan and decides what it can use."
         }
       ],
       "visual": {

@@ -67,13 +67,15 @@ function render(locale) {
       .map((date) => (date === null ? ui.present : formatDate(date, locale)))
       .join(' – ');
 
-  const experience = jobs.map(
-    (job) => `<article>
+  const experience = jobs
+    .filter((job) => job.startDate)
+    .map(
+      (job) => `<article>
       <h3>${escape(job.company)} <span>${escape(t(job.title))}</span></h3>
       <p class="meta">${escape(t(job.employmentLabel))}, ${period(job)}</p>
       ${list(job.highlights.map(t))}
     </article>`
-  );
+    );
   const projects = cv.projects.map(({ slugs, stack, highlights }) => {
     const items = slugs.map((slug) => sites.find((site) => site.slug === slug));
     return `<article>

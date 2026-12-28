@@ -14,6 +14,63 @@
     },
     {
       "title": {
+        "es": "Del local a la web",
+        "en": "From the shop to the web"
+      },
+      "body": [
+        {
+          "es": "Seguimos el proyecto completo, desde las primeras visitas hasta la tienda en línea.",
+          "en": "We carried the whole project, from the first visits to the live store."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Relevamiento",
+              "en": "Research"
+            },
+            "text": {
+              "es": "Visitas al local para entender cómo trabajan.",
+              "en": "Visits to the shop to understand how they work."
+            }
+          },
+          {
+            "title": {
+              "es": "Planificación",
+              "en": "Planning"
+            },
+            "text": {
+              "es": "Recorridos, bocetos y prioridades.",
+              "en": "User journeys, sketches and priorities."
+            }
+          },
+          {
+            "title": {
+              "es": "Desarrollo",
+              "en": "Development"
+            },
+            "text": {
+              "es": "Tienda, panel y API.",
+              "en": "Store, admin panel and API."
+            }
+          },
+          {
+            "title": {
+              "es": "Implementación",
+              "en": "Launch"
+            },
+            "text": {
+              "es": "Servidor propio, correo y catálogo conectado.",
+              "en": "Own server, email and connected catalog."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
         "es": "Primero, en papel",
         "en": "First, on paper"
       },
@@ -199,6 +256,85 @@
           }
         ]
       }
+    },
+    {
+      "title": {
+        "es": "El stock se actualiza solo",
+        "en": "Stock that updates itself"
+      },
+      "body": [
+        {
+          "es": "El negocio maneja sus productos en un sistema sin API, que guarda los datos en archivos DBF. Para no cargar todo dos veces, desarrollamos una conversión propia que los lleva a la tienda.",
+          "en": "The business manages its products in a system with no API, which stores data in DBF files. To avoid entering everything twice, we built our own conversion to bring them into the store."
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          {
+            "title": {
+              "es": "Lee",
+              "en": "Reads"
+            },
+            "text": {
+              "es": "Los archivos DBF del sistema del negocio.",
+              "en": "The DBF files from the business’s system."
+            }
+          },
+          {
+            "title": {
+              "es": "Transfiere",
+              "en": "Transfers"
+            },
+            "text": {
+              "es": "Viajan por FTP hasta el servidor.",
+              "en": "They travel over FTP to the server."
+            }
+          },
+          {
+            "title": {
+              "es": "Convierte",
+              "en": "Converts"
+            },
+            "text": {
+              "es": "Un proceso propio los traduce a productos.",
+              "en": "A custom process turns them into products."
+            }
+          },
+          {
+            "title": {
+              "es": "Publica",
+              "en": "Publishes"
+            },
+            "text": {
+              "es": "Los cambios se controlan antes de salir.",
+              "en": "Changes are checked before going live."
+            }
+          },
+          {
+            "title": {
+              "es": "Repite",
+              "en": "Repeats"
+            },
+            "text": {
+              "es": "Una tarea programada actualiza el stock.",
+              "en": "A scheduled job updates the stock."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "es": "El servidor",
+        "en": "The server"
+      },
+      "body": [
+        {
+          "es": "Todo corre en un VPS propio que preparamos para el proyecto. Ahí funcionan la API, las tareas programadas que actualizan el stock y el envío de correos por SMTP.",
+          "en": "Everything runs on a dedicated VPS we set up for the project. It hosts the API, the scheduled jobs that update stock and outgoing email over SMTP."
+        }
+      ]
     },
     {
       "title": {

@@ -14,9 +14,11 @@ const { ui, t, path } = useLocale(locale);
 const titles = new Map((await getProjects()).map((project) => [project.slug, project.title]));
 const jobs = (await getExperience()).map((job) => ({
   ...job,
-  period: `${formatPartialDate(job.startDate, locale)} – ${
-    job.endDate ? formatPartialDate(job.endDate, locale) : ui.present
-  }`,
+  period:
+    job.startDate &&
+    `${formatPartialDate(job.startDate, locale)} – ${
+      job.endDate ? formatPartialDate(job.endDate, locale) : ui.present
+    }`,
 }));
 ---
 
@@ -40,8 +42,10 @@ const jobs = (await getExperience()).map((job) => ({
               job.company
             )}
           </h3>
-          <p class="mt-4 text-muted first-letter:uppercase">{job.period}</p>
-          <p class="text-muted">{t(job.employmentLabel)}</p>
+          <div class="mt-4 text-muted">
+            {job.period && <p class="first-letter:uppercase">{job.period}</p>}
+            <p>{t(job.employmentLabel)}</p>
+          </div>
         </div>
         <div>
           <p class="text-xl font-bold lg:text-2xl">{t(job.title)}</p>
@@ -52,7 +56,9 @@ const jobs = (await getExperience()).map((job) => ({
           </ul>
           {job.projectSlugs.length > 0 && (
             <div class="mt-6">
-              <h4 class="font-bold">{ui.projectsAtJob}</h4>
+              <h4 class="font-bold">
+                {ui.projectsAtJob[job.projectSlugs.length === 1 ? 'one' : 'other']}
+              </h4>
               <ul class="mt-1 flex flex-wrap gap-x-5">
                 {job.projectSlugs.map((slug) => (
                   <li>

@@ -8,9 +8,12 @@ import Device from './Device.astro';
 interface Props {
   locale: Locale;
   project: Project;
+  /** Composición a usar en lugar de la del proyecto. */
+  scene?: Project['scene'] | 'solo';
+  class?: string;
 }
 
-const { locale, project } = Astro.props;
+const { locale, project, scene = project.scene, class: className } = Astro.props;
 const { ui } = useLocale(locale);
 
 /** Ancho y posición de cada dispositivo respecto del centro de la composición. */
@@ -21,7 +24,7 @@ interface Placement {
   y: number;
 }
 
-const layouts: Record<Project['scene'], Partial<Record<keyof typeof sizes, Placement>>> = {
+const layouts: Record<Project['scene'] | 'solo', Partial<Record<keyof typeof sizes, Placement>>> = {
   desk: {
     mac: { side: 'l', width: 112, x: -5, y: -4 },
     iphone: { side: 'r', width: 44, x: 33, y: 12 },
@@ -43,6 +46,7 @@ const layouts: Record<Project['scene'], Partial<Record<keyof typeof sizes, Place
     mac: { side: 'r', width: 106, x: 7, y: -5 },
     iphone: { side: 'l', width: 52, x: -29, y: 7 },
   },
+  solo: { iphone: { side: 'r', width: 52, x: 0, y: 0 } },
 };
 /** Cuánto se desplaza cada uno mientras se scrollea. */
 const drift = { mac: 3, ipad: 7, iphone: 12 };
@@ -51,7 +55,7 @@ const sizes = {
   ipad: '(min-width: 1024px) 32vw, 55vw',
   iphone: '(min-width: 1024px) 22vw, 40vw',
 };
-const devices = Object.entries(layouts[project.scene]).flatMap(([key, placement]) => {
+const devices = Object.entries(layouts[scene]).flatMap(([key, placement]) => {
   const kind = key as keyof typeof sizes;
   const shots = project.screens[kind];
   return shots ? [{ kind, shots, ...placement }] : [];
@@ -73,7 +77,7 @@ const extent = (edge: 'l' | 'r' | 't' | 'b') => Math.max(...boxes.map((box) => b
 const style = { '--l': extent('l'), '--r': extent('r'), '--t': extent('t'), '--b': extent('b') };
 ---
 
-<div class="rig" style={style}>
+<div class:list={['rig', className]} style={style}>
   {devices.map(({ kind, side, shots, width, x, y }) => (
     <Device
       kind={kind}
