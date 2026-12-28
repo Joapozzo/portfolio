@@ -74,24 +74,24 @@
     },
     "facts": [
       {
-        "value": "1061",
+        "value": "4536",
         "label": {
-          "es": "partidos en seis meses",
-          "en": "matches in six months"
+          "es": "usuarios",
+          "en": "users"
         }
       },
       {
-        "value": "98",
+        "value": "2447",
         "label": {
-          "es": "equipos cargados",
-          "en": "teams on record"
+          "es": "pases confirmados",
+          "en": "confirmed transfers"
         }
       },
       {
-        "value": "100+",
+        "value": "1145",
         "label": {
-          "es": "entidades en la base de datos",
-          "en": "entities in the database"
+          "es": "partidos jugados",
+          "en": "matches played"
         }
       }
     ],
@@ -143,24 +143,24 @@
     },
     "facts": [
       {
-        "value": "286",
+        "value": "6019",
+        "label": {
+          "es": "usuarios",
+          "en": "users"
+        }
+      },
+      {
+        "value": "2262",
         "label": {
           "es": "partidos digitalizados",
-          "en": "matches digitized"
+          "en": "digitized matches"
         }
       },
       {
-        "value": "65",
-        "label": {
-          "es": "equipos cargados",
-          "en": "teams on the platform"
-        }
-      },
-      {
-        "value": "572",
+        "value": "4524",
         "label": {
           "es": "hojas de papel menos",
-          "en": "fewer paper sheets"
+          "en": "fewer sheets of paper"
         }
       }
     ],

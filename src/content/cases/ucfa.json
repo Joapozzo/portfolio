@@ -23,8 +23,12 @@
       },
       "body": [
         {
-          "es": "Entre marzo y septiembre de 2026 pasaron por la plataforma 1061 partidos de 98 equipos. Detrás hay 16 módulos, 68 grupos de rutas y más de 100 entidades en la base de datos.",
-          "en": "Between March and September 2026 the platform handled 1061 matches for 98 teams. Behind it are 16 modules, 68 route groups and more than 100 database entities."
+          "es": "En diciembre de 2026 la liga tiene 4536 usuarios en la plataforma, y 1112 ingresaron en los últimos 90 días. Se jugaron 1145 partidos entre 98 equipos, con 2303 jugadores en los planteles.",
+          "en": "As of December 2026 the league has 4536 users on the platform, 1112 of whom logged in during the last 90 days. 98 teams have played 1145 matches, with 2303 players in their squads."
+        },
+        {
+          "es": "Detrás hay 16 módulos, 68 grupos de rutas y más de 100 entidades en la base de datos.",
+          "en": "Behind it are 16 modules, 68 route groups and more than 100 database entities."
         }
       ],
       "visual": {
@@ -366,8 +370,8 @@
       },
       "body": [
         {
-          "es": "Antes, un administrador tenía que intervenir en cada alta y cada baja, jugador por jugador. El mercado de pases delega esa tarea: cada equipo tiene uno o dos responsables que manejan su propio plantel. La organización ahorra tiempo y los equipos no esperan a nadie.",
-          "en": "An administrator used to step in for every player added or removed. The transfer market delegates that task: each team has one or two people in charge of its own squad. The league saves time and teams don’t have to wait for anyone."
+          "es": "Antes, un administrador tenía que intervenir en cada alta y cada baja, jugador por jugador. El mercado de pases delega esa tarea: cada equipo tiene uno o dos responsables que manejan su propio plantel. La organización ahorra tiempo y los equipos no esperan a nadie. Ya se confirmaron 2447 pases de esta forma.",
+          "en": "An administrator used to step in for every player added or removed. The transfer market delegates that task: each team has one or two people in charge of its own squad. The league saves time and teams don’t have to wait for anyone. So far, 2447 transfers have been confirmed this way."
         }
       ],
       "visual": {
@@ -480,8 +484,8 @@
       },
       "body": [
         {
-          "es": "La plataforma es mi proyecto de tesis. Nació con Copa Relámpago y hoy las dos ligas corren sobre la misma base de código. Cada liga tiene su marca, su dominio y su propia base de datos, y activa solo las funciones que necesita. Una mejora llega a las dos sin mantener dos sistemas.",
-          "en": "The platform is my thesis project. It started with Copa Relámpago, and today both leagues run on the same codebase. Each league has its own brand, domain and database, and turns on only the features it needs. An improvement reaches both without maintaining two systems."
+          "es": "La plataforma es mi proyecto de tesis. Nació con Copa Relámpago y hoy las dos ligas, con más de 10.000 usuarios en total, corren sobre la misma base de código. Cada liga tiene su marca, su dominio y su propia base de datos, y activa solo las funciones que necesita. Una mejora llega a las dos sin mantener dos sistemas.",
+          "en": "The platform is my thesis project. It started with Copa Relámpago, and today both leagues, with more than 10,000 users in total, run on the same codebase. Each league has its own brand, domain and database, and turns on only the features it needs. An improvement reaches both without maintaining two systems."
         }
       ],
       "visual": {

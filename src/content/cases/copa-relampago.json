@@ -710,8 +710,12 @@
       },
       "body": [
         {
-          "es": "En dos ediciones se digitalizaron 286 partidos y se dejaron de imprimir 572 hojas. La organización avaló el trabajo por escrito, y la misma plataforma hoy también funciona en UCFA.",
-          "en": "Over two editions, 286 matches went digital and 572 sheets of paper were never printed. The organization endorsed the work in writing, and the same platform now runs UCFA too."
+          "es": "La plataforma ya digitalizó 2262 partidos. Cada uno usaba dos hojas de papel, así que se dejaron de imprimir 4524. La organización avaló el trabajo por escrito, y la misma plataforma hoy también funciona en UCFA.",
+          "en": "The platform has already digitized 2262 matches. Each one used two sheets of paper, so 4524 were never printed. The organization endorsed the work in writing, and the same platform now runs UCFA too."
+        },
+        {
+          "es": "En diciembre de 2026 hay 6019 usuarios en la plataforma, 1128 de ellos con ingresos en los últimos 90 días, y 1645 pases confirmados por los propios equipos.",
+          "en": "As of December 2026 there are 6019 users on the platform, 1128 of whom logged in during the last 90 days, and 1645 transfers confirmed by the teams themselves."
         }
       ]
     },
