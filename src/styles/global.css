@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './devices.css';
+@import './monogram.css';
 @import './scenes.css';
 @import './visuals.css';
 
@@ -72,10 +73,9 @@
   }
 }
 
+/* Mismos límites laterales para el navbar, la portada y todas las secciones. */
 @utility wrap {
   width: 100%;
-  max-width: 90rem;
-  margin-inline: auto;
   padding-inline: var(--gutter);
 }
 

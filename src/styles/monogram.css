@@ -1,0 +1,66 @@
+/* «JP.»: el nombre contraído a sus iniciales. Se abre al pasar el mouse o enfocarlo. */
+.monogram {
+  display: flex;
+  font-size: 1.625rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.monogram-rest {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+
+.monogram-rest > span {
+  min-width: 0;
+  overflow: clip;
+}
+
+.monogram-dot {
+  color: var(--accent);
+  transform-origin: 50% 75%;
+}
+
+.monogram-link:focus-visible .monogram-rest {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .monogram-link:hover .monogram-rest {
+    grid-template-columns: 1fr;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .monogram-rest {
+    transition:
+      grid-template-columns 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 300ms;
+  }
+
+  .monogram-intro .monogram-rest {
+    animation: monogram-close 800ms 900ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  }
+
+  .monogram-intro .monogram-dot {
+    animation: monogram-dot 500ms 1600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@keyframes monogram-close {
+  from {
+    grid-template-columns: 1fr;
+    opacity: 1;
+  }
+}
+
+@keyframes monogram-dot {
+  40% {
+    transform: scale(1.9);
+  }
+}

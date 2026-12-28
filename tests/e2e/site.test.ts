@@ -34,6 +34,41 @@ test('la home presenta a Joaquín y muestra cada proyecto una vez', async ({ pag
   }
 });
 
+test('el navbar comparte los límites laterales con la página', async ({ page }) => {
+  for (const width of [390, 1440, 1840, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const edges = await page.evaluate(() => {
+      const content = (selector: string) => {
+        const element = document.querySelector(selector)!;
+        const { left, right } = element.getBoundingClientRect();
+        const { paddingLeft, paddingRight } = getComputedStyle(element);
+        return [left + parseFloat(paddingLeft), right - parseFloat(paddingRight)];
+      };
+      return {
+        hero: content('.hero-pin'),
+        header: content('.site-header > div'),
+        experience: content('#experiencia'),
+        contact: content('#contacto > div'),
+      };
+    });
+    expect(edges.header, `navbar a ${width} px`).toEqual(edges.hero);
+    expect(edges.experience, `experiencia a ${width} px`).toEqual(edges.hero);
+    expect(edges.contact, `contacto a ${width} px`).toEqual(edges.hero);
+  }
+});
+
+test('el logo se contrae a las iniciales y se abre con el foco', async ({ page }) => {
+  await page.goto('/');
+  const logo = page.getByRole('banner').getByRole('link', { name: 'Joaquín Pozzo' });
+  const width = async () => (await logo.locator('.monogram').boundingBox())!.width;
+  await expect.poll(width).toBeLessThan(60);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(logo).toBeFocused();
+  await expect.poll(width).toBeGreaterThan(120);
+});
+
 for (const { slug, title } of projects) {
   test(`detalle de ${slug}`, async ({ page }) => {
     const response = await page.goto(`/proyectos/${slug}/`);
